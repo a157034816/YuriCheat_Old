@@ -1,0 +1,205 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace YuriCheat.CheatHelp
+{
+    class AddrAndLen
+    {
+        public int Addr;
+        public int Lenght;
+
+        public AddrAndLen(int addr, int lenght)
+        {
+            Addr = addr;
+            Lenght = lenght;
+        }
+    }
+    
+    public static class MemoryControlHelp
+    {
+        private const int PAGE_EXECUTE_READWRITE = 0x4;
+        private const int MEM_COMMIT = 4096;
+        private const int MEM_RELEASE = 0x8000;
+        private const int MEM_DECOMMIT = 0x4000;
+        private const int PROCESS_ALL_ACCESS = 0x1F0FFF;
+        private const int PROCESS_CREATE_THREAD = 0x2;
+        private const int PROCESS_VM_OPERATION = 0x8;
+        private const int PROCESS_VM_WRITE = 0x20;
+
+        private static IntPtr CurrentProcess;
+        private static List<AddrAndLen> AllocList = new List<AddrAndLen>();
+
+        [DllImport("kernel32.dll")]
+        private static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, IntPtr lpBuffer, int nSize,
+            IntPtr lpNumberOfBytesRead);
+
+        [DllImport("kernel32.dll", EntryPoint = "WriteProcessMemory")]
+        private static extern bool WriteProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, byte[] lpBuffer, int nSize,
+            IntPtr lpNumberOfBytesWritten);
+
+
+        [DllImport("Kernel32.dll")]
+        private static extern int VirtualAllocEx(IntPtr hProcess,int lpAddress,int dwSize,short flAllocationType,short flProtect);
+
+        [DllImport("Kernel32.dll")]
+        public static extern int VirtualAllocEx(int hProcess,int lpAddress,int dwSize,int flAllocationType,int flProtect);
+
+        [DllImport("Kernel32.dll")]
+        public static extern int VirtualFreeEx(int hProcess,int lpAddress,int dwSize,int flAllocationType);
+
+        [DllImport("kernel32.dll")]
+        private static extern void CloseHandle(IntPtr hObject);
+
+        public static void FreeAddr()
+        {
+            foreach (var addrAndLen in AllocList)
+            {
+                VirtualFreeEx((int) CurrentProcess, addrAndLen.Addr, addrAndLen.Lenght,MEM_RELEASE);
+            }
+            AllocList.Clear();
+        }
+
+        public static void FreeAll()
+        {
+            FreeAddr();
+            CloseHandle(CurrentProcess);
+        }
+
+        public static bool OpenProcess(string processName)
+        {
+            int pid = ProcessHelp.GetPidByProcessName(processName);
+            IntPtr ptr = ProcessHelp.OpenProcess(PROCESS_ALL_ACCESS | PROCESS_CREATE_THREAD | PROCESS_VM_WRITE, false,
+                pid);
+            if (ptr != (IntPtr) 0)
+            {
+                CurrentProcess = ptr;
+                return true;
+            }
+
+            return false;
+        }
+
+        public static bool OpenProcess(int pid)
+        {
+            IntPtr ptr = ProcessHelp.OpenProcess(PROCESS_ALL_ACCESS | PROCESS_CREATE_THREAD | PROCESS_VM_WRITE, false,
+                pid);
+            if (ptr != (IntPtr) 0)
+            {
+                CurrentProcess = ptr;
+                return true;
+            }
+
+            return false;
+        }
+
+        public static object ReadValue(long baseAddress, Type type)
+        {
+            int Count = Marshal.SizeOf(type);
+            try
+            {
+                byte[] arr = new byte[Count];
+                IntPtr intPtr = Marshal.UnsafeAddrOfPinnedArrayElement(arr, 0);
+                ReadProcessMemory(CurrentProcess, (IntPtr) baseAddress, intPtr, Count, IntPtr.Zero);
+                switch (Count)
+                {
+                    case 1:
+                        return Marshal.ReadByte(intPtr);
+                    case 2:
+                        return Marshal.ReadInt16(intPtr);
+                    case 4:
+                        return Marshal.ReadInt32(intPtr);
+                    case 8:
+                        return Marshal.ReadInt64(intPtr);
+                    default:
+                        return Marshal.ReadByte(intPtr);
+                }
+            }
+            catch (Exception ex)
+            {
+                return 0;
+            }
+        }
+
+        public static void WriteValue(long baseAddress, object value)
+        {
+            int length = Marshal.SizeOf(value);
+            byte[] bs = new byte[length];
+            switch (value.GetType().Name)
+            {
+                case "Byte":
+                    bs = new[] {(byte) value};
+                    break;
+                case "Int16":
+                    bs = BitConverter.GetBytes(Convert.ToInt16(value));
+                    break;
+                case "UInt16":
+                    bs = BitConverter.GetBytes(Convert.ToUInt16(value));
+                    break;
+                case "Int32":
+                    bs = BitConverter.GetBytes(Convert.ToInt32(value));
+                    break;
+                case "UInt32":
+                    bs = BitConverter.GetBytes(Convert.ToUInt32(value));
+                    break;
+                case "Int64":
+                    bs = BitConverter.GetBytes(Convert.ToInt64(value));
+                    break;
+                case "UInt64":
+                    bs = BitConverter.GetBytes(Convert.ToUInt64(value));
+                    break;
+                case "Single":
+                    bs = BitConverter.GetBytes(Convert.ToSingle(value));
+                    break;
+                case "Double":
+                    bs = BitConverter.GetBytes(Convert.ToDouble(value));
+                    break;
+            }
+
+            WriteProcessMemory(CurrentProcess, (IntPtr) baseAddress, bs, length, IntPtr.Zero);
+        }
+
+        private static int Alloc(int lenght)
+        {
+            if (CurrentProcess == (IntPtr) 0) return 0;
+            var addr = VirtualAllocEx(CurrentProcess, 0, lenght, MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+            AllocList.Add(new AddrAndLen(addr,lenght));
+            return addr;
+        }
+
+        public static byte[] ReadBytes(long baseAddress, int lenght)
+        {
+            try
+            {
+                byte[] arr = new byte[lenght];
+                IntPtr intPtr = Marshal.UnsafeAddrOfPinnedArrayElement(arr, 0);
+                ReadProcessMemory(CurrentProcess, (IntPtr) baseAddress, intPtr, lenght, IntPtr.Zero);
+                for (int i = 0; i < lenght; i++)
+                {
+                    arr[i] = Marshal.ReadByte(intPtr, i);
+                }
+
+                return arr;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        private static void WriteBytes(long baseAddress, byte[] values)
+        {
+            WriteProcessMemory(CurrentProcess, (IntPtr) baseAddress, values, values.Length, IntPtr.Zero);
+        }
+
+
+        public static int AllocAndWriteBytes(byte[] values)
+        {
+            int addr = Alloc(values.Length);
+            WriteBytes(addr, values);
+            return addr;
+        }
+    }
+}
