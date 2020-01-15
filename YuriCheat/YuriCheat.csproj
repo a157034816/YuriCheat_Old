@@ -78,6 +78,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Lib\SQLHelp\SQLCreateTable.cs" />
+    <Compile Include="Lib\SQLHelp\SQLDelete.cs" />
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Setting.xaml.cs">
       <DependentUpon>SettingWindow.xaml</DependentUpon>

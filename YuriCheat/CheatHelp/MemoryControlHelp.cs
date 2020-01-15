@@ -45,10 +45,10 @@ namespace YuriCheat.CheatHelp
         private static extern int VirtualAllocEx(IntPtr hProcess,int lpAddress,int dwSize,short flAllocationType,short flProtect);
 
         [DllImport("Kernel32.dll")]
-        public static extern int VirtualAllocEx(int hProcess,int lpAddress,int dwSize,int flAllocationType,int flProtect);
+        private static extern int VirtualAllocEx(int hProcess,int lpAddress,int dwSize,int flAllocationType,int flProtect);
 
         [DllImport("Kernel32.dll")]
-        public static extern int VirtualFreeEx(int hProcess,int lpAddress,int dwSize,int flAllocationType);
+        private static extern int VirtualFreeEx(int hProcess,int lpAddress,int dwSize,int flAllocationType);
 
         [DllImport("kernel32.dll")]
         private static extern void CloseHandle(IntPtr hObject);
@@ -189,7 +189,7 @@ namespace YuriCheat.CheatHelp
             }
         }
 
-        private static void WriteBytes(long baseAddress, byte[] values)
+        public static void WriteBytes(long baseAddress, byte[] values)
         {
             WriteProcessMemory(CurrentProcess, (IntPtr) baseAddress, values, values.Length, IntPtr.Zero);
         }

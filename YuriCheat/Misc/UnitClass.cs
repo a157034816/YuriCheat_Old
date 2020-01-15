@@ -1,17 +1,21 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using YuriCheat.Annotations;
+using YuriCheat.CheatHelp;
+using YuriCheat.Lib;
+using YuriCheat.Lib.SQLHelp;
 
 namespace YuriCheat.Misc
 {
-    public class UnitClass:INotifyPropertyChanged
+    public class UnitClass : INotifyPropertyChanged
     {
-        private int _id;
+        private long _id;
         private string _name;
         private int _currentMemoryAddr;
         public byte[] Bytes;
 
-        public int ID
+        public long ID
         {
             get => _id;
             set
@@ -31,19 +35,33 @@ namespace YuriCheat.Misc
             }
         }
 
+        public string CurrentMemoryAddrHex => $"{CurrentMemoryAddr:X8}";
+
         public int CurrentMemoryAddr
         {
-            get => _currentMemoryAddr;
+            get
+            {
+                if (_currentMemoryAddr == default)
+                {
+                    _currentMemoryAddr = MemoryControlHelp.AllocAndWriteBytes(Bytes);
+                }
+
+                return _currentMemoryAddr;
+            }
             set
             {
                 _currentMemoryAddr = value;
                 OnPropertyChanged("CurrentMemoryAddr");
             }
         }
-        
+
         public UnitClass()
         {
-            
+        }
+
+        ~UnitClass()
+        {
+            Console.WriteLine(123);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

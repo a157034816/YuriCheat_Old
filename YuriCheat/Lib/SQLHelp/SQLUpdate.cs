@@ -13,7 +13,7 @@ namespace YuriCheat.Lib.SQLHelp
         {
             _set = new List<string>();
         }
-        
+
         public SQLUpdate Table(string str)
         {
             _table = str;
@@ -46,7 +46,7 @@ namespace YuriCheat.Lib.SQLHelp
 
         public string Create()
         {
-            return $"update {_table} set {string.Join(",",_set)} where {_where}";
+            return $"update {_table} set {string.Join(",", _set)} where {_where}";
         }
     }
 }

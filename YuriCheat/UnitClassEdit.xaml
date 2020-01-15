@@ -6,36 +6,49 @@
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
         Title="单位模板编辑器" Height="450" Width="800">
+    <Window.Resources>
+        <DataTemplate x:Key="key1">
+            
+        </DataTemplate>
+    </Window.Resources>
     <Grid>
         <Menu x:Name="Menu" Height="30" VerticalAlignment="Top">
-            <MenuItem Name="MIInsert" Header="从游戏单位复制一个新的到列表" Height="{Binding ElementName=Menu,Path=Height}" Click="MIInsert_OnClick" />
-            <MenuItem Name="MIEdit" Header="编辑列表中的单位模板" Height="{Binding ElementName=Menu,Path=Height}" Click="MIEdit_OnClick" />
-            <MenuItem Name="MIDelete" Header="删除列表中的单位模板" Height="{Binding ElementName=Menu,Path=Height}" Click="MIDelete_OnClick" />
-            <MenuItem Height="{Binding ElementName=Menu,Path=Height}" Focusable="False">
-                <MenuItem.Header>
-                    <StackPanel Orientation="Horizontal" Height="{Binding ElementName=Menu,Path=Height}" >
-                        <Label Content="搜索:" Height="{Binding ElementName=Menu,Path=Height}" />
-                        <TextBox Text="" Width="200" Height="{Binding ElementName=Menu,Path=Height}" />
-                        <Button Content="搜索" Width="30" Height="{Binding ElementName=Menu,Path=Height}" />
-                    </StackPanel>
-                </MenuItem.Header>
+            <MenuItem Header="文件" Height="{Binding ElementName=Menu,Path=Height}" >
+                <MenuItem Header="新建" Height="{Binding ElementName=Menu,Path=Height}"/>
+                <MenuItem Header="读取" Height="{Binding ElementName=Menu,Path=Height}"/>
+                <MenuItem Header="保存" Height="{Binding ElementName=Menu,Path=Height}"/>
             </MenuItem>
+            <MenuItem Header="|" Height="{Binding ElementName=Menu,Path=Height}" IsEnabled="False" />
+            <MenuItem Header="从游戏复制" Height="{Binding ElementName=Menu,Path=Height}" />
+            <MenuItem Header="编辑" Height="{Binding ElementName=Menu,Path=Height}" />
+            <MenuItem Header="删除" Height="{Binding ElementName=Menu,Path=Height}" />
         </Menu>
-        <DataGrid x:Name="UnitClassDataGrid" AutoGenerateColumns="False" CanUserAddRows="False"  Margin="0,30,0,0">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="标记" Width="80" Binding="{Binding Name, Mode=TwoWay}" />
-                <DataGridTextColumn Header="当前分配地址" Width="120" Binding="{Binding CurrentMemoryAddr, Mode=TwoWay}" />
-                <DataGridTemplateColumn Header="按钮组" Width="300">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <Button Content="从游戏中获取并覆盖" />
-                                <Button Content="赋予游戏中选择的单位" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+        <TabControl HorizontalAlignment="Left" Height="379" VerticalAlignment="Top" Width="782" Margin="0,30,0,0">
+            <TabItem Header="TabItem">
+                <Grid Background="#FFE5E5E5"/>
+            </TabItem>
+            <TabItem Header="TabItem">
+                <Grid Background="#FFE5E5E5"/>
+            </TabItem>
+        </TabControl>
+
+        <!-- <DataGrid x:Name="UnitClassDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,30,0,0" IsReadOnly="True"> -->
+        <!--     <DataGrid.Columns> -->
+        <!--         <DataGridTextColumn Header="ID" Width="40" Binding="{Binding ID, Mode=TwoWay}" /> -->
+        <!--         <DataGridTextColumn Header="名称(标记,免得搞混)" Width="150" Binding="{Binding Name, Mode=TwoWay}" /> -->
+        <!--         <DataGridTextColumn Header="当前分配地址" Width="120" Binding="{Binding CurrentMemoryAddrHex}" /> -->
+        <!--         <DataGridTemplateColumn Header="按钮组" Width="250"> -->
+        <!--             <DataGridTemplateColumn.CellTemplate> -->
+        <!--                 <DataTemplate> -->
+        <!--                     <StackPanel Orientation="Horizontal"> -->
+        <!--                         <Button Name="BTN获取并覆盖" Content="从游戏中获取并覆盖" Tag="{Binding ID}" Click="BTN获取并覆盖_OnClick"/> -->
+        <!--                         <Button Name="BTN赋予单位" Content="赋予游戏中选择的单位" Tag="{Binding ID}" Click="BTN赋予单位_OnClick" /> -->
+        <!--                     </StackPanel> -->
+        <!--                 </DataTemplate> -->
+        <!--             </DataGridTemplateColumn.CellTemplate> -->
+        <!--         </DataGridTemplateColumn> -->
+        <!--     </DataGrid.Columns> -->
+        <!-- </DataGrid> -->
+
     </Grid>
 </Window>

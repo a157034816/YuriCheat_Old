@@ -26,6 +26,7 @@ namespace YuriCheat.Lib
     public class DBInstance
     {
         private SQLiteConnection _sqlConnection;
+        private SQLiteCommand _sqLiteCommand;
 
         public DBInstance()
         {
@@ -48,14 +49,19 @@ namespace YuriCheat.Lib
 
         public int Exec(string sql)
         {
-            SQLiteCommand sqLiteCommand = new SQLiteCommand(sql, _sqlConnection);
-            return sqLiteCommand.ExecuteNonQuery();
+            _sqLiteCommand = new SQLiteCommand(sql, _sqlConnection);
+            return _sqLiteCommand.ExecuteNonQuery();
         }
 
         public SQLiteDataReader Query(string sql)
         {
-            SQLiteCommand sqLiteCommand = new SQLiteCommand(sql, _sqlConnection);
-            return sqLiteCommand.ExecuteReader();
+            _sqLiteCommand = new SQLiteCommand(sql, _sqlConnection);
+            return _sqLiteCommand.ExecuteReader();
+        }
+
+        public SQLiteCommand GetCommand()
+        {
+            return _sqLiteCommand;
         }
     }
 }

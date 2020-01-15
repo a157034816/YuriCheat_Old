@@ -216,6 +216,7 @@ namespace YuriCheat
                     StatusBar.Dispatcher?.Invoke(() =>
                     {
                         Global.GameIsRun = false;
+                        Global.UnitClassList = default;
                         MemoryControlHelp.FreeAll();
                         MI启动.IsEnabled = true;
                         MI寻找.IsEnabled = true;
@@ -408,7 +409,8 @@ namespace YuriCheat
                     UnitClass uc = new UnitClass();
                     uc.ID = sqLiteDataReader.GetInt32(0);
                     uc.Name = sqLiteDataReader.GetString(1);
-                    uc.Bytes = Convert.FromBase64String(sqLiteDataReader.GetString(2));
+                    string s = sqLiteDataReader.GetString(2);
+                    uc.Bytes = Convert.FromBase64String(s);
                     Global.UnitClassList.Add(uc);
                 }
             }
@@ -419,7 +421,7 @@ namespace YuriCheat
 
         private void MI测试3_Click(object sender, RoutedEventArgs e)
         {
-            string sql = new SQLInsert().Table("unit_class").SetKV("name","a").Create();
+            string sql = new SQLInsert().Table("unit_class").SetKV("name", "a").Create();
             int a = Global.CheatDb.Exec(sql);
         }
     }

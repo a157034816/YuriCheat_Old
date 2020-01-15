@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SQLite;
 
 namespace YuriCheat.Lib.SQLHelp
 {
@@ -20,7 +21,7 @@ namespace YuriCheat.Lib.SQLHelp
             _table = str;
             return this;
         }
-        
+
         /// <summary>
         /// 只能在Field或者Value的len都为空或者都不为空才可以使用
         /// </summary>
@@ -46,6 +47,18 @@ namespace YuriCheat.Lib.SQLHelp
         public string Create()
         {
             return $"insert into {_table} ({string.Join(",", _field)})values({string.Join(",", _value)})";
+        }
+
+        public long GetLastId(SQLiteCommand cmd, int cmdResult)
+        {
+            cmd.Parameters.Clear();
+            if (cmdResult > 0)
+            {
+                cmd.CommandText = "SELECT last_insert_rowid()";
+                return (long) cmd.ExecuteScalar();
+            }
+            else
+                return -1;
         }
     }
 }
