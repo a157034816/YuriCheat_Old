@@ -3,12 +3,10 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using YuriCheat.Annotations;
 using YuriCheat.CheatHelp;
-using YuriCheat.Lib;
-using YuriCheat.Lib.SQLHelp;
 
-namespace YuriCheat.Misc
+namespace YuriCheat.Model.UnitEdit
 {
-    public class UnitClass : INotifyPropertyChanged
+    public sealed class UnitClassModel : INotifyPropertyChanged
     {
         private long _id;
         private string _name;
@@ -55,11 +53,11 @@ namespace YuriCheat.Misc
             }
         }
 
-        public UnitClass()
+        public UnitClassModel()
         {
         }
 
-        ~UnitClass()
+        ~UnitClassModel()
         {
             Console.WriteLine(123);
         }
@@ -67,7 +65,7 @@ namespace YuriCheat.Misc
         public event PropertyChangedEventHandler PropertyChanged;
 
         [NotifyPropertyChangedInvocator]
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        private void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

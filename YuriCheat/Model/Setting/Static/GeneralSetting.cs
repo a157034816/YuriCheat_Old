@@ -1,8 +1,8 @@
 ﻿using System.IO;
 
-namespace YuriCheat.Misc.Setting
+namespace YuriCheat.Model.Setting.Static
 {
-    public static class 通用设置
+    public static class GeneralSetting
     {
         public static string GameName => Path.GetFileNameWithoutExtension(GamePath);
 

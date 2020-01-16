@@ -22,7 +22,13 @@ using YuriCheat.CheatHelp;
 using YuriCheat.Lib;
 using YuriCheat.Lib.SQLHelp;
 using YuriCheat.Misc;
-using YuriCheat.Misc.Setting;
+using YuriCheat.Model.Setting;
+using YuriCheat.Model.Setting.Static;
+using YuriCheat.Model.UnitEdit;
+using YuriCheat.View;
+using YuriCheat.View.Setting;
+using YuriCheat.View.UnitEdit;
+using GeneralSetting = YuriCheat.Model.Setting.Static.GeneralSetting;
 using Path = System.IO.Path;
 
 namespace YuriCheat
@@ -59,7 +65,7 @@ namespace YuriCheat
             }
 
             IniInit();
-            SQLiteinit();
+//            SQLiteinit();
 
             _playerList = new List<Player>();
             for (var i = 0; i < 8; i++)
@@ -82,37 +88,37 @@ namespace YuriCheat
             Global.Config.OpenFile("./config.ini");
 
             var path = "";
-            path = 通用设置.GamePath;
+            path = GeneralSetting.GamePath;
             if (!File.Exists(path))
             {
                 Global.INIChangeGamePath();
             }
 
-            path = 通用设置.Ra2Path;
+            path = GeneralSetting.Ra2Path;
             if (!File.Exists(path))
             {
                 Global.INIChangeRa2Path();
             }
         }
 
-        private void SQLiteinit()
-        {
-            Global.CheatDb = SQLiteHelp.Open("YuriCheat");
-            string sql;
-            sql = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='unit_class';";
-            SQLiteDataReader sqLiteDataReader = Global.CheatDb.Query(sql);
-            sqLiteDataReader.Read();
-            int count = sqLiteDataReader.GetInt32(0);
-            if (count == 0)
-            {
-                sql = new SQLCreateTable().Table("unit_class")
-                    .InsertField("id", FieldType.Integer, true, true)
-                    .InsertField("name", FieldType.Text)
-                    .InsertField("data", FieldType.Blob)
-                    .Create();
-                Global.CheatDb.Exec(sql);
-            }
-        }
+//        private void SQLiteinit()
+//        {
+//            Global.CheatDb = SQLiteHelp.Open("YuriCheat");
+//            string sql;
+//            sql = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='unit_class';";
+//            SQLiteDataReader sqLiteDataReader = Global.CheatDb.Query(sql);
+//            sqLiteDataReader.Read();
+//            int count = sqLiteDataReader.GetInt32(0);
+//            if (count == 0)
+//            {
+//                sql = new SQLCreateTable().Table("unit_class")
+//                    .InsertField("id", FieldType.Integer, true, true)
+//                    .InsertField("name", FieldType.Text)
+//                    .InsertField("data", FieldType.Blob)
+//                    .Create();
+//                Global.CheatDb.Exec(sql);
+//            }
+//        }
 
         private void CreateTimer(TimerAction timer)
         {
@@ -123,18 +129,18 @@ namespace YuriCheat
         void RunGame()
         {
             //找不到gamemd进程
-            if (ProcessHelp.GetPidByProcessName(通用设置.GameName) == 0)
+            if (ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0)
             {
                 //启动ra2md
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = 通用设置.Ra2Path,
+                    FileName = GeneralSetting.Ra2Path,
                     Arguments = "-win",
                     WindowStyle = ProcessWindowStyle.Normal
                 };
                 //启动的应用程序名称
                 Process.Start(startInfo);
-                if (!通用设置.NoBoxRun)
+                if (!GeneralSetting.NoBoxRun)
                 {
                     MessageBox.Show("正在运行游戏", "提示");
                 }
@@ -149,7 +155,7 @@ namespace YuriCheat
         {
             try
             {
-                if (!通用设置.NoBoxFind)
+                if (!GeneralSetting.NoBoxFind)
                 {
                     if (!isRunGame)
                     {
@@ -168,12 +174,12 @@ namespace YuriCheat
                     flag = false;
                 }));
                 thread.Start();
-                while (ProcessHelp.GetPidByProcessName(通用设置.GameName) == 0 && flag)
+                while (ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0 && flag)
                 {
                 }
 
                 thread.Abort();
-                if (ProcessHelp.GetPidByProcessName(通用设置.GameName) == 0 && !flag)
+                if (ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0 && !flag)
                 {
                     MessageBox.Show("修改器未找到游戏", "提示");
                     return;
@@ -182,7 +188,7 @@ namespace YuriCheat
                 //只要找到就checkbox,并开启线程
                 Global.GameIsRun = true;
                 BaseGrid.IsEnabled = true;
-                MemoryControlHelp.OpenProcess(通用设置.GameName);
+                MemoryControlHelp.OpenProcess(GeneralSetting.GameName);
                 MI启动.IsEnabled = false;
                 MI寻找.IsEnabled = false;
                 CreateTimer(delegate()
@@ -210,7 +216,7 @@ namespace YuriCheat
                         });
 
                         Thread.Sleep(500);
-                    } while (ProcessHelp.GetPidByProcessName(通用设置.GameName) != 0);
+                    } while (ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) != 0);
 
                     //直到没找到
                     StatusBar.Dispatcher?.Invoke(() =>
@@ -353,6 +359,24 @@ namespace YuriCheat
             }
         }
 
+        private void CB_消除黑幕_OnClick(object sender, RoutedEventArgs e)
+        {
+            int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+            int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+            Asm asm = new Asm();
+            asm.Pushad();
+            asm.Push_EBX();
+            asm.Mov_EDX(playerbaseAddr);
+            asm.Mov_ECX(0x87F7E8);
+            asm.Push_EDX();
+            asm.Mov_EBX(0x00577D90);
+            asm.Call_EBX();
+            asm.Pop_EBX();
+            asm.Popad();
+            asm.Ret();
+            asm.RunAsm(ProcessHelp.GetPidByProcessName(GeneralSetting.GameName));
+        }
+
         #endregion
 
         private byte[] 测试values;
@@ -379,34 +403,16 @@ namespace YuriCheat
             MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, UnitClass);
         }
 
-        private void CB_消除黑幕_OnClick(object sender, RoutedEventArgs e)
-        {
-            int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-            int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-            Asm asm = new Asm();
-            asm.Pushad();
-            asm.Push_EBX();
-            asm.Mov_EDX(playerbaseAddr);
-            asm.Mov_ECX(0x87F7E8);
-            asm.Push_EDX();
-            asm.Mov_EBX(0x00577D90);
-            asm.Call_EBX();
-            asm.Pop_EBX();
-            asm.Popad();
-            asm.Ret();
-            asm.RunAsm(ProcessHelp.GetPidByProcessName(通用设置.GameName));
-        }
-
         private void MI单位模板编辑器_Click(object sender, RoutedEventArgs e)
         {
             if (Global.UnitClassList == default)
             {
-                Global.UnitClassList = new List<UnitClass>();
+                Global.UnitClassList = new List<UnitClassModel>();
                 string sql = new SQLQuery().Table("unit_class").Order("id").Create();
                 SQLiteDataReader sqLiteDataReader = Global.CheatDb.Query(sql);
                 while (sqLiteDataReader.Read())
                 {
-                    UnitClass uc = new UnitClass();
+                    UnitClassModel uc = new UnitClassModel();
                     uc.ID = sqLiteDataReader.GetInt32(0);
                     uc.Name = sqLiteDataReader.GetString(1);
                     string s = sqLiteDataReader.GetString(2);
@@ -415,7 +421,7 @@ namespace YuriCheat
                 }
             }
 
-            var unitClassEdit = new UnitClassEdit();
+            var unitClassEdit = new UnitEdit();
             unitClassEdit.Show();
         }
 

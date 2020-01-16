@@ -1,0 +1,29 @@
+﻿<Window x:Class="YuriCheat.View.Setting.SettingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:YuriCheat"
+        mc:Ignorable="d"
+        Title="Setting" Height="397" Width="539">
+    <Window.Resources>
+    </Window.Resources>
+    <Grid>
+        <TabControl Name="TabControl" Margin="0,10,10,10">
+            <TabItem Header="通用">
+                <Grid Background="#FFE5E5E5">
+                    <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="game路径" VerticalAlignment="Top" Margin="12,11,0,0"/>
+                    <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=General.GamePath}" Margin="72,10,10,0" VerticalAlignment="Top"/>
+                    <Button Content="..." Margin="0,10,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeGamePath_OnClick"/>
+
+                     <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="ra2路径" VerticalAlignment="Top" Margin="12,37,0,0"/> 
+                     <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=General.Ra2Path}" Margin="72,36,10,0" VerticalAlignment="Top"/> 
+                     <Button Content="..." Margin="0,36,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeRa2Path_OnClick"/> 
+                     
+                     <CheckBox Content="取消提示框:使用修改器启动游戏" IsChecked="{Binding Path=General.NoBoxRun}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top"/> 
+                     <CheckBox Content="取消提示框:使用修改器寻找游戏" IsChecked="{Binding Path=General.NoBoxFind}" HorizontalAlignment="Left" Margin="10,80,0,0" VerticalAlignment="Top"/> 
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,20 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SQLite;
-using System.Globalization;
-using System.Windows;
-using System.Windows.Controls;
-using YuriCheat.CheatHelp;
-using YuriCheat.Lib.SQLHelp;
-using YuriCheat.Misc;
+﻿using System.Windows;
 
-
-
-namespace YuriCheat
+namespace YuriCheat.View.UnitEdit
 {
-    public partial class UnitClassEdit : Window
+    public partial class UnitEdit : Window
     {
-        public UnitClassEdit()
+        public UnitEdit()
         {
             InitializeComponent();
             
