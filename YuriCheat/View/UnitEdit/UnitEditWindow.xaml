@@ -1,4 +1,4 @@
-﻿<Window x:Class="YuriCheat.View.UnitEdit.UnitEdit"
+﻿<Window x:Class="YuriCheat.View.UnitEdit.UnitEditWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,7 +7,13 @@
         mc:Ignorable="d"
         Title="单位模板编辑器" Height="450" Width="800">
     <Window.Resources>
-        
+        <DataTemplate x:Key="TypePage">
+            <Grid Background="#FFE5E5E5">
+                <!--<TextBlock Text="英文名称" Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,5,0,0" TextAlignment="Center"></TextBlock>-->
+                <ListBox HorizontalAlignment="Left" Width="100" ItemsSource="{Binding Path=UnitList}"/>
+
+            </Grid>
+        </DataTemplate>
     </Window.Resources>
     <Grid>
         <Menu x:Name="Menu" Height="30" VerticalAlignment="Top">
@@ -17,17 +23,31 @@
                 <MenuItem Header="保存" Height="{Binding ElementName=Menu,Path=Height}"/>
             </MenuItem>
             <MenuItem Header="|" Height="{Binding ElementName=Menu,Path=Height}" IsEnabled="False" />
-            <MenuItem Header="从游戏复制" Height="{Binding ElementName=Menu,Path=Height}" />
-            <MenuItem Header="编辑" Height="{Binding ElementName=Menu,Path=Height}" />
-            <MenuItem Header="删除" Height="{Binding ElementName=Menu,Path=Height}" />
+            <MenuItem Header="从游戏复制" Height="{Binding ElementName=Menu,Path=Height}" Click="MenuItem_OnClick"/>
+            <MenuItem Header="新建" Height="{Binding ElementName=Menu,Path=Height}" Click="MenuItem_OnClick"/>
+            <MenuItem Header="编辑" Height="{Binding ElementName=Menu,Path=Height}" Click="MenuItem_OnClick" />
+            <MenuItem Header="删除" Height="{Binding ElementName=Menu,Path=Height}" Click="MenuItem_OnClick" />
         </Menu>
-        <TabControl HorizontalAlignment="Left" Height="379" VerticalAlignment="Top" Width="782" Margin="0,30,0,0">
-            <TabItem Header="TabItem">
-                <Grid Background="#FFE5E5E5"/>
+        <TabControl Name="TabControl" Margin="0,30,10,10">
+            <TabItem Header="建筑" ContentTemplate="{StaticResource TypePage}" DataContext="{Binding Path=BuildingViewModel}">
             </TabItem>
-            <TabItem Header="TabItem">
-                <Grid Background="#FFE5E5E5"/>
+            <TabItem Header="步兵" ContentTemplate="{StaticResource TypePage}" DataContext="{Binding Path=InfantryViewModel}">
             </TabItem>
+            <TabItem Header="战车" DataContext="{Binding Path=VehicleViewModel}">
+                <Grid Background="#FFE5E5E5">
+
+                </Grid>
+            </TabItem>
+            <TabItem Header="飞行器" DataContext="{Binding Path=AircraftViewModel}">
+                <Grid Background="#FFE5E5E5">
+
+                </Grid>
+            </TabItem>
+            <!-- <TabItem Header="武器弹头" DataContext="{Binding Path=WarheadViewModel}"> -->
+            <!--     <Grid Background="#FFE5E5E5"> -->
+            <!-- -->
+            <!--     </Grid> -->
+            <!-- </TabItem> -->
         </TabControl>
 
         <!-- <DataGrid x:Name="UnitClassDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,30,0,0" IsReadOnly="True"> -->

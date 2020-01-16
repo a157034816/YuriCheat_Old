@@ -11,65 +11,21 @@
         <DataTemplate x:Key="PlayerViewTemplate">
             <StackPanel Margin="5,5,0,0">
                 <CheckBox Name="CB_快速建造" Content="快速建造" IsChecked="{Binding Path=快速建造}" />
-                <CheckBox Name="CB_AI帮玩" Content="AI帮玩" Margin="0,5,0,0"
-                          IsChecked="{Binding Path=AI帮玩}" />
+                <CheckBox Name="CB_AI帮玩" Content="AI帮玩" Margin="0,5,0,0" IsChecked="{Binding Path=AI帮玩}" />
                 <!-- <TextBox Name="TB_金钱数量" Text="{Binding Path=金钱数量}" Margin="0,5,0,0" Tag="{Binding Path=ID}" -->
                 <!--          TextChanged="TB_金钱数量_OnTextChanged" /> -->
                 <TextBlock Text="待续..." Margin="0,5,0,0" />
             </StackPanel>
         </DataTemplate>
-        <DataTemplate x:Key="UnitCheatTemplate">
-            <Grid Margin="0,5,0,0">
-                <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=g_Heigth}">
-                    <CheckBox Content="启用 | " IsChecked="{Binding Path=LevelCheck}" Height="{Binding Path=g_Heigth}"
-                              ToolTip="{Binding Path=ToolTip_Check}" />
-                    <TextBlock Text="单位等级" />
-                    <ComboBox Width="70" Height="{Binding Path=g_Heigth}" SelectedIndex="{Binding Path=Level}">
-                        <ComboBoxItem Content="普通" Tag="0" />
-                        <ComboBoxItem Content="一等兵" Tag="1" />
-                        <ComboBoxItem Content="三等兵" Tag="2" />
-                    </ComboBox>
-                </StackPanel>
-                <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=g_Heigth}"
-                            Margin="0,25,0,0">
-                    <CheckBox Content="启用 | " IsChecked="{Binding Path=AttackCheck}" Height="{Binding Path=g_Heigth}"
-                              ToolTip="{Binding Path=ToolTip_Check}" />
-                    <TextBlock Text="攻击倍数" />
-                    <TextBox Text="{Binding Path=Attack}" Width="70" Height="{Binding Path=g_Heigth}" />
-                </StackPanel>
-                <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=g_Heigth}"
-                            Margin="0,50,0,0">
-                    <CheckBox Content="启用 | " IsChecked="{Binding Path=ArmorCheck}" Height="{Binding Path=g_Heigth}"
-                              ToolTip="{Binding Path=ToolTip_Check}" />
-                    <TextBlock Text="护甲倍数" />
-                    <TextBox Text="{Binding Path=Armor}" Width="70" Height="{Binding Path=g_Heigth}" />
-                </StackPanel>
-                <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=g_Heigth}"
-                            Margin="0,75,0,0">
-                    <CheckBox Content="启用 | " IsChecked="{Binding Path=SpeedCheck}" Height="{Binding Path=g_Heigth}"
-                              ToolTip="{Binding Path=ToolTip_Check}" />
-                    <TextBlock Text="速度倍数" />
-                    <TextBox Text="{Binding Path=Speed}" Width="70" Height="{Binding Path=g_Heigth}" />
-                </StackPanel>
-                <TextBlock Text="待续..." VerticalAlignment="Top" Margin="0,150,0,0" />
-                <Button Content="修改" VerticalAlignment="Bottom" Click="Cheat_OnClick" />
-            </Grid>
-        </DataTemplate>
     </Window.Resources>
-    <Grid>
+    <Grid Name="BaseGrid">
         <Menu Name="Menu" Background="Bisque" VerticalAlignment="Top" Height="30">
             <MenuItem Header="游戏" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Name="MI启动" Header="启动" Click="RunGame_OnClick" />
-                <MenuItem Name="MI寻找" Header="寻找" Click="FindGame_OnClick" />
+                <MenuItem Header="启动" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Header="其他" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Name="MI单位模板编辑器" Header="单位模板编辑器" Click="MI单位模板编辑器_Click" />
-                <MenuItem Name="MI选项" Header="选项" Click="MI选项_Click" />
-            </MenuItem>
-            <MenuItem Header="测试" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Name="MI测试1" Header="复制单位并创建新单位类" Click="MI测试1_Click" />
-                <MenuItem Name="MI测试2" Header="赋值改单位为新单位类" Click="MI测试2_Click" />
-                <MenuItem Name="MI测试3" Header="dbTest" Click="MI测试3_Click" />
+                <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" />
+                <MenuItem Header="选项" Click="MenuItem_OnClick" />
             </MenuItem>
         </Menu>
         <!-- <StackPanel Width="1" Height="200" Background="Black" Tag="竖杠" Margin="90,22,0,0" HorizontalAlignment="Left" -->
@@ -78,14 +34,14 @@
             <StatusBarItem Content="游戏状态:" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <StatusBarItem>
                 <StatusBarItem.Content>
-                    <ProgressBar Name="GameIsRun" Width="15" Height="15" />
+                    <ProgressBar Width="15" Height="15" Value="{Binding Path=Info.GameIsRunValue}" />
                 </StatusBarItem.Content>
             </StatusBarItem>
             <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <StatusBarItem Content="对局状态:" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <StatusBarItem>
                 <StatusBarItem.Content>
-                    <ProgressBar Name="CombatIsRun" Width="15" Height="15" />
+                    <ProgressBar Width="15" Height="15" Value="{Binding Path=Info.CombatIsRunValue}" />
                 </StatusBarItem.Content>
             </StatusBarItem>
             <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
@@ -93,12 +49,12 @@
             <StatusBarItem Name="提示文本" Content="" Height="{Binding ElementName=StatusBar,Path=Height}" />
         </StatusBar>
 
-        <Grid Name="BaseGrid" IsEnabled="False">
+        <Grid IsEnabled="{Binding Path=Info.AllIsEnable}">
             <GroupBox Header="玩家操作" Width="200" HorizontalAlignment="Left" Margin="0,35,0,35">
                 <Grid>
                     <StackPanel>
                         <Label Content="玩家对象:" />
-                        <ComboBox Name="PlayerList" SelectionChanged="PlayerList_SelectionChanged">
+                        <ComboBox ItemsSource="{Binding Path=Info.PlayerList}" SelectionChanged="PlayerList_SelectionChanged">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Name}" Width="100" />
@@ -108,24 +64,48 @@
                     </StackPanel>
                     <Grid Margin="0,49,0,0">
                         <Rectangle Fill="#FFF4F4F5" Stroke="Black" Margin="0,0,0,0" />
-                        <UserControl ContentTemplate="{StaticResource PlayerViewTemplate}"
-                                     Content="{Binding ElementName=PlayerList,Path=SelectedItem}" />
+                        <UserControl ContentTemplate="{StaticResource PlayerViewTemplate}" Content="{Binding Path=Info.CurrentPlayer}" />
                     </Grid>
                 </Grid>
             </GroupBox>
             <GroupBox Header="杂项" Width="200" HorizontalAlignment="Left" Margin="205,35,0,35">
                 <Grid Margin="0,5,0,0">
                     <StackPanel Margin="5,0,0,0">
-                        <CheckBox Content="金钱不减" Margin="0,5,0,0" Click="CB_金钱不减_OnClick" />
-                        <CheckBox Content="随处建造" Margin="0,5,0,0" Click="CB_随处建造_OnClick" />
-                        <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0"
-                                Click="CB_消除黑幕_OnClick" />
+                        <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" />
+                        <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" />
+                        <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" />
                         <TextBlock Text="待续..." Margin="0,5,0,0" />
                     </StackPanel>
                 </Grid>
             </GroupBox>
             <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="410,35,0,35">
-                <UserControl Name="UnitCheat" ContentTemplate="{StaticResource UnitCheatTemplate}" />
+                <Grid Name="UnitCheat" Margin="0,5,0,0">
+                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                        <TextBlock Text="单位等级" />
+                        <ComboBox Width="70" Height="{Binding Path=GeneralHeigth}" SelectedIndex="{Binding Path=Level}">
+                            <ComboBoxItem Content="普通" Tag="0" />
+                            <ComboBoxItem Content="一等兵" Tag="1" />
+                            <ComboBoxItem Content="三等兵" Tag="2" />
+                        </ComboBox>
+                        <Button Content="修改" Width="70" Tag="等级" Click="Button_OnClick"></Button>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,25,0,0">
+                        <TextBlock Text="攻击倍数" />
+                        <TextBox Text="{Binding Path=Attack}" Width="70" Height="{Binding Path=GeneralHeigth}" />
+                        <Button Content="修改" Width="70" Tag="攻击倍数" Click="Button_OnClick"></Button>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,50,0,0">
+                        <TextBlock Text="护甲倍数" />
+                        <TextBox Text="{Binding Path=Armor}" Width="70" Height="{Binding Path=GeneralHeigth}" />
+                        <Button Content="修改" Width="70" Tag="护甲倍数" Click="Button_OnClick"></Button>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,75,0,0">
+                        <TextBlock Text="速度倍数" />
+                        <TextBox Text="{Binding Path=Speed}" Width="70" Height="{Binding Path=GeneralHeigth}" />
+                        <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick"></Button>
+                    </StackPanel>
+                    <TextBlock Text="待续..." VerticalAlignment="Top" Margin="0,100,0,0" />
+                </Grid>
             </GroupBox>
         </Grid>
     </Grid>

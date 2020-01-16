@@ -1,13 +1,53 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
+using YuriCheat.Lib;
+using YuriCheat.ViewModel.UnitEdit;
 
 namespace YuriCheat.View.UnitEdit
 {
-    public partial class UnitEdit : Window
+    public partial class UnitEditWindow : Window
     {
-        public UnitEdit()
+        private UnitEditViewModel _unitEditViewModel;
+
+        public UnitEditWindow()
         {
             InitializeComponent();
-            
+
+            _unitEditViewModel = new UnitEditViewModel();
+            TabControl.DataContext = _unitEditViewModel;
+        }
+
+        private void MenuItem_OnClick(object sender, RoutedEventArgs e)
+        {
+            MenuItem mi = sender as MenuItem;
+            switch (mi.Header)
+            {
+                case "从游戏复制":
+                    int num = YuriCheatHelp.GetUnitsNum();
+                    switch (num)
+                    {
+                        case 0:
+                            MessageBox.Show("当前没有单位被选中");
+                            break;
+                        case 1:
+                            //TODO:这个地方做事情
+                            break;
+                        default:
+                            MessageBox.Show("你选择了超过一个单位,意义变得不明确了");
+                            break;
+                    }
+
+                    break;
+                case "新建":
+
+                    break;
+                case "编辑":
+
+                    break;
+                case "删除":
+
+                    break;
+            }
         }
     }
 }

@@ -23,7 +23,7 @@ namespace YuriCheat.Lib.SQLHelp
         }
 
         /// <summary>
-        /// 只能在Field或者Value的len都为空或者都不为空才可以使用
+        /// 只能在Field或者Value的len一致
         /// </summary>
         /// <param name="fstr"></param>
         /// <param name="vstr"></param>
@@ -39,6 +39,28 @@ namespace YuriCheat.Lib.SQLHelp
             {
                 _field.Add(fstr);
                 _value.Add($"'{vstr}'");
+            }
+
+            return this;
+        }
+
+        /// <summary>
+        /// 只能在Field或者Value的len一致
+        /// </summary>
+        /// <param name="fstr"></param>
+        /// <param name="vstr"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public SQLInsert SetKV(string fstr, byte[] vstr)
+        {
+            if (_value.Count != _field.Count)
+            {
+                throw new Exception("只能在Field和Value的len相等才可以使用AddFV");
+            }
+            else
+            {
+                _field.Add(fstr);
+                _value.Add($"'{Convert.ToBase64String(vstr)}'");
             }
 
             return this;

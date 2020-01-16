@@ -5,11 +5,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="Setting" Height="397" Width="539">
+        Title="选项" Height="397" Width="539" ResizeMode="NoResize">
     <Window.Resources>
     </Window.Resources>
     <Grid>
-        <TabControl Name="TabControl" Margin="0,10,10,10">
+        <TabControl Name="TabControl">
             <TabItem Header="通用">
                 <Grid Background="#FFE5E5E5">
                     <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="game路径" VerticalAlignment="Top" Margin="12,11,0,0"/>

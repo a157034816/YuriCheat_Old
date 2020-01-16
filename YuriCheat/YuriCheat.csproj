@@ -85,21 +85,35 @@
     <Compile Include="Lib\Misc\UnitCheats.cs" />
     <Compile Include="Lib\SQLHelp\SQLCreateTable.cs" />
     <Compile Include="Lib\SQLHelp\SQLDelete.cs" />
+    <Compile Include="Lib\YuriCheatHelp.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Model\Main\WindowInfo.cs" />
     <Compile Include="Model\Setting\GeneralSettingModel.cs" />
-    <Compile Include="Model\Setting\SettingBase.cs" />
     <Compile Include="Model\Setting\Static\GeneralSetting.cs" />
+    <Compile Include="Model\UnitEdit\AircraftModel.cs" />
+    <Compile Include="Model\UnitEdit\UnitBaseModel.cs" />
+    <Compile Include="Model\UnitEdit\VehicleModel.cs" />
+    <Compile Include="Model\UnitEdit\InfantryModel.cs" />
+    <Compile Include="Model\UnitEdit\BuildingModel.cs" />
     <Compile Include="Model\UnitEdit\UnitClassModel.cs" />
+    <Compile Include="Model\UnitEdit\WarheadModel.cs" />
     <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="ViewModel\Main\MainViewModel.cs" />
     <Compile Include="ViewModel\Setting\SettingViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\Page\AircraftViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\Page\BuildingViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\Page\InfantryViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\Page\VehicleViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\Page\WarheadViewModel.cs" />
+    <Compile Include="ViewModel\UnitEdit\UnitEditViewModel.cs" />
     <Compile Include="View\Setting\SettingWindow.xaml.cs">
       <DependentUpon>SettingWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UnitEdit\UnitEdit.xaml.cs">
-      <DependentUpon>UnitEdit.xaml</DependentUpon>
+      <DependentUpon>UnitEditWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
@@ -119,7 +133,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UnitEdit\UnitEdit.xaml" />
+    <Page Include="View\UnitEdit\UnitEditWindow.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">

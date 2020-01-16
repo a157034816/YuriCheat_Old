@@ -10,30 +10,21 @@ using YuriCheat.Misc;
 using YuriCheat.Model.Setting;
 using YuriCheat.Model.Setting.Static;
 using YuriCheat.Model.UnitEdit;
+using YuriCheat.View.UnitEdit;
 using GeneralSetting = YuriCheat.Model.Setting.Static.GeneralSetting;
 
 namespace YuriCheat
 {
     static class Global
     {
-        public static bool GameIsRun
-        {
-            get => MainWindow.GameIsRun.Value == 100;
-            set => MainWindow.GameIsRun.Value = value ? 100 : 0;
-        }
-
-        public static bool CombatIsRun
-        {
-            get => MainWindow.CombatIsRun.Value == 100;
-            set => MainWindow.CombatIsRun.Value = value ? 100 : 0;
-        }
 
         public static MainWindow MainWindow { get; set; }
-        public static List<UnitClassModel> UnitClassList { get; set; }
-        public static DBInstance CheatDb;
+        public static UnitEditWindow UnitClassEdit { get; set; }
 
-        public static iniHelp Config;
-        public static OpenFileDialog OpenFileDialog = new OpenFileDialog();
+//        public static DBInstance CheatDb;
+
+        public static iniHelp OptionConfig;
+        private static readonly OpenFileDialog OpenFileDialog = new OpenFileDialog();
 
         public static void INIChangeGamePath()
         {
