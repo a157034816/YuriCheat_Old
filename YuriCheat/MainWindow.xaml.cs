@@ -8,7 +8,6 @@ using System.Windows.Controls;
 using YuriCheat.CheatHelp;
 using YuriCheat.Lib;
 using YuriCheat.Lib.Misc;
-using YuriCheat.Lib.SQLHelp;
 using YuriCheat.Misc;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
@@ -276,7 +275,7 @@ namespace YuriCheat
         {
             int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
             int UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase, typeof(int));
-            string sql = new SQLQuery().Table("test").Create();
+            //string sql = new SQLQuery().Table("test").Create();
 //            SQLiteDataReader sqLiteDataReader = _db.Query(sql); 
 //            sqLiteDataReader.Read();
 //            byte[] bytes = Convert.FromBase64String(sqLiteDataReader.GetString(2));
