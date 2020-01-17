@@ -2,15 +2,18 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Interop;
 using YuriCheat.Lib;
 using YuriCheat.Lib.CheatHelp;
 using YuriCheat.Lib.CheatHelp.HotKeyHelp;
 using YuriCheat.Lib.Misc;
 using YuriCheat.Model.Main;
-using YuriCheat.Model.Setting.Static;
+using YuriCheat.Model.Setting;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
@@ -27,12 +30,14 @@ namespace YuriCheat
         private UnitsCheat Cheat { get;}
 
         public MainViewModel MainViewModel { get; }
+        public IntPtr Hwnd;
 
         public MainWindow()
         {
             InitializeComponent();
 
             MainViewModel = new MainViewModel();
+            Global.MainWindow = this;
             BaseGrid.DataContext = MainViewModel;
             
             Cheat = new UnitsCheat();
@@ -40,9 +45,6 @@ namespace YuriCheat
             
             Init();
 
-            byte[] bytes = new byte[] {0, 0, 0, 0, 0, 0, 0xF0, 0xBF};
-            bytes =  BitConverter.GetBytes((double)-1);
-            Console.WriteLine(BitConverter.ToDouble(bytes, 0));
         }
 
         private void Init()
@@ -62,45 +64,72 @@ namespace YuriCheat
             Global.OptionConfig.OpenFile("./Config.ini");
 
             var path = "";
-            path = GeneralSetting.GamePath;
+            path = Global.SettingWindow.General.GamePath;
             if (!File.Exists(path))
             {
                 Global.INIChangeGamePath();
             }
 
-            path = GeneralSetting.Ra2Path;
+            path = Global.SettingWindow.General.Ra2Path;
             if (!File.Exists(path))
             {
                 Global.INIChangeRa2Path();
             }
         }
 
-//        protected override void OnSourceInitialized(EventArgs e)
-//        {
-//            base.OnSourceInitialized(e);
-//            // 获取窗体句柄
-//            IntPtr mHwnd = new WindowInteropHelper(this).Handle;
-//            HwndSource hWndSource = HwndSource.FromHwnd(mHwnd);
-//            // 添加处理程序
-//            if (hWndSource != null) hWndSource.AddHook(WndProc);
-//        }
-//        
-//        /// <summary>
-//        /// 窗体回调函数，接收所有窗体消息的事件处理函数
-//        /// </summary>
-//        /// <param name="hWnd">窗口句柄</param>
-//        /// <param name="msg">消息</param>
-//        /// <param name="wideParam">附加参数1</param>
-//        /// <param name="longParam">附加参数2</param>
-//        /// <param name="handled">是否处理</param>
-//        /// <returns>返回句柄</returns>
-//        private IntPtr WndProc(IntPtr hWnd, int msg, IntPtr wideParam, IntPtr longParam, ref bool handled)
-//        {
-//            var hotkeySetting = new EHotKeySetting();
-//            switch (msg)
-//            {
-//                case HotKeyManager.WM_HOTKEY:
-//                    int sid = wideParam.ToInt32();
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            // 获取窗体句柄
+            Hwnd = new WindowInteropHelper(this).Handle;
+            HwndSource hWndSource = HwndSource.FromHwnd(Hwnd);
+            // 添加处理程序
+            if (hWndSource != null) hWndSource.AddHook(WndProc);
+        }
+
+        protected override void OnContentRendered(EventArgs e)
+        {
+            base.OnContentRendered(e);
+
+            foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
+            {
+                if (model.Check)
+                {
+                    model.Check = model.Check;
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// 窗体回调函数，接收所有窗体消息的事件处理函数
+        /// </summary>
+        /// <param name="hWnd">窗口句柄</param>
+        /// <param name="msg">消息</param>
+        /// <param name="wideParam">附加参数1</param>
+        /// <param name="longParam">附加参数2</param>
+        /// <param name="handled">是否处理</param>
+        /// <returns>返回句柄</returns>
+        private IntPtr WndProc(IntPtr hWnd, int msg, IntPtr wideParam, IntPtr longParam, ref bool handled)
+        {
+            switch (msg)
+            {
+                case HotKeyManager.WM_HOTKEY:
+                    int sid = wideParam.ToInt32();
+//                    Console.WriteLine($@"hWnd:{hWnd},
+//                        msg:{msg},
+//                        wideParam:{wideParam},
+//                        longParam:{longParam},
+//                        handled:{handled},
+//                        sid:{sid}");
+                    foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
+                    {
+                        if (model.HotKeyStartId == sid)
+                        {
+                            model.Exec();
+                        }
+                    }
+                    break;
 //                    if (sid == m_HotKeySettings[EHotKeySetting.全屏])
 //                    {
 //                        hotkeySetting = EHotKeySetting.全屏;
@@ -144,9 +173,9 @@ namespace YuriCheat
 //                    MessageBox.Show(string.Format("触发【{0}】快捷键", hotkeySetting.ToString()));
 //                    handled = true;
 //                    break;
-//            }
-//            return IntPtr.Zero;
-//        }
+            }
+            return IntPtr.Zero;
+        }
 
 //        private void SQLiteinit()
 //        {
@@ -173,17 +202,27 @@ namespace YuriCheat
             switch (MI.Header)
             {
                 case "启动":
-                    if (GeneralSetting.Ra2Path!= "" && ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0)
+                    if (Global.SettingWindow.General.Ra2Path!= "" && ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) == 0)
                     {
+                        StringBuilder sb = new StringBuilder();
+                        if (Global.SettingWindow.General.IsWindowRun)
+                        {
+                            sb.Append(" -win");
+                        }
+                        if (Global.SettingWindow.General.TaskSpeedIsOk)
+                        {
+                            sb.Append(" -speedcontrol");
+                        }
+                        
                         var startInfo = new ProcessStartInfo
                         {
-                            FileName = GeneralSetting.Ra2Path,
-                            Arguments = "-speedcontrol -win",
+                            FileName = Global.SettingWindow.General.Ra2Path,
+                            Arguments = sb.ToString(),
                             WindowStyle = ProcessWindowStyle.Normal
                         };
                         //启动的应用程序名称
                         Process.Start(startInfo);
-                        if (!GeneralSetting.NoBoxRun)
+                        if (!Global.SettingWindow.General.NoBoxRun)
                         {
                             MessageBox.Show("正在运行游戏", "提示");
                         }
@@ -210,12 +249,10 @@ namespace YuriCheat
 //                        }
 //                    }
 
-                    Global.UnitClassEdit = new UnitEditWindow();
-                    Global.UnitClassEdit.Show();
+                    Global.UnitClassEditWindow.Show();
                     break;
                 case "选项":
-                    SettingWindow settingWindow = new SettingWindow();
-                    settingWindow.Show();
+                    Global.SettingWindow.Show();
                     break;
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
@@ -223,10 +260,9 @@ namespace YuriCheat
             }
         }
 
-        private void Button_OnClick(object sender, RoutedEventArgs e)
+        public void Button_OnClickEx(params string[] args)
         {
-            Button btn = sender as Button;
-            switch (btn.Content)
+            switch (args[0])
             {
                 case "消除黑幕":
                     int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
@@ -242,7 +278,7 @@ namespace YuriCheat
                     asm.Pop_EBX();
                     asm.Popad();
                     asm.Ret();
-                    asm.RunAsm(ProcessHelp.GetPidByProcessName(GeneralSetting.GameName));
+                    asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
                     return;
                 case "修改":
                             
@@ -251,7 +287,7 @@ namespace YuriCheat
 
                     int UnitAddr;
                     
-                    switch (btn.Tag)
+                    switch (args[1])
                     {
                         case "等级":
 
@@ -305,9 +341,16 @@ namespace YuriCheat
             }
         }
 
+        private void Button_OnClick(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            Button_OnClickEx((string) btn.Content,(string) btn.Tag);
+        }
+
         private void MainWindow_OnClosed(object sender, EventArgs e)
         {
             MainViewModel.Free();
+            Process.GetCurrentProcess().Kill();
         }
 
         private void PlayerList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -316,12 +359,6 @@ namespace YuriCheat
             {
                 MainViewModel.Info.CurrentPlayer = (Player) e.AddedItems[0];
             }
-        }
-
-
-
-        private void Cheat_OnClick(object sender, RoutedEventArgs e)
-        {
         }
 
 
@@ -347,6 +384,13 @@ namespace YuriCheat
 //            byte[] bytes = Convert.FromBase64String(sqLiteDataReader.GetString(2));
             int UnitClass = MemoryControlHelp.AllocAndWriteBytes(测试values);
             MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, UnitClass);
+        }
+
+        private void TextBox_OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            TextBox tb = sender as TextBox;
+            BindingExpression be = tb.GetBindingExpression(TextBox.TextProperty);
+            be.UpdateSource();
         }
     }
 }

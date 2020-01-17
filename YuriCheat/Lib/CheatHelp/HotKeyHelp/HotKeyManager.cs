@@ -7,7 +7,7 @@ namespace YuriCheat.Lib.CheatHelp.HotKeyHelp
     /// <summary>
     /// 热键管理器
     /// </summary>
-    public class HotKeyManager
+    public static class HotKeyManager
     {
         /// <summary>
         /// 热键消息

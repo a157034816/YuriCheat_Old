@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="选项" Height="397" Width="539" ResizeMode="NoResize">
+        Title="选项" Height="397" Width="539" ResizeMode="NoResize" Closing="Window_Closing">
     <Window.Resources>
     </Window.Resources>
     <Grid>
@@ -20,7 +20,9 @@
                     <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=Ra2Path}" Margin="72,36,10,0" VerticalAlignment="Top" />
                     <Button Content="..." Margin="0,36,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeRa2Path_OnClick" />
 
-                    <CheckBox Content="取消提示框:使用修改器启动游戏" IsChecked="{Binding Path=NoBoxRun}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top" />
+                    <CheckBox Content="取消提示框:使用修改器启动游戏" IsChecked="{Binding Path=NoBoxRun}" HorizontalAlignment="Left" Margin="10,300,0,0" VerticalAlignment="Top" />
+                    <CheckBox Content="窗口化" IsChecked="{Binding Path=IsWindowRun}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top" />
+                    <CheckBox Content="任务速度可调节" IsChecked="{Binding Path=TaskSpeedIsOk}" HorizontalAlignment="Left" Margin="80,60,0,0" VerticalAlignment="Top" />
                 </Grid>
             </TabItem>
             <TabItem Name="TI热键" Header="热键">
@@ -29,10 +31,12 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Grid>
-                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Shift键" IsChecked="{Binding Path=Check}"></CheckBox>
-                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Shift键" IsChecked="{Binding Path=CheckShift}"></CheckBox>
-                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl}"></CheckBox>
-                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt}"></CheckBox>
+                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="{Binding Path=Name}" IsChecked="{Binding Path=Check,Mode=TwoWay}" />
+                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="{Binding Path=CheckShift,Mode=TwoWay}" />
+                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl,Mode=TwoWay}" />
+                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt,Mode=TwoWay}" />
+                                    <ComboBox HorizontalAlignment="Right" Margin="0,0,0,0" Width="70" SelectedValue="{Binding Path=Key,Mode=TwoWay}"
+                                              ItemsSource="{Binding Path=KeyList}" />
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

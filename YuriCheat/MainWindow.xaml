@@ -87,22 +87,22 @@
                             <ComboBoxItem Content="一等兵" Tag="1" />
                             <ComboBoxItem Content="三等兵" Tag="2" />
                         </ComboBox>
-                        <Button Content="修改" Width="70" Tag="等级" Click="Button_OnClick"></Button>
+                        <Button Content="修改" Width="70" Tag="等级" Click="Button_OnClick" />
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,25,0,0">
                         <TextBlock Text="攻击倍数" />
-                        <TextBox Text="{Binding Path=Attack}" Width="70" Height="{Binding Path=GeneralHeigth}" />
-                        <Button Content="修改" Width="70" Tag="攻击倍数" Click="Button_OnClick"></Button>
+                        <TextBox Text="{Binding Path=Attack,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                        <Button Content="修改" Width="70" Tag="攻击倍数" Click="Button_OnClick" />
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,50,0,0">
                         <TextBlock Text="护甲倍数" />
-                        <TextBox Text="{Binding Path=Armor}" Width="70" Height="{Binding Path=GeneralHeigth}" />
-                        <Button Content="修改" Width="70" Tag="防御倍数" Click="Button_OnClick"></Button>
+                        <TextBox Text="{Binding Path=Armor,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                        <Button Content="修改" Width="70" Tag="防御倍数" Click="Button_OnClick" />
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,75,0,0">
                         <TextBlock Text="速度倍数" />
-                        <TextBox Text="{Binding Path=Speed}" Width="70" Height="{Binding Path=GeneralHeigth}" />
-                        <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick"></Button>
+                        <TextBox Text="{Binding Path=Speed,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                        <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick" />
                     </StackPanel>
                     <TextBlock Text="待续..." VerticalAlignment="Top" Margin="0,100,0,0" />
                 </Grid>

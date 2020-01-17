@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using YuriCheat.Lib.CheatHelp.HotKeyHelp;
 using YuriCheat.Model.Setting;
 using YuriCheat.ViewModel.Setting;
 
@@ -6,8 +7,9 @@ namespace YuriCheat.View.Setting
 {
     public partial class SettingWindow : Window
     {
-        private GeneralSettingViewModel General { get; }
-        private HotKeySettingViewModel HotKey { get; }
+        public GeneralSettingViewModel General { get; }
+        public HotKeySettingViewModel HotKey { get; }
+
 
         public SettingWindow()
         {
@@ -23,13 +25,17 @@ namespace YuriCheat.View.Setting
         private void ChangeGamePath_OnClick(object sender, RoutedEventArgs e)
         {
             Global.INIChangeGamePath();
-            MessageBox.Show("虽然界面上面没有刷新,但是已经修改完毕");
         }
 
         private void ChangeRa2Path_OnClick(object sender, RoutedEventArgs e)
         {
             Global.INIChangeRa2Path();
-            MessageBox.Show("虽然界面上面没有刷新,但是已经修改完毕");
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            e.Cancel = true;
+            Visibility = Visibility.Hidden;
         }
     }
 }

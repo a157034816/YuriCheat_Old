@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using YuriCheat.Lib;
+using YuriCheat.Lib.CheatHelp.HotKeyHelp;
 using YuriCheat.Model.Setting;
-using YuriCheat.Model.Setting.Static;
 
 namespace YuriCheat.ViewModel.Setting
 {
@@ -11,24 +12,41 @@ namespace YuriCheat.ViewModel.Setting
     {
         public List<HotKeySettingModel> HotKeyList { get; }
         
+
         public HotKeySettingViewModel()
         {
             HotKeyList = new List<HotKeySettingModel>();
             HotKeyList.Add(new HotKeySettingModel()
             {
                 Name = "修改等级",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","等级");
+                }
             });
             HotKeyList.Add(new HotKeySettingModel()
             {
                 Name = "修改攻击倍数",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","攻击倍数");
+                }
             });
             HotKeyList.Add(new HotKeySettingModel()
             {
                 Name = "修改防御倍数",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","防御倍数");
+                }
             });
             HotKeyList.Add(new HotKeySettingModel()
             {
                 Name = "修改速度倍数",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","速度倍数");
+                }
             });
         }
     }

@@ -2,7 +2,6 @@
 using System.Threading;
 using YuriCheat.Lib.CheatHelp;
 using YuriCheat.Model.Main;
-using YuriCheat.Model.Setting.Static;
 
 namespace YuriCheat.ViewModel.Main
 {
@@ -27,11 +26,11 @@ namespace YuriCheat.ViewModel.Main
                 while (true)
                 {
                     Thread.Sleep(1000);
-                    if (ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) != 0)
+                    if (ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) != 0)
                     {
                         //找到进程
                         //设置内存帮助类的目标进程
-                        MemoryControlHelp.OpenProcess(GeneralSetting.GameName);
+                        MemoryControlHelp.OpenProcess(Global.SettingWindow.General.GameName);
                         Info.GameIsRun = true;
 
                         while (true)

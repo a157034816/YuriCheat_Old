@@ -70,7 +70,6 @@
     <Compile Include="Model\Main\Player.cs" />
     <Compile Include="Model\Main\WindowInfo.cs" />
     <Compile Include="Model\Setting\HotKeySettingModel.cs" />
-    <Compile Include="Model\Setting\Static\GeneralSetting.cs" />
     <Compile Include="Model\UnitEdit\AircraftModel.cs" />
     <Compile Include="Model\UnitEdit\UnitBaseModel.cs" />
     <Compile Include="Model\UnitEdit\VehicleModel.cs" />
