@@ -1,18 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
-using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using YuriCheat.CheatHelp;
+using System.Windows.Interop;
 using YuriCheat.Lib;
+using YuriCheat.Lib.CheatHelp;
+using YuriCheat.Lib.CheatHelp.HotKeyHelp;
 using YuriCheat.Lib.Misc;
-using YuriCheat.Misc;
+using YuriCheat.Model.Main;
+using YuriCheat.Model.Setting.Static;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
-using GeneralSetting = YuriCheat.Model.Setting.Static.GeneralSetting;
 
 namespace YuriCheat
 {
@@ -21,6 +22,7 @@ namespace YuriCheat
     /// </summary>
     public partial class MainWindow : Window
     {
+        
 
         private UnitsCheat Cheat { get;}
 
@@ -37,6 +39,10 @@ namespace YuriCheat
             UnitCheat.DataContext = Cheat;
             
             Init();
+
+            byte[] bytes = new byte[] {0, 0, 0, 0, 0, 0, 0xF0, 0xBF};
+            bytes =  BitConverter.GetBytes((double)-1);
+            Console.WriteLine(BitConverter.ToDouble(bytes, 0));
         }
 
         private void Init()
@@ -48,14 +54,12 @@ namespace YuriCheat
             }
             
             IniInit();
-
-
         }
 
         private void IniInit()
         {
             Global.OptionConfig = new iniHelp();
-            Global.OptionConfig.OpenFile("./config.ini");
+            Global.OptionConfig.OpenFile("./Config.ini");
 
             var path = "";
             path = GeneralSetting.GamePath;
@@ -70,6 +74,79 @@ namespace YuriCheat
                 Global.INIChangeRa2Path();
             }
         }
+
+//        protected override void OnSourceInitialized(EventArgs e)
+//        {
+//            base.OnSourceInitialized(e);
+//            // 获取窗体句柄
+//            IntPtr mHwnd = new WindowInteropHelper(this).Handle;
+//            HwndSource hWndSource = HwndSource.FromHwnd(mHwnd);
+//            // 添加处理程序
+//            if (hWndSource != null) hWndSource.AddHook(WndProc);
+//        }
+//        
+//        /// <summary>
+//        /// 窗体回调函数，接收所有窗体消息的事件处理函数
+//        /// </summary>
+//        /// <param name="hWnd">窗口句柄</param>
+//        /// <param name="msg">消息</param>
+//        /// <param name="wideParam">附加参数1</param>
+//        /// <param name="longParam">附加参数2</param>
+//        /// <param name="handled">是否处理</param>
+//        /// <returns>返回句柄</returns>
+//        private IntPtr WndProc(IntPtr hWnd, int msg, IntPtr wideParam, IntPtr longParam, ref bool handled)
+//        {
+//            var hotkeySetting = new EHotKeySetting();
+//            switch (msg)
+//            {
+//                case HotKeyManager.WM_HOTKEY:
+//                    int sid = wideParam.ToInt32();
+//                    if (sid == m_HotKeySettings[EHotKeySetting.全屏])
+//                    {
+//                        hotkeySetting = EHotKeySetting.全屏;
+//                        //TODO 执行全屏操作
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.截图])
+//                    {
+//                        hotkeySetting = EHotKeySetting.截图;
+//                        //TODO 执行截图操作
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.播放])
+//                    {
+//                        hotkeySetting = EHotKeySetting.播放;
+//                        //TODO ......
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.前进])
+//                    {
+//                        hotkeySetting = EHotKeySetting.前进;
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.后退])
+//                    {
+//                        hotkeySetting = EHotKeySetting.后退;
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.保存])
+//                    {
+//                        hotkeySetting = EHotKeySetting.保存;
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.打开])
+//                    {
+//                        hotkeySetting = EHotKeySetting.打开;
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.新建])
+//                    {
+//                        hotkeySetting = EHotKeySetting.新建;
+//                    }
+//                    else if (sid == m_HotKeySettings[EHotKeySetting.删除])
+//                    {
+//                        hotkeySetting = EHotKeySetting.删除;
+//                    }
+//
+//                    MessageBox.Show(string.Format("触发【{0}】快捷键", hotkeySetting.ToString()));
+//                    handled = true;
+//                    break;
+//            }
+//            return IntPtr.Zero;
+//        }
 
 //        private void SQLiteinit()
 //        {
@@ -90,36 +167,31 @@ namespace YuriCheat
 //            }
 //        }
 
-        void RunGame()
-        {
-            if (GeneralSetting.Ra2Path!= "" && ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0)
-            {
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = GeneralSetting.Ra2Path,
-                    Arguments = "-speedcontrol -win",
-                    WindowStyle = ProcessWindowStyle.Normal
-                };
-                //启动的应用程序名称
-                Process.Start(startInfo);
-                if (!GeneralSetting.NoBoxRun)
-                {
-                    MessageBox.Show("正在运行游戏", "提示");
-                }
-            }
-            else
-            {
-                MessageBox.Show("游戏已经在运行了,如果没有显示游戏窗口,请检查任务管理器", "提示");
-            }
-        }
-
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
         {
             MenuItem MI = sender as MenuItem;
             switch (MI.Header)
             {
                 case "启动":
-                    RunGame();
+                    if (GeneralSetting.Ra2Path!= "" && ProcessHelp.GetPidByProcessName(GeneralSetting.GameName) == 0)
+                    {
+                        var startInfo = new ProcessStartInfo
+                        {
+                            FileName = GeneralSetting.Ra2Path,
+                            Arguments = "-speedcontrol -win",
+                            WindowStyle = ProcessWindowStyle.Normal
+                        };
+                        //启动的应用程序名称
+                        Process.Start(startInfo);
+                        if (!GeneralSetting.NoBoxRun)
+                        {
+                            MessageBox.Show("正在运行游戏", "提示");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("游戏已经在运行了,如果没有显示游戏窗口,请检查任务管理器", "提示");
+                    }
                     break;
                 case "单位模板编辑器":
 //                    if (Global.UnitClassList == default)
@@ -205,7 +277,7 @@ namespace YuriCheat
                             for (int i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                                MemoryControlHelp.WriteValue(UnitAddr + 0x160, Convert.ToDouble(Cheat.Attack));
+                                MemoryControlHelp.WriteValue(UnitAddr + 0x160, Cheat.Attack);
                             }
 
                             break;
@@ -213,14 +285,15 @@ namespace YuriCheat
                             for (int i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                                MemoryControlHelp.WriteValue(UnitAddr + 0x158, Convert.ToDouble(Cheat.Armor));
+                                MemoryControlHelp.WriteValue(UnitAddr + 0x158, Cheat.Armor);
+//                                MemoryControlHelp.WriteBytes(UnitAddr + 0x158,BitConverter.GetBytes(Cheat.Armor));
                             }
                             break;
                         case "速度倍数":
                             for (int i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                                MemoryControlHelp.WriteValue(UnitAddr + 0x580, Convert.ToDouble(Cheat.Speed));
+                                MemoryControlHelp.WriteValue(UnitAddr + 0x580, Cheat.Speed);
                             }
                             break;
                     }
@@ -229,13 +302,6 @@ namespace YuriCheat
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
                     return;
-            }
-
-            switch (btn.Tag)
-            {
-                case "":
-                case "等级":
-                    break;
             }
         }
 

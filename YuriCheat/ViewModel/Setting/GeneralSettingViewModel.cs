@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using YuriCheat.Annotations;
+using YuriCheat.Model.Setting;
 using YuriCheat.Model.Setting.Static;
 
-namespace YuriCheat.Model.Setting
+namespace YuriCheat.ViewModel.Setting
 {
-    public sealed class GeneralSettingModel : INotifyPropertyChanged
+    public class GeneralSettingViewModel:INotifyPropertyChanged
     {
         public string GamePath
         {
@@ -35,22 +36,17 @@ namespace YuriCheat.Model.Setting
             }
         }
 
-        public bool NoBoxFind
-        {
-            get => GeneralSetting.NoBoxFind;
-            set
-            {
-                GeneralSetting.NoBoxFind = value;
-                OnPropertyChanged(nameof(NoBoxFind));
-            }
-        }
-
         public event PropertyChangedEventHandler PropertyChanged;
 
         [NotifyPropertyChangedInvocator]
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+        
+        public GeneralSettingViewModel()
+        {
+            
         }
     }
 }

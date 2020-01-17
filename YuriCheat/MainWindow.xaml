@@ -97,7 +97,7 @@
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,50,0,0">
                         <TextBlock Text="护甲倍数" />
                         <TextBox Text="{Binding Path=Armor}" Width="70" Height="{Binding Path=GeneralHeigth}" />
-                        <Button Content="修改" Width="70" Tag="护甲倍数" Click="Button_OnClick"></Button>
+                        <Button Content="修改" Width="70" Tag="防御倍数" Click="Button_OnClick"></Button>
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,75,0,0">
                         <TextBlock Text="速度倍数" />

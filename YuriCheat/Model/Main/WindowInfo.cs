@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using YuriCheat.Annotations;
-using YuriCheat.CheatHelp;
-using YuriCheat.Misc;
+using YuriCheat.Lib.CheatHelp;
 using YuriCheat.ViewModel.Main;
 
 namespace YuriCheat.Model.Main

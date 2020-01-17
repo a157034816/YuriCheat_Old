@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
-using System.Text;
 
-namespace YuriCheat.CheatHelp
+namespace YuriCheat.Lib.CheatHelp
 {
     public static class ProcessHelp
     {

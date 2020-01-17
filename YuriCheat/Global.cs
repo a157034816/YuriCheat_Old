@@ -6,7 +6,6 @@ using System.Text;
 using System.Windows;
 using Microsoft.Win32;
 using YuriCheat.Lib;
-using YuriCheat.Misc;
 using YuriCheat.Model.Setting;
 using YuriCheat.Model.Setting.Static;
 using YuriCheat.Model.UnitEdit;
@@ -17,13 +16,11 @@ namespace YuriCheat
 {
     static class Global
     {
-
-        public static MainWindow MainWindow { get; set; }
         public static UnitEditWindow UnitClassEdit { get; set; }
 
 //        public static DBInstance CheatDb;
 
-        public static iniHelp OptionConfig;
+        public static iniHelp OptionConfig { get; set; }
         private static readonly OpenFileDialog OpenFileDialog = new OpenFileDialog();
 
         public static void INIChangeGamePath()

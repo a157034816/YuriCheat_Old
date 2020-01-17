@@ -9,19 +9,34 @@
     <Window.Resources>
     </Window.Resources>
     <Grid>
-        <TabControl Name="TabControl">
-            <TabItem Header="通用">
+        <TabControl>
+            <TabItem Name="TI通用" Header="通用">
                 <Grid Background="#FFE5E5E5">
-                    <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="game路径" VerticalAlignment="Top" Margin="12,11,0,0"/>
-                    <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=General.GamePath}" Margin="72,10,10,0" VerticalAlignment="Top"/>
-                    <Button Content="..." Margin="0,10,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeGamePath_OnClick"/>
+                    <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="game路径" VerticalAlignment="Top" Margin="12,11,0,0" />
+                    <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=GamePath}" Margin="72,10,10,0" VerticalAlignment="Top" />
+                    <Button Content="..." Margin="0,10,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeGamePath_OnClick" />
 
-                     <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="ra2路径" VerticalAlignment="Top" Margin="12,37,0,0"/> 
-                     <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=General.Ra2Path}" Margin="72,36,10,0" VerticalAlignment="Top"/> 
-                     <Button Content="..." Margin="0,36,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeRa2Path_OnClick"/> 
-                     
-                     <CheckBox Content="取消提示框:使用修改器启动游戏" IsChecked="{Binding Path=General.NoBoxRun}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top"/> 
-                     <CheckBox Content="取消提示框:使用修改器寻找游戏" IsChecked="{Binding Path=General.NoBoxFind}" HorizontalAlignment="Left" Margin="10,80,0,0" VerticalAlignment="Top"/> 
+                    <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="ra2路径" VerticalAlignment="Top" Margin="12,37,0,0" />
+                    <TextBox Height="20" TextWrapping="Wrap" Text="{Binding Path=Ra2Path}" Margin="72,36,10,0" VerticalAlignment="Top" />
+                    <Button Content="..." Margin="0,36,10,0" HorizontalAlignment="Right" Width="34" Height="20" VerticalAlignment="Top" Click="ChangeRa2Path_OnClick" />
+
+                    <CheckBox Content="取消提示框:使用修改器启动游戏" IsChecked="{Binding Path=NoBoxRun}" HorizontalAlignment="Left" Margin="10,60,0,0" VerticalAlignment="Top" />
+                </Grid>
+            </TabItem>
+            <TabItem Name="TI热键" Header="热键">
+                <Grid Background="#FFE5E5E5">
+                    <ItemsControl ItemsSource="{Binding Path=HotKeyList}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Shift键" IsChecked="{Binding Path=Check}"></CheckBox>
+                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Shift键" IsChecked="{Binding Path=CheckShift}"></CheckBox>
+                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl}"></CheckBox>
+                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt}"></CheckBox>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </Grid>
             </TabItem>
         </TabControl>

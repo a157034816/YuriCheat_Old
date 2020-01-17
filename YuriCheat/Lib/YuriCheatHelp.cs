@@ -1,4 +1,4 @@
-﻿using YuriCheat.CheatHelp;
+﻿using YuriCheat.Lib.CheatHelp;
 
 namespace YuriCheat.Lib
 {

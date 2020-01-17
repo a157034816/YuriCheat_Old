@@ -57,18 +57,19 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Lib\CheatHelp\Asm.cs" />
-    <Compile Include="Lib\CheatHelp\HotKeyHelp.cs" />
+    <Compile Include="Lib\CheatHelp\HotKeyHelp\HotKeyManager.cs" />
+    <Compile Include="Lib\CheatHelp\HotKeyHelp\Keys.cs" />
     <Compile Include="Lib\CheatHelp\MemoryControlHelp.cs" />
     <Compile Include="Lib\CheatHelp\ProcessHelp.cs" />
-    <Compile Include="Lib\Misc\Player.cs" />
     <Compile Include="Lib\Misc\UnitCheats.cs" />
     <Compile Include="Lib\YuriCheatHelp.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Model\Main\Player.cs" />
     <Compile Include="Model\Main\WindowInfo.cs" />
-    <Compile Include="Model\Setting\GeneralSettingModel.cs" />
+    <Compile Include="Model\Setting\HotKeySettingModel.cs" />
     <Compile Include="Model\Setting\Static\GeneralSetting.cs" />
     <Compile Include="Model\UnitEdit\AircraftModel.cs" />
     <Compile Include="Model\UnitEdit\UnitBaseModel.cs" />
@@ -79,7 +80,8 @@
     <Compile Include="Model\UnitEdit\WarheadModel.cs" />
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="ViewModel\Main\MainViewModel.cs" />
-    <Compile Include="ViewModel\Setting\SettingViewModel.cs" />
+    <Compile Include="ViewModel\Setting\GeneralSettingViewModel.cs" />
+    <Compile Include="ViewModel\Setting\HotKeySettingViewModel.cs" />
     <Compile Include="ViewModel\UnitEdit\Page\AircraftViewModel.cs" />
     <Compile Include="ViewModel\UnitEdit\Page\BuildingViewModel.cs" />
     <Compile Include="ViewModel\UnitEdit\Page\InfantryViewModel.cs" />

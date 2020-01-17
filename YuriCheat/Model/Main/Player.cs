@@ -1,9 +1,6 @@
-﻿using System;
-using System.Windows;
-using YuriCheat;
-using YuriCheat.CheatHelp;
+﻿using YuriCheat.Lib.CheatHelp;
 
-namespace YuriCheat.Misc
+namespace YuriCheat.Model.Main
 {
     public class Player
     {

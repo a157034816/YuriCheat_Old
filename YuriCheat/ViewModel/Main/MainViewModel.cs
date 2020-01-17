@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
-using YuriCheat.CheatHelp;
-using YuriCheat.Misc;
+using YuriCheat.Lib.CheatHelp;
 using YuriCheat.Model.Main;
 using YuriCheat.Model.Setting.Static;
 
@@ -9,7 +8,6 @@ namespace YuriCheat.ViewModel.Main
 {
     public class MainViewModel
     {
-        public MainWindow Window { get; set; }
         private Thread _checkGameProcessThread;
 
         public WindowInfo Info { get; }

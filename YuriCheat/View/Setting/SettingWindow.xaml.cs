@@ -6,14 +6,18 @@ namespace YuriCheat.View.Setting
 {
     public partial class SettingWindow : Window
     {
-        private readonly SettingViewModel _settingViewModel;
-        
+        private GeneralSettingViewModel General { get; }
+        private HotKeySettingViewModel HotKey { get; }
+
         public SettingWindow()
         {
             InitializeComponent();
 
-            _settingViewModel = new SettingViewModel();
-            TabControl.DataContext = _settingViewModel;
+            General = new GeneralSettingViewModel();//通用设置
+            HotKey = new HotKeySettingViewModel();//热键设置
+
+            TI通用.DataContext = General;
+            TI热键.DataContext = HotKey;
         }
 
         private void ChangeGamePath_OnClick(object sender, RoutedEventArgs e)

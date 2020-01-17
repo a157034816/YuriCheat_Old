@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using YuriCheat.Annotations;
-using YuriCheat.CheatHelp;
+using YuriCheat.Lib.CheatHelp;
 
 namespace YuriCheat.Model.UnitEdit
 {
