@@ -295,6 +295,8 @@ namespace YuriCheat
                     asm.Popad();
                     asm.Ret();
                     asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
+                    
+                    Global.DisplayMessage("黑幕已经清除");
                     return;
                 case "修改":
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));

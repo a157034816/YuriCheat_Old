@@ -55,11 +55,11 @@ namespace YuriCheat.Model.Main
 
                 if (value)
                 {
-                    Global.DisplayMessage($"玩家{ID}:快速建造-已开启");
+                    Global.DisplayMessage($"{Name}:快速建造-已开启");
                 }
                 else
                 {
-                    Global.DisplayMessage($"玩家{ID}:快速建造-已关闭");
+                    Global.DisplayMessage($"{Name}:快速建造-已关闭");
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace YuriCheat.Model.Main
                 MemoryControlHelp.WriteValue(Addr + 3, current == 1 ? 1 : 0);
                 
                 
-                Global.DisplayMessage($"玩家{ID}:AI帮玩-已切换");
+                Global.DisplayMessage($"{Name}:AI帮玩-已切换");
             }
         }
 

@@ -22,6 +22,8 @@ namespace YuriCheat.Model.Main
                 if (value == false)
                 {
                     CombatIsRun = false;
+                    金钱不减 = false;
+                    随处建造 = false;
                 }
 
                 OnPropertyChanged("GameIsRunValue");
@@ -44,7 +46,6 @@ namespace YuriCheat.Model.Main
                 }
                 else
                 {
-                    Global.MainWindow.CBPlayerList.SelectedIndex = -1;
                     Global.UnitClassEditWindow.UnitEdit.Building.GetUnits();
                     Global.UnitClassEditWindow.UnitEdit.Infantry.GetUnits();
                     Global.UnitClassEditWindow.UnitEdit.Vehicle.GetUnits();
@@ -55,6 +56,7 @@ namespace YuriCheat.Model.Main
                     {
                         Global.MainWindow.Dispatcher?.Invoke(() =>
                         {
+                            Global.MainWindow.CBPlayerList.SelectedIndex = -1;
                             //初始化赋值单位选择框
                             string Building = Global.OptionConfig.Read("CheatClass", "Building");
                             if (Building != "")
