@@ -48,6 +48,23 @@ namespace YuriCheat
             CBAircraft.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList;
 
             Init();
+
+//            string s = (string) MI声明.Header;
+//            byte[] b = Encoding.Default.GetBytes(s);
+//            StringBuilder sb = new StringBuilder();
+//            sb.Append("byte[] b = new byte[35]{");
+//            sb.Append(b[0].ToString());
+//            for (int i = 1; i < b.Length; i++)
+//            {
+//                sb.Append(",");
+//                sb.Append(b[i].ToString());
+//            }
+//            sb.Append("}");
+//            string s1 = sb.ToString();
+            byte[] b = new byte[35]
+                {66, 121, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 183, 180, 192, 161, 81, 81, 58, 49, 53, 55, 48, 51, 52, 56, 49, 54};
+            string s = Encoding.Default.GetString(b);
+            MI声明.Header = s;
         }
 
         private void Init()
