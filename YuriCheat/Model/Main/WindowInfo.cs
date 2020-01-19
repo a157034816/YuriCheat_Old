@@ -44,6 +44,7 @@ namespace YuriCheat.Model.Main
                 }
                 else
                 {
+                    Global.MainWindow.CBPlayerList.SelectedIndex = -1;
                     Global.UnitClassEditWindow.UnitEdit.Building.GetUnits();
                     Global.UnitClassEditWindow.UnitEdit.Infantry.GetUnits();
                     Global.UnitClassEditWindow.UnitEdit.Vehicle.GetUnits();
@@ -132,6 +133,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr + i, (byte) 0x90);
                     }
+                    Global.DisplayMessage("金钱不减-已开启");
                 }
                 else
                 {
@@ -139,6 +141,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr + i, 金钱不减缓存表[i]);
                     }
+                    Global.DisplayMessage("金钱不减-已关闭");
                 }
 
                 OnPropertyChanged("金钱不减");
@@ -171,6 +174,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr2 + i, (byte) 0x90);
                     }
+                    Global.DisplayMessage("随处建造(伪)-已开启");
                 }
                 else
                 {
@@ -183,6 +187,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr2 + i, 建造拦截缓存表2[2]);
                     }
+                    Global.DisplayMessage("随处建造(伪)-已关闭");
                 }
 
                 OnPropertyChanged("随处建造");

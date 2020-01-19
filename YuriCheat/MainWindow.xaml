@@ -59,7 +59,7 @@
                 <Grid>
                     <StackPanel>
                         <Label Content="玩家对象:" />
-                        <ComboBox ItemsSource="{Binding Path=Info.PlayerList}" SelectionChanged="PlayerList_SelectionChanged">
+                        <ComboBox Name="CBPlayerList" ItemsSource="{Binding Path=Info.PlayerList}" SelectionChanged="PlayerList_SelectionChanged">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Name}" Width="100" />

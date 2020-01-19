@@ -52,6 +52,15 @@ namespace YuriCheat.Model.Main
                 Addr = playerbaseAddr + 0x5388;
                 MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? 30 : -30));
 //                Console.WriteLine($@"船只建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
+
+                if (value)
+                {
+                    Global.DisplayMessage($"玩家{ID}:快速建造-已开启");
+                }
+                else
+                {
+                    Global.DisplayMessage($"玩家{ID}:快速建造-已关闭");
+                }
             }
         }
 
@@ -76,18 +85,9 @@ namespace YuriCheat.Model.Main
                 MemoryControlHelp.WriteValue(Addr + 1, current == 1 ? 1 : 0);
                 MemoryControlHelp.WriteValue(Addr + 2, current == 1 ? 1 : 0);
                 MemoryControlHelp.WriteValue(Addr + 3, current == 1 ? 1 : 0);
-            }
-        }
-
-        public int 金钱数量
-        {
-            set
-            {
-                int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr + _id * 4, typeof(int));
-                int Addr = playerbaseAddr + 0x30C;
-
-                MemoryControlHelp.WriteValue(Addr, value);
+                
+                
+                Global.DisplayMessage($"玩家{ID}:AI帮玩-已切换");
             }
         }
 
