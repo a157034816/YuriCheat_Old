@@ -18,7 +18,14 @@
             </StackPanel>
         </DataTemplate>
         <DataTemplate x:Key="ComboBoxItemTemplate">
-            <TextBlock Text="{Binding Path=名称}" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="id:" />
+                <TextBlock Text="{Binding Path=Id}" />
+                <TextBlock Text="名称:" />
+                <TextBlock Text="{Binding Path=Name}" />
+                <TextBlock Text="中文:" />
+                <TextBlock Text="{Binding Path=名称}" />
+            </StackPanel>
         </DataTemplate>
     </Window.Resources>
     <Grid Name="BaseGrid">
@@ -27,6 +34,7 @@
                 <MenuItem Header="启动" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Header="其他" Height="{Binding ElementName=Menu,Path=Height}">
+                <MenuItem Header="获取当前单位ini的ID" Click="MenuItem_OnClick"/>
                 <MenuItem Header="刷新单位列表" Click="MenuItem_OnClick"/>
                 <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False" />
                 <MenuItem Header="选项" Click="MenuItem_OnClick" />

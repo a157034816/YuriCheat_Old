@@ -46,5 +46,13 @@ namespace YuriCheat
                 
             }
         }
+
+        public static void DisplayMessage(string s)
+        {
+            MainWindow.Dispatcher?.Invoke(() =>
+            {
+                MainWindow.提示文本.Content = s;
+            });
+        }
     }
 }

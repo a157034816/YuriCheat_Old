@@ -247,6 +247,60 @@ namespace YuriCheat
                     }
 
                     break;
+                case "获取当前单位ini的ID":
+                    int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
+                    int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
+
+                    if (UnitCount==1)
+                    {
+                        int UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase , typeof(int));
+                        UnitType type = (UnitType) MemoryControlHelp.ReadValue(UnitAddr + 0x39C, typeof(int));
+
+                        switch (type)
+                        {
+                            case UnitType.Building:
+                                foreach (BuildingModel model in Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList)
+                                {
+                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                    }
+                                }
+                                break;
+                            case UnitType.Infantry:
+                                foreach (InfantryModel model in Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList)
+                                {
+                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                    }
+                                }
+                                break;
+                            case UnitType.Vehicle:
+                                foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
+                                {
+                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                    }
+                                }
+                                break;
+                            case UnitType.Aircraft:
+                                Global.DisplayMessage("作者还没有做=.=记得多多提醒");
+                                break;
+                            default:
+                                throw new ArgumentOutOfRangeException();
+                        }
+
+                    }
+                    else
+                    {
+                        Global.DisplayMessage("选择的单位太多了!!!");
+                    }
+                    break;
                 case "刷新单位列表":
                     if (MainViewModel.Info.CombatIsRun)
                     {

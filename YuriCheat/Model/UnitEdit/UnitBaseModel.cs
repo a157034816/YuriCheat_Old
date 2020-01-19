@@ -28,8 +28,7 @@ namespace YuriCheat.Model.UnitEdit
             get => _address;
             set { _address = value; }
         }
-
-        //TODO:可能不需要id
+        
         public int Id { get; set; }
 
         #endregion
