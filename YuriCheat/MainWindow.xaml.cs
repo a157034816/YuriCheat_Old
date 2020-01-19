@@ -127,12 +127,6 @@ namespace YuriCheat
             {
                 case HotKeyManager.WM_HOTKEY:
                     int sid = wideParam.ToInt32();
-//                    Console.WriteLine($@"hWnd:{hWnd},
-//                        msg:{msg},
-//                        wideParam:{wideParam},
-//                        longParam:{longParam},
-//                        handled:{handled},
-//                        sid:{sid}");
                     foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
                     {
                         if (model.HotKeyStartId == sid)
@@ -142,72 +136,10 @@ namespace YuriCheat
                     }
 
                     break;
-//                    if (sid == m_HotKeySettings[EHotKeySetting.全屏])
-//                    {
-//                        hotkeySetting = EHotKeySetting.全屏;
-//                        //TODO 执行全屏操作
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.截图])
-//                    {
-//                        hotkeySetting = EHotKeySetting.截图;
-//                        //TODO 执行截图操作
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.播放])
-//                    {
-//                        hotkeySetting = EHotKeySetting.播放;
-//                        //TODO ......
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.前进])
-//                    {
-//                        hotkeySetting = EHotKeySetting.前进;
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.后退])
-//                    {
-//                        hotkeySetting = EHotKeySetting.后退;
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.保存])
-//                    {
-//                        hotkeySetting = EHotKeySetting.保存;
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.打开])
-//                    {
-//                        hotkeySetting = EHotKeySetting.打开;
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.新建])
-//                    {
-//                        hotkeySetting = EHotKeySetting.新建;
-//                    }
-//                    else if (sid == m_HotKeySettings[EHotKeySetting.删除])
-//                    {
-//                        hotkeySetting = EHotKeySetting.删除;
-//                    }
-//
-//                    MessageBox.Show(string.Format("触发【{0}】快捷键", hotkeySetting.ToString()));
-//                    handled = true;
-//                    break;
             }
 
             return IntPtr.Zero;
         }
-
-//        private void SQLiteinit()
-//        {
-//            Global.CheatDb = SQLiteHelp.Open("YuriCheat");
-//            string sql;
-//            sql = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='unit_class';";
-//            SQLiteDataReader sqLiteDataReader = Global.CheatDb.Query(sql);
-//            sqLiteDataReader.Read();
-//            int count = sqLiteDataReader.GetInt32(0);
-//            if (count == 0)
-//            {
-//                sql = new SQLCreateTable().Table("unit_class")
-//                    .InsertField("id", FieldType.Integer, true, true)
-//                    .InsertField("name", FieldType.Text)
-//                    .InsertField("data", FieldType.Blob)
-//                    .Create();
-//                Global.CheatDb.Exec(sql);
-//            }
-//        }
 
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
         {
@@ -251,61 +183,74 @@ namespace YuriCheat
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
                     int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
-                    if (UnitCount==1)
+                    if (UnitCount == 1)
                     {
-                        int UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase , typeof(int));
+                        int UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase, typeof(int));
                         UnitType type = (UnitType) MemoryControlHelp.ReadValue(UnitAddr + 0x39C, typeof(int));
 
                         switch (type)
                         {
-                            case UnitType.Building:
+                            case UnitType.建筑:
                                 foreach (BuildingModel model in Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList)
                                 {
-                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                    int addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                     if (addr == model.Address)
                                     {
                                         Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
                                     }
                                 }
+
                                 break;
-                            case UnitType.Infantry:
+                            case UnitType.步兵:
                                 foreach (InfantryModel model in Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList)
                                 {
-                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                    int addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                     if (addr == model.Address)
                                     {
                                         Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
                                     }
                                 }
+
                                 break;
-                            case UnitType.Vehicle:
+                            case UnitType.战车:
                                 foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
                                 {
-                                    int addr = (int)MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                    int addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                     if (addr == model.Address)
                                     {
                                         Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
                                     }
                                 }
+
                                 break;
-                            case UnitType.Aircraft:
-                                Global.DisplayMessage("作者还没有做=.=记得多多提醒");
+                            case UnitType.飞机:
+                            case UnitType.Ares飞机:
+                                foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
+                                {
+                                    int addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                    }
+                                }
+
                                 break;
                             default:
                                 throw new ArgumentOutOfRangeException();
                         }
-
                     }
                     else
                     {
                         Global.DisplayMessage("选择的单位太多了!!!");
                     }
+
                     break;
                 case "刷新单位列表":
                     if (MainViewModel.Info.CombatIsRun)
                     {
                         MainViewModel.Info.CombatIsRun = true;
                     }
+
                     break;
                 case "单位模板编辑器":
                     Global.UnitClassEditWindow.Show();
@@ -393,7 +338,7 @@ namespace YuriCheat
 
                             break;
                         case "改变单位":
-                            
+
                             //正式开始
                             for (int i = 0; i < UnitCount; i++)
                             {
@@ -404,34 +349,42 @@ namespace YuriCheat
                                 int UnitMaxHP;
                                 switch (type)
                                 {
-                                    case UnitType.Building:
-                                        if (CBBuilding.SelectedIndex!=-1)
+                                    case UnitType.建筑:
+                                        if (CBBuilding.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectionBoxItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                         }
+
                                         break;
-                                    case UnitType.Infantry:
-                                        if (CBInfantry.SelectedIndex!=-1)
+                                    case UnitType.步兵:
+                                        if (CBInfantry.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectionBoxItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                         }
+
                                         break;
-                                    case UnitType.Vehicle:
-                                        if (CBVehicle.SelectedIndex!=-1)
+                                    case UnitType.战车:
+                                        if (CBVehicle.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectionBoxItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                         }
+
                                         break;
-                                    case UnitType.Aircraft:
-                                        MessageBox.Show("改变失败,作者暂未登记类型");
+                                    case UnitType.飞机:
+                                    case UnitType.Ares飞机:
+                                        if (CBAircraft.SelectedIndex != -1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((AircraftModel) CBAircraft.SelectionBoxItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        }
                                         break;
                                 }
 
                                 UnitMaxHP = (int) MemoryControlHelp.ReadValue(UnitClassAddr + 0xA0, typeof(int));
-                                MemoryControlHelp.WriteValue(UnitAddr + 0x6C, UnitMaxHP);
+                                MemoryControlHelp.WriteValue(UnitAddr + 0x6C, UnitMaxHP<=0?1:UnitMaxHP);
                             }
 
                             break;

@@ -13,7 +13,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<BuildingModel> UnitSysList { get; }
         public List<BuildingModel> UnitList { get; }
-        public UnitType Type => UnitType.Building;
+        public UnitType Type => UnitType.建筑;
         public string TypeS => Type.ToString();
         public BuildingModel CurrentUnit { get; }
 

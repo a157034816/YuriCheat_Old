@@ -21,9 +21,9 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="id:" />
                 <TextBlock Text="{Binding Path=Id}" />
-                <TextBlock Text="名称:" />
+                <TextBlock Text=",名称:" />
                 <TextBlock Text="{Binding Path=Name}" />
-                <TextBlock Text="中文:" />
+                <TextBlock Text=",中文:" />
                 <TextBlock Text="{Binding Path=名称}" />
             </StackPanel>
         </DataTemplate>

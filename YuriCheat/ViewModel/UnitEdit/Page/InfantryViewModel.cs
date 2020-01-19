@@ -13,7 +13,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<InfantryModel> UnitSysList { get; }
         public List<InfantryModel> UnitList { get; }
-        public UnitType Type => UnitType.Infantry;
+        public UnitType Type => UnitType.步兵;
         public string TypeS => Type.ToString();
         public InfantryModel CurrentUnit { get; }
 

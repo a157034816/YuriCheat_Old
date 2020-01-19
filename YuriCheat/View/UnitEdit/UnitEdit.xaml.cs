@@ -14,18 +14,12 @@ namespace YuriCheat.View.UnitEdit
     
     public enum UnitType
     {
-        /*建筑*/
-        Building = 0,
-
-        /*步兵*/
-        Infantry = 32512,
-
-        /*战车*/
-        Vehicle = 1280,
-
-        /*飞行器*/
-        Aircraft = 768,
-
+        建筑 = 0,
+        步兵 = 32512,
+        战车 = 1280,
+        船只 = 256,
+        飞机 = 768,
+        Ares飞机 = 151651072,
         /*武器*/
         Warhead,
     }

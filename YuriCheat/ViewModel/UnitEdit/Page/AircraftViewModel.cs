@@ -13,7 +13,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<AircraftModel> UnitSysList { get; }
         public List<AircraftModel> UnitList { get; }
-        public UnitType Type=>UnitType.Aircraft;
+        public UnitType Type=>UnitType.飞机;
         public string TypeS => Type.ToString();
         public AircraftModel CurrentUnit { get; }
 

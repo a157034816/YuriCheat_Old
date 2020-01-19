@@ -13,8 +13,8 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<VehicleModel> UnitSysList { get; }
         public List<VehicleModel> UnitList { get; }
-        public UnitType Type => UnitType.Vehicle;
-        public string TypeS => UnitType.Vehicle.ToString();
+        public UnitType Type => UnitType.战车;
+        public string TypeS => UnitType.战车.ToString();
         public VehicleModel CurrentUnit { get; }
 
         public VehicleViewModel()
