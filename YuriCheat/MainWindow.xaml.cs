@@ -265,7 +265,7 @@ namespace YuriCheat
                     }
                     else
                     {
-                        Global.DisplayMessage("选择的单位太多了!!!");
+                        Global.DisplayMessage(UnitCount == 0?"你没有选择单位呢":"选择的单位太多了!!!");
                     }
 
                     break;
