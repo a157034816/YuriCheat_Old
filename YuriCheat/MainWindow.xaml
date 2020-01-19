@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="尤里的复仇修改器 By:放屁无生还很臭  QQ:157034816" Height="376" Width="578" ResizeMode="NoResize"
+        Title="尤里的复仇修改器" Height="376" Width="578" ResizeMode="NoResize"
         Closed="MainWindow_OnClosed">
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
@@ -51,7 +51,7 @@
             </StatusBarItem>
             <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <StatusBarItem Content="提示:" Height="{Binding ElementName=StatusBar,Path=Height}" />
-            <StatusBarItem Name="提示文本" Content="" Height="{Binding ElementName=StatusBar,Path=Height}" />
+            <StatusBarItem Name="提示文本" Content="By:放屁无声还很臭  反馈QQ:157034816" Height="{Binding ElementName=StatusBar,Path=Height}" />
         </StatusBar>
 
         <Grid IsEnabled="{Binding Path=Info.AllIsEnable}">
