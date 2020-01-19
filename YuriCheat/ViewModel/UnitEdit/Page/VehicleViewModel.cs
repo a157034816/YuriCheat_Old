@@ -13,8 +13,6 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<VehicleModel> UnitSysList { get; }
         public List<VehicleModel> UnitList { get; }
-        public UnitType Type => UnitType.战车;
-        public string TypeS => UnitType.战车.ToString();
         public VehicleModel CurrentUnit { get; }
 
         public VehicleViewModel()
@@ -35,7 +33,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
 
             int 单位模板指针;
             int 空白单位计数 = 0;
-            for (int i = 0; i < 200; i++)
+            for (int i = 0; i < 999; i++)
             {
                 单位模板指针 = (int) MemoryControlHelp.ReadValue(战车列表指针 + i * 4, typeof(int));
                 string uiName = Encoding.ASCII.GetString(MemoryControlHelp.ReadBytes(单位模板指针 + 0x3D, 35)).TrimEnd(emptyS); /*0x3D*/
@@ -51,7 +49,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
                 }
                 else
                 {
-                    if (++空白单位计数 == 5)
+                    if (++空白单位计数 == 10)
                     {
                         break;
                     }

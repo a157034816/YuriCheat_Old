@@ -31,6 +31,8 @@ namespace YuriCheat.Model.UnitEdit
         
         public int Id { get; set; }
 
+        public string Info => $"ID:{Id},名称:{Name},翻译:{名称}";
+
         #endregion
 
         #region 自带属性

@@ -72,7 +72,7 @@ namespace YuriCheat.Lib.Misc
         public UnitsCheat()
         {
             GeneralHeigth = 20;
-            Level = 0;
+            Level = 2;
             Attack = 1;
             Armor = 1;
             Speed = 1;

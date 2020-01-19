@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using YuriCheat.Annotations;
 using YuriCheat.Lib.CheatHelp;
 using YuriCheat.ViewModel.Main;
@@ -49,23 +50,29 @@ namespace YuriCheat.Model.Main
                     Global.UnitClassEditWindow.UnitEdit.Aircraft.GetUnits();
 //                    Global.UnitClassEditWindow.UnitEditViewModel.Warhead.GetUnits();
 
-
-                    Global.MainWindow.Dispatcher.Invoke(() =>
+                    try
                     {
-                        //初始化赋值单位选择框
-                        string Building = Global.OptionConfig.Read("CheatClass", "Building");
-                        if (Building != "")
-                            Global.MainWindow.CBBuilding.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x => x.Name == Building);
-                        string Infantry = Global.OptionConfig.Read("CheatClass", "Infantry");
-                        if (Infantry != "")
-                            Global.MainWindow.CBInfantry.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x => x.Name == Infantry);
-                        string Vehicle = Global.OptionConfig.Read("CheatClass", "Vehicle");
-                        if (Vehicle != "")
-                            Global.MainWindow.CBVehicle.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList.Find(x => x.Name == Vehicle);
-                        string Aircraft = Global.OptionConfig.Read("CheatClass", "Aircraft");
-                        if (Aircraft != "")
-                            Global.MainWindow.CBAircraft.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x => x.Name == Aircraft);
-                    });
+                        Global.MainWindow.Dispatcher?.Invoke(() =>
+                        {
+                            //初始化赋值单位选择框
+                            string Building = Global.OptionConfig.Read("CheatClass", "Building");
+                            if (Building != "")
+                                Global.MainWindow.CBBuilding.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x => x.Name == Building);
+                            string Infantry = Global.OptionConfig.Read("CheatClass", "Infantry");
+                            if (Infantry != "")
+                                Global.MainWindow.CBInfantry.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x => x.Name == Infantry);
+                            string Vehicle = Global.OptionConfig.Read("CheatClass", "Vehicle");
+                            if (Vehicle != "")
+                                Global.MainWindow.CBVehicle.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList.Find(x => x.Name == Vehicle);
+                            string Aircraft = Global.OptionConfig.Read("CheatClass", "Aircraft");
+                            if (Aircraft != "")
+                                Global.MainWindow.CBAircraft.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x => x.Name == Aircraft);
+                        });
+                    }
+                    catch (Exception e)
+                    {
+                        MessageBox.Show(e.Message);
+                    }
                 }
 
                 OnPropertyChanged("AllIsEnable");

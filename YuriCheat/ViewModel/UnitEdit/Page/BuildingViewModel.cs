@@ -13,8 +13,6 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
     {
         public List<BuildingModel> UnitSysList { get; }
         public List<BuildingModel> UnitList { get; }
-        public UnitType Type => UnitType.建筑;
-        public string TypeS => Type.ToString();
         public BuildingModel CurrentUnit { get; }
 
         public BuildingViewModel()
@@ -53,7 +51,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
                 }
                 else
                 {
-                    if (++空白单位计数 == 5)
+                    if (++空白单位计数 == 10)
                     {
                         break;
                     }
