@@ -41,11 +41,17 @@ namespace YuriCheat.ViewModel.Main
                             int tag = (int) MemoryControlHelp.ReadValue(addr + 0x30C, typeof(int));
                             if (tag > 0)
                             {
-                                Info.CombatIsRun = true;
+                                if (!Info.CombatIsRun)
+                                {
+                                    Info.CombatIsRun = true;
+                                }
                             }
                             else
                             {
-                                Info.CombatIsRun = false;
+                                if (Info.CombatIsRun)
+                                {
+                                    Info.CombatIsRun = false;
+                                }
                                 break;
                             }
                         }

@@ -1,20 +1,48 @@
-﻿using System.Windows;
+﻿using System;
+using System.Text;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using YuriCheat.Lib;
+using YuriCheat.Lib.CheatHelp;
+using YuriCheat.Model.UnitEdit;
 using YuriCheat.ViewModel.UnitEdit;
+using YuriCheat.ViewModel.UnitEdit.Page;
 
 namespace YuriCheat.View.UnitEdit
 {
+    
+    public enum UnitType
+    {
+        /*建筑*/
+        Building = 0,
+
+        /*步兵*/
+        Infantry = 32512,
+
+        /*战车*/
+        Vehicle = 1280,
+
+        /*飞行器*/
+        Aircraft = 768,
+
+        /*武器*/
+        Warhead,
+    }
+    
+    
     public partial class UnitEditWindow : Window
     {
-        private UnitEditViewModel _unitEditViewModel;
+        public UnitEditViewModel UnitEdit { get; }
+
+        public UnitEditBaseViewModel CurrentViewModel { get; set; }
 
         public UnitEditWindow()
         {
             InitializeComponent();
 
-            _unitEditViewModel = new UnitEditViewModel();
-            TabControl.DataContext = _unitEditViewModel;
+            UnitEdit = new UnitEditViewModel();
+            TabControl.DataContext = UnitEdit;
         }
 
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
@@ -38,14 +66,13 @@ namespace YuriCheat.View.UnitEdit
                     }
 
                     break;
-                case "新建":
-
-                    break;
                 case "编辑":
 
                     break;
                 case "删除":
 
+                    break;
+                case "测试":
                     break;
             }
         }
@@ -54,6 +81,49 @@ namespace YuriCheat.View.UnitEdit
         {
             e.Cancel = true;
             Visibility = Visibility.Hidden;
+        }
+
+        private void Selector_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ListBox lb = sender as ListBox;
+            Console.WriteLine(lb.Tag);
+        }
+
+        private void TabControl_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.AddedItems.Count > 0)
+            {
+                TabItem ti = e.AddedItems[0] as TabItem;
+                switch (ti.Header)
+                {
+                    case "主页":
+                        CurrentViewModel = null;
+                        break;
+                    case "建筑":
+                        CurrentViewModel = UnitEdit.Building;
+                        break;
+                    case "步兵":
+                        CurrentViewModel = UnitEdit.Infantry;
+                        break;
+                    case "战车":
+                        CurrentViewModel = UnitEdit.Vehicle;
+                        break;
+                    case "飞行器":
+                        CurrentViewModel = UnitEdit.Aircraft;
+                        break;
+                }
+            }
+        }
+
+        private void MenuItem_SubmenuOpened(object sender, RoutedEventArgs e)
+        {
+            MenuItem mi = sender as MenuItem;
+            switch (mi.Header)
+            {
+                case "新建":
+                    SP.DataContext = CurrentViewModel;
+                    break;
+            }
         }
     }
 }

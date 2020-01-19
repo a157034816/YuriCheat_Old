@@ -10,7 +10,7 @@ namespace YuriCheat.Lib
         /// <returns>数量</returns>
         public static int GetUnitsNum()
         {
-            return (int)MemoryControlHelp.ReadValue(00400000 + 0x68ECC8, typeof(int));
+            return (int)MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
         }
     }
 }

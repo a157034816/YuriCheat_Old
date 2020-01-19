@@ -14,6 +14,7 @@ using YuriCheat.Lib.CheatHelp.HotKeyHelp;
 using YuriCheat.Lib.Misc;
 using YuriCheat.Model.Main;
 using YuriCheat.Model.Setting;
+using YuriCheat.Model.UnitEdit;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
@@ -25,9 +26,7 @@ namespace YuriCheat
     /// </summary>
     public partial class MainWindow : Window
     {
-        
-
-        private UnitsCheat Cheat { get;}
+        private UnitsCheat Cheat { get; }
 
         public MainViewModel MainViewModel { get; }
         public IntPtr Hwnd;
@@ -39,12 +38,16 @@ namespace YuriCheat
             MainViewModel = new MainViewModel();
             Global.MainWindow = this;
             BaseGrid.DataContext = MainViewModel;
-            
+
             Cheat = new UnitsCheat();
             UnitCheat.DataContext = Cheat;
-            
-            Init();
 
+            CBBuilding.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList;
+            CBInfantry.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList;
+            CBVehicle.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList;
+            CBAircraft.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList;
+
+            Init();
         }
 
         private void Init()
@@ -54,7 +57,7 @@ namespace YuriCheat
                 MessageBox.Show("请以管理员身份运行程序");
                 Application.Current.Shutdown();
             }
-            
+
             IniInit();
         }
 
@@ -62,6 +65,15 @@ namespace YuriCheat
         {
             Global.OptionConfig = new iniHelp();
             Global.OptionConfig.OpenFile("./Config.ini");
+
+            Global.TranslateSysConfig = new iniHelp();
+            Global.TranslateSysConfig.OpenFile("./TranslateSysConfig.ini");
+
+            Global.TranslateConfig = new iniHelp();
+            Global.TranslateConfig.OpenFile("./TranslateConfig.ini");
+
+            Global.RulesConfig = new iniHelp();
+            Global.RulesConfig.OpenFile("./RulesConfig.ini");
 
             var path = "";
             path = Global.SettingWindow.General.GamePath;
@@ -98,7 +110,6 @@ namespace YuriCheat
                     model.Check = model.Check;
                 }
             }
-
         }
 
         /// <summary>
@@ -129,6 +140,7 @@ namespace YuriCheat
                             model.Exec();
                         }
                     }
+
                     break;
 //                    if (sid == m_HotKeySettings[EHotKeySetting.全屏])
 //                    {
@@ -174,6 +186,7 @@ namespace YuriCheat
 //                    handled = true;
 //                    break;
             }
+
             return IntPtr.Zero;
         }
 
@@ -202,18 +215,19 @@ namespace YuriCheat
             switch (MI.Header)
             {
                 case "启动":
-                    if (Global.SettingWindow.General.Ra2Path!= "" && ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) == 0)
+                    if (Global.SettingWindow.General.Ra2Path != "" && ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) == 0)
                     {
                         StringBuilder sb = new StringBuilder();
                         if (Global.SettingWindow.General.IsWindowRun)
                         {
                             sb.Append(" -win");
                         }
+
                         if (Global.SettingWindow.General.TaskSpeedIsOk)
                         {
                             sb.Append(" -speedcontrol");
                         }
-                        
+
                         var startInfo = new ProcessStartInfo
                         {
                             FileName = Global.SettingWindow.General.Ra2Path,
@@ -231,24 +245,15 @@ namespace YuriCheat
                     {
                         MessageBox.Show("游戏已经在运行了,如果没有显示游戏窗口,请检查任务管理器", "提示");
                     }
+
+                    break;
+                case "刷新单位列表":
+                    if (MainViewModel.Info.CombatIsRun)
+                    {
+                        MainViewModel.Info.CombatIsRun = true;
+                    }
                     break;
                 case "单位模板编辑器":
-//                    if (Global.UnitClassList == default)
-//                    {
-//                        Global.UnitClassList = new List<UnitClassModel>();
-//                        string sql = new SQLQuery().Table("unit_class").Order("id").Create();
-//                        SQLiteDataReader sqLiteDataReader = Global.CheatDb.Query(sql);
-//                        while (sqLiteDataReader.Read())
-//                        {
-//                            UnitClassModel uc = new UnitClassModel();
-//                            uc.ID = sqLiteDataReader.GetInt32(0);
-//                            uc.Name = sqLiteDataReader.GetString(1);
-//                            string s = sqLiteDataReader.GetString(2);
-//                            uc.Bytes = Convert.FromBase64String(s);
-//                            Global.UnitClassList.Add(uc);
-//                        }
-//                    }
-
                     Global.UnitClassEditWindow.Show();
                     break;
                 case "选项":
@@ -281,12 +286,11 @@ namespace YuriCheat
                     asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
                     return;
                 case "修改":
-                            
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
                     int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
                     int UnitAddr;
-                    
+
                     switch (args[1])
                     {
                         case "等级":
@@ -324,6 +328,7 @@ namespace YuriCheat
                                 MemoryControlHelp.WriteValue(UnitAddr + 0x158, Cheat.Armor);
 //                                MemoryControlHelp.WriteBytes(UnitAddr + 0x158,BitConverter.GetBytes(Cheat.Armor));
                             }
+
                             break;
                         case "速度倍数":
                             for (int i = 0; i < UnitCount; i++)
@@ -331,6 +336,50 @@ namespace YuriCheat
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 MemoryControlHelp.WriteValue(UnitAddr + 0x580, Cheat.Speed);
                             }
+
+                            break;
+                        case "改变单位":
+                            
+                            //正式开始
+                            for (int i = 0; i < UnitCount; i++)
+                            {
+                                UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
+                                UnitType type = (UnitType) MemoryControlHelp.ReadValue(UnitAddr + 0x39C, typeof(int));
+
+                                int UnitClassAddr = 0;
+                                int UnitMaxHP;
+                                switch (type)
+                                {
+                                    case UnitType.Building:
+                                        if (CBBuilding.SelectedIndex!=-1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectionBoxItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                        }
+                                        break;
+                                    case UnitType.Infantry:
+                                        if (CBInfantry.SelectedIndex!=-1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectionBoxItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                        }
+                                        break;
+                                    case UnitType.Vehicle:
+                                        if (CBVehicle.SelectedIndex!=-1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectionBoxItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        }
+                                        break;
+                                    case UnitType.Aircraft:
+                                        MessageBox.Show("改变失败,作者暂未登记类型");
+                                        break;
+                                }
+
+                                UnitMaxHP = (int) MemoryControlHelp.ReadValue(UnitClassAddr + 0xA0, typeof(int));
+                                MemoryControlHelp.WriteValue(UnitAddr + 0x6C, UnitMaxHP);
+                            }
+
                             break;
                     }
 
@@ -344,7 +393,7 @@ namespace YuriCheat
         private void Button_OnClick(object sender, RoutedEventArgs e)
         {
             Button btn = sender as Button;
-            Button_OnClickEx((string) btn.Content,(string) btn.Tag);
+            Button_OnClickEx((string) btn.Content, (string) btn.Tag);
         }
 
         private void MainWindow_OnClosed(object sender, EventArgs e)
@@ -391,6 +440,29 @@ namespace YuriCheat
             TextBox tb = sender as TextBox;
             BindingExpression be = tb.GetBindingExpression(TextBox.TextProperty);
             be.UpdateSource();
+        }
+
+        private void ComboBox_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            string key = "";
+            ComboBox cb = sender as ComboBox;
+            switch (cb.Name)
+            {
+                case "CBBuilding":
+                    key = "Building";
+                    break;
+                case "CBInfantry":
+                    key = "Infantry";
+                    break;
+                case "CBVehicle":
+                    key = "Vehicle";
+                    break;
+                case "CBAircraft":
+                    key = "Aircraft";
+                    break;
+            }
+
+            Global.OptionConfig.Write("CheatClass", key, ((UnitBaseModel) cb.SelectedItem).Name);
         }
     }
 }

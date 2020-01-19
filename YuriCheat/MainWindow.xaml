@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="尤里的复仇修改器 By:放屁无生还很臭  QQ:157034816" Height="341" Width="623" ResizeMode="NoResize"
+        Title="尤里的复仇修改器 By:放屁无生还很臭  QQ:157034816" Height="376" Width="623" ResizeMode="NoResize"
         Closed="MainWindow_OnClosed">
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
@@ -17,6 +17,9 @@
                 <TextBlock Text="待续..." Margin="0,5,0,0" />
             </StackPanel>
         </DataTemplate>
+        <DataTemplate x:Key="ComboBoxItemTemplate">
+            <TextBlock Text="{Binding Path=名称}" />
+        </DataTemplate>
     </Window.Resources>
     <Grid Name="BaseGrid">
         <Menu Name="Menu" Background="Bisque" VerticalAlignment="Top" Height="30">
@@ -24,7 +27,8 @@
                 <MenuItem Header="启动" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Header="其他" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" />
+                <MenuItem Header="刷新单位列表" Click="MenuItem_OnClick"/>
+                <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False" />
                 <MenuItem Header="选项" Click="MenuItem_OnClick" />
             </MenuItem>
         </Menu>
@@ -104,7 +108,29 @@
                         <TextBox Text="{Binding Path=Speed,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
                         <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick" />
                     </StackPanel>
-                    <TextBlock Text="待续..." VerticalAlignment="Top" Margin="0,100,0,0" />
+                    <GroupBox Header="改变单位" Margin="0,100,0,0">
+                        <StackPanel Margin="0,10,0,0">
+                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                <TextBlock Text="改变建筑" />
+                                <ComboBox Name="CBBuilding" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                <TextBlock Text="改变步兵" />
+                                <ComboBox Name="CBInfantry" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                <TextBlock Text="改变战车" />
+                                <ComboBox Name="CBVehicle" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                <TextBlock Text="改变飞机" />
+                                <ComboBox Name="CBAircraft" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                <Button Content="修改" Width="168" Tag="改变单位" Click="Button_OnClick" />
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
                 </Grid>
             </GroupBox>
         </Grid>

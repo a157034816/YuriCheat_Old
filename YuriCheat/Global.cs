@@ -22,6 +22,10 @@ namespace YuriCheat
 //        public static DBInstance CheatDb;
 
         public static iniHelp OptionConfig { get; set; }
+        public static iniHelp TranslateSysConfig { get; set; }
+        public static iniHelp TranslateConfig { get; set; }
+        public static iniHelp RulesConfig { get; set; }
+
         private static readonly OpenFileDialog OpenFileDialog = new OpenFileDialog();
 
         public static void INIChangeGamePath()

@@ -48,6 +48,14 @@ namespace YuriCheat.ViewModel.Setting
                     Global.MainWindow.Button_OnClickEx("修改","速度倍数");
                 }
             });
+            HotKeyList.Add(new HotKeySettingModel()
+            {
+                Name = "改变单位",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","改变单位");
+                }
+            });
         }
     }
 }
