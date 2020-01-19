@@ -31,7 +31,10 @@ namespace YuriCheat.ViewModel.Main
                         //找到进程
                         //设置内存帮助类的目标进程
                         MemoryControlHelp.OpenProcess(Global.SettingWindow.General.GameName);
-                        Info.GameIsRun = true;
+                        if (!Info.GameIsRun)
+                        {
+                            Info.GameIsRun = true;
+                        }
 
                         while (true)
                         {
@@ -59,7 +62,10 @@ namespace YuriCheat.ViewModel.Main
                     else
                     {
                         //未找到进程
-                        Info.GameIsRun = false;
+                        if (Info.GameIsRun)
+                        {
+                            Info.GameIsRun = false;
+                        }
                     }
                 }
             }));
