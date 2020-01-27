@@ -24,7 +24,7 @@ namespace Update
         {
             InitializeComponent();
 
-            标签.Content = "检测中...";
+            DisplayContent("检测中...");
 
             SocketInit();
         }
@@ -118,7 +118,7 @@ namespace Update
                                 if (MessageBox.Show($"修改器版本不一致,是否更新?", "更新提示", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                                 {
                                     SocketHelp.SendAsync(socket, 指令0.下载, 指令1下载.开始下载, string.Join("|", downLoadFiles));
-                                    标签.Content = "正在下载,可能比较慢,请耐心等待...";
+                                    DisplayContent("正在下载,可能比较慢,请耐心等待...");
                                 }
                                 else
                                 {
@@ -249,6 +249,43 @@ namespace Update
             _socket.Close();
             _socketThread.Abort();
             Process.GetCurrentProcess().Kill();
+        }
+
+        private string ExcuteCmd(string c, string workDirectory = null)
+        {
+            System.Diagnostics.Process process = new System.Diagnostics.Process();
+            process.StartInfo.FileName = "cmd.exe";
+            process.StartInfo.WorkingDirectory = workDirectory;
+            process.StartInfo.UseShellExecute = false;
+            process.StartInfo.CreateNoWindow = true;
+            process.StartInfo.RedirectStandardOutput = true;
+            process.StartInfo.RedirectStandardInput = true;
+            process.Start();
+ 
+            process.StandardInput.WriteLine(c);
+            process.StandardInput.AutoFlush = true;
+            process.StandardInput.WriteLine("exit");
+ 
+            StreamReader reader = process.StandardOutput;//截取输出流
+ 
+            string output = reader.ReadLine();//每次读取一行
+ 
+            while (!reader.EndOfStream)
+            {
+                //PrintThrendInfo(output);
+                output += reader.ReadLine();
+            }
+ 
+            process.WaitForExit();
+            return output;
+        }
+
+        private void DisplayContent(string str)
+        {
+            标签.Dispatcher.Invoke(() =>
+            {
+                标签.Content = str;
+            });
         }
 
 #if DEBUG
