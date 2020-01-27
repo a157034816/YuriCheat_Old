@@ -1,5 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading;
+using System.Windows;
 using YuriCheat.Lib.CheatHelp;
 using YuriCheat.Model.Main;
 
@@ -13,12 +19,11 @@ namespace YuriCheat.ViewModel.Main
 
         public MainViewModel()
         {
-
             Info = new WindowInfo();
 
             Init();
         }
-
+        
         private void Init()
         {
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
@@ -55,6 +60,7 @@ namespace YuriCheat.ViewModel.Main
                                 {
                                     Info.CombatIsRun = false;
                                 }
+
                                 break;
                             }
                         }

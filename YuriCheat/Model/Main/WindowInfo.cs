@@ -56,7 +56,8 @@ namespace YuriCheat.Model.Main
                     {
                         Global.MainWindow.Dispatcher?.Invoke(() =>
                         {
-                            Global.MainWindow.CBPlayerList.SelectedIndex = -1;
+                            Global.MainWindow.CBPlayerList.SelectedIndex = 1;
+                            Global.MainWindow.CBPlayerList.SelectedIndex = 0;
                             //初始化赋值单位选择框
                             string Building = Global.OptionConfig.Read("CheatClass", "Building");
                             if (Building != "")

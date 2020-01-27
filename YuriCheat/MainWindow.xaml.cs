@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -74,6 +75,9 @@ namespace YuriCheat
                 MessageBox.Show("请以管理员身份运行程序");
                 Application.Current.Shutdown();
             }
+
+            byte[] bytes = new byte[] {0,30, 1, 0};
+            int a = BitConverter.ToInt32(bytes, 0);
 
             IniInit();
         }

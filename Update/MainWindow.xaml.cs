@@ -1,0 +1,254 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading;
+using System.Windows;
+using YuriHelper;
+
+namespace Update
+{
+    /// <summary>
+    /// MainWindow.xaml 的交互逻辑
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        private IPEndPoint _ipEndPoint;
+        private Socket _socket;
+        private Thread _socketThread;
+
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            SocketInit();
+        }
+
+        private void SocketInit()
+        {
+            _socketThread = new Thread(() =>
+            {
+                while (!_socket.Connected)
+                {
+                    SocketHelp.ConnetAsync(_socket, _ipEndPoint, Call);
+                    Thread.Sleep(2000);
+                }
+
+                Thread.CurrentThread.Abort();
+            });
+            string ip = "122.51.143.42";
+            int port = 15704;
+            IPAddress ipAddress = IPAddress.Parse(ip);
+            _ipEndPoint = new IPEndPoint(ipAddress, port);
+            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            SocketHelp.ConnetAsync(_socket, _ipEndPoint, Call);
+        }
+
+        private void Call(Socket socket, object[] objects)
+        {
+            if (objects.Length == 0)
+            {
+                return;
+            }
+
+            Console.WriteLine($"{(指令0) objects[1]}");
+            switch ((指令0) objects[0])
+            {
+                case 指令0.杂项:
+                    Console.WriteLine($"    {(指令1连接) objects[1]}");
+                    switch ((指令1连接) objects[1])
+                    {
+                        case 指令1连接.连接退出:
+                            Console.WriteLine("服务器退出");
+                            if (!_socketThread.IsAlive)
+                            {
+                                _socketThread.Start();
+                            }
+
+                            break;
+                        case 指令1连接.连接成功:
+                            Console.WriteLine("连接成功");
+                            SocketHelp.SendAsync(_socket, 指令0.版本, 指令1版本.获取所有文件MD5);
+                            break;
+                        case 指令1连接.连接失败:
+                            Console.WriteLine("连接失败");
+                            if (!_socketThread.IsAlive)
+                            {
+                                _socketThread.Start();
+                            }
+
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+
+                    break;
+                case 指令0.版本:
+                    Console.WriteLine($"    {(指令1版本) objects[1]}");
+                    switch ((指令1版本) objects[1])
+                    {
+                        case 指令1版本.校对MD5:
+                            string[] fileNames = ((string) objects[2]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            string[] fileMD5s = ((string) objects[3]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            List<string> downLoadFiles = new List<string>();
+
+                            for (int i = 0; i < fileNames.Length; i++)
+                            {
+                                string path = fileNames[i].Replace("YuriCheat/", "");
+                                if (File.Exists(path))
+                                {
+                                    FileModel fm = new FileModel(path);
+                                    if (!fm.CheckMD5(fileMD5s[i]))
+                                    {
+                                        downLoadFiles.Add(fileNames[i]);
+                                    }
+
+                                    fm.Free();
+                                }
+                                else
+                                {
+                                    downLoadFiles.Add(fileNames[i]);
+                                }
+                            }
+
+                            if (downLoadFiles.Count > 0)
+                            {
+                                if (MessageBox.Show($"修改器版本不一致,是否更新?", "更新提示", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                                {
+                                    SocketHelp.SendAsync(socket, 指令0.下载, 指令1下载.开始下载, string.Join("|", downLoadFiles));
+                                }
+                                else
+                                {
+                                    Process.GetCurrentProcess().Kill();
+                                }
+                            }
+                            else
+                            {
+                                if (MessageBox.Show("已经是最新版本了!","更新提示",MessageBoxButton.OK) == MessageBoxResult.OK)
+                                {
+                                    Process.GetCurrentProcess().Kill();
+                                }
+                            }
+
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+
+                    break;
+                case 指令0.下载:
+                    Console.WriteLine($"    {(指令1下载) objects[1]}");
+                    FileStream fs;
+                    string downLoadPath;
+                    switch ((指令1下载) objects[1])
+                    {
+                        case 指令1下载.下载文件:
+                            if (!Directory.Exists("./New"))
+                            {
+                                Directory.CreateDirectory("./New");
+                            }
+
+                            downLoadPath = ((string) objects[2]).Replace("YuriCheat/", "New/");
+
+                            fs = File.Create(downLoadPath, Convert.ToInt32(objects[3]));
+                            fs.Close();
+                            break;
+                        case 指令1下载.正在传输字节:
+                            downLoadPath = ((string) objects[2]).Replace("YuriCheat/", "New/");
+                            byte[] bytes = (byte[]) objects[3];
+                            fs = new FileStream(downLoadPath, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+                            fs.Seek((long) objects[4], SeekOrigin.Begin);
+                            fs.Write(bytes, 0, bytes.Length);
+                            fs.Close();
+                            break;
+                        case 指令1下载.全部下载完成:
+                            string[] strings = FileModel.GetAllFilesFromPath(".\\New", true);
+                            KillProc("YuriCheatEngine.exe");
+                            foreach (string s in strings)
+                            {
+                                string newPath = s.Replace("New\\", "");
+                                File.Delete(newPath);
+                                File.Move(s, newPath);
+                            }
+
+                            Directory.Delete("./New");
+
+
+                            if (MessageBox.Show($"更新完毕!", "更新提示", MessageBoxButton.OK) == MessageBoxResult.OK)
+                            {
+                                Process.GetCurrentProcess().Kill();
+                            }
+
+
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        /// <summary>
+        /// 根据“精确进程名”结束进程
+        /// </summary>
+        /// <param name="strProcName">精确进程名</param>
+        public void KillProc(string strProcName)
+        {
+            try
+            {
+                //精确进程名  用GetProcessesByName
+                foreach (Process p in Process.GetProcessesByName(strProcName))
+                {
+                    if (!p.CloseMainWindow())
+                    {
+                        p.Kill();
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        /// <summary>
+        /// 根据 模糊进程名 结束进程
+        /// </summary>
+        /// <param name="strProcName">模糊进程名</param>
+        public void KillProcA(string strProcName)
+        {
+            try
+            {
+                //模糊进程名  枚举
+                //Process[] ps = Process.GetProcesses();  //进程集合
+                foreach (Process p in Process.GetProcesses())
+                {
+                    Console.WriteLine(p.ProcessName + p.Id);
+
+                    if (p.ProcessName.IndexOf(strProcName) > -1) //第一个字符匹配的话为0，这与VB不同
+                    {
+                        if (!p.CloseMainWindow())
+                        {
+                            p.Kill();
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private void MainWindow_OnClosed(object sender, EventArgs e)
+        {
+            _socket.Close();
+            _socketThread.Abort();
+            Process.GetCurrentProcess().Kill();
+        }
+    }
+}
