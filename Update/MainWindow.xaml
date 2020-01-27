@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Update"
         mc:Ignorable="d"
-        Title="检查更新" Height="207" Width="374" Closed="MainWindow_OnClosed">
+        Title="文件更新程序" Height="207" Width="374" Closed="MainWindow_OnClosed">
     <Grid>
-
+        <Label Name="标签"></Label>
     </Grid>
 </Window>

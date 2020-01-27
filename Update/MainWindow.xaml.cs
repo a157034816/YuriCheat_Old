@@ -24,6 +24,8 @@ namespace Update
         {
             InitializeComponent();
 
+            标签.Content = "检测中...";
+
             SocketInit();
         }
 
@@ -49,20 +51,17 @@ namespace Update
 
         private void Call(Socket socket, object[] objects)
         {
-            if (objects.Length == 0)
-            {
-                return;
-            }
+            if (objects.Length == 0) { return; }
 
-            Console.WriteLine($"{(指令0) objects[1]}");
+            Print($"{(指令0) objects[1]}");
             switch ((指令0) objects[0])
             {
                 case 指令0.杂项:
-                    Console.WriteLine($"    {(指令1连接) objects[1]}");
+                    Print($"    {(指令1连接) objects[1]}");
                     switch ((指令1连接) objects[1])
                     {
                         case 指令1连接.连接退出:
-                            Console.WriteLine("服务器退出");
+                            Print("服务器退出");
                             if (!_socketThread.IsAlive)
                             {
                                 _socketThread.Start();
@@ -70,11 +69,11 @@ namespace Update
 
                             break;
                         case 指令1连接.连接成功:
-                            Console.WriteLine("连接成功");
+                            Print("连接成功");
                             SocketHelp.SendAsync(_socket, 指令0.版本, 指令1版本.获取所有文件MD5);
                             break;
                         case 指令1连接.连接失败:
-                            Console.WriteLine("连接失败");
+                            Print("连接失败");
                             if (!_socketThread.IsAlive)
                             {
                                 _socketThread.Start();
@@ -87,7 +86,7 @@ namespace Update
 
                     break;
                 case 指令0.版本:
-                    Console.WriteLine($"    {(指令1版本) objects[1]}");
+                    Print($"    {(指令1版本) objects[1]}");
                     switch ((指令1版本) objects[1])
                     {
                         case 指令1版本.校对MD5:
@@ -119,6 +118,7 @@ namespace Update
                                 if (MessageBox.Show($"修改器版本不一致,是否更新?", "更新提示", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                                 {
                                     SocketHelp.SendAsync(socket, 指令0.下载, 指令1下载.开始下载, string.Join("|", downLoadFiles));
+                                    标签.Content = "正在下载,可能比较慢,请耐心等待...";
                                 }
                                 else
                                 {
@@ -140,7 +140,7 @@ namespace Update
 
                     break;
                 case 指令0.下载:
-                    Console.WriteLine($"    {(指令1下载) objects[1]}");
+                    Print($"    {(指令1下载) objects[1]}");
                     FileStream fs;
                     string downLoadPath;
                     switch ((指令1下载) objects[1])
@@ -228,7 +228,7 @@ namespace Update
                 //Process[] ps = Process.GetProcesses();  //进程集合
                 foreach (Process p in Process.GetProcesses())
                 {
-                    Console.WriteLine(p.ProcessName + p.Id);
+                    Print(p.ProcessName + p.Id);
 
                     if (p.ProcessName.IndexOf(strProcName) > -1) //第一个字符匹配的话为0，这与VB不同
                     {
@@ -250,5 +250,14 @@ namespace Update
             _socketThread.Abort();
             Process.GetCurrentProcess().Kill();
         }
+
+#if DEBUG
+        private void Print(object obj)
+        {
+            Console.WriteLine(obj);
+        }
+#else
+        private void Print(object obj){}
+#endif
     }
 }
