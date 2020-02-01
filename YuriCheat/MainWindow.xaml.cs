@@ -2,6 +2,8 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
+using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
@@ -31,6 +33,7 @@ namespace YuriCheat
 
         public MainViewModel MainViewModel { get; }
         public IntPtr Hwnd;
+        private Socket _socket;
 
         public MainWindow()
         {
@@ -76,8 +79,20 @@ namespace YuriCheat
                 Application.Current.Shutdown();
             }
 
-            byte[] bytes = new byte[] {0,30, 1, 0};
-            int a = BitConverter.ToInt32(bytes, 0);
+            string ip = "122.51.143.42";
+            int port = 15704;
+            IPAddress ipAddress = IPAddress.Parse(ip);
+            IPEndPoint ipEndPoint = new IPEndPoint(ipAddress, port);
+            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            try
+            {
+                _socket.Connect(ipEndPoint);
+                _socket.Send(new byte[] {2, 2, 2, 255, 0}); //发送"玩家使用"
+            }
+            catch (SocketException e)
+            {
+                Console.WriteLine(e);
+            }
 
             IniInit();
         }
@@ -269,7 +284,7 @@ namespace YuriCheat
                     }
                     else
                     {
-                        Global.DisplayMessage(UnitCount == 0?"你没有选择单位呢":"选择的单位太多了!!!");
+                        Global.DisplayMessage(UnitCount == 0 ? "你没有选择单位呢" : "选择的单位太多了!!!");
                     }
 
                     break;
@@ -299,11 +314,13 @@ namespace YuriCheat
 
         public void Button_OnClickEx(params string[] args)
         {
+            int playerListBaseAddr;
+            int playerbaseAddr;
             switch (args[0])
             {
                 case "消除黑幕":
-                    int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                    int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                    playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
                     Asm asm = new Asm();
                     asm.Pushad();
                     asm.Push_EBX();
@@ -316,9 +333,22 @@ namespace YuriCheat
                     asm.Popad();
                     asm.Ret();
                     asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
-                    
+
                     Global.DisplayMessage("黑幕已经清除");
                     return;
+                case "激活超武":
+                    playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                    int SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
+                    int superWeaponNum = int.Parse(MainViewModel.Info.SuperWeaponNum);
+                    int CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(SuperWeaponListAddr + superWeaponNum * 4, typeof(int));
+                    
+                    //修改6C冷却
+                    MemoryControlHelp.WriteValue(CurrentSuperWeaponAddr+0x6C,0x01000100);
+                    
+                    //修改鼠标指针
+                    MemoryControlHelp.WriteValue(0x00400000+0x4809A0,superWeaponNum);
+                    break;
                 case "修改":
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
                     int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
@@ -445,7 +475,9 @@ namespace YuriCheat
 
         private void MainWindow_OnClosed(object sender, EventArgs e)
         {
+            _socket.Send(new byte[] {2, 2, 2, 255, 1}); //发送"玩家使用结束"
             MainViewModel.Free();
+            _socket.Close();
             Process.GetCurrentProcess().Kill();
         }
 
@@ -484,10 +516,15 @@ namespace YuriCheat
                     break;
             }
 
-            if (cb.SelectedItem!=null)
+            if (cb.SelectedItem != null)
             {
                 Global.OptionConfig.Write("CheatClass", key, ((UnitBaseModel) cb.SelectedItem).Name);
             }
+        }
+
+        private void TextBox_GotFocus(object sender, RoutedEventArgs e)
+        {
+            Global.DisplayMessage("在里面只能输入超武的序号哦,例如:0,1,2,3,4,5(从0开始)");
         }
     }
 }

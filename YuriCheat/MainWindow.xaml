@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="尤里的复仇修改器" Height="376" Width="578" ResizeMode="NoResize"
+        Title="尤里的复仇修改器" Height="376" Width="603" ResizeMode="NoResize"
         Closed="MainWindow_OnClosed">
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
@@ -74,17 +74,24 @@
                     </Grid>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="杂项" Width="150" HorizontalAlignment="Left" Margin="205,35,0,35">
+            <GroupBox Header="杂项" Width="177" HorizontalAlignment="Left" Margin="205,35,0,35">
                 <Grid Margin="0,5,0,0">
                     <StackPanel Margin="5,0,0,0">
                         <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" />
                         <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" />
+                        <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" />
+                        <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" />
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" />
+                        <StackPanel Orientation="Horizontal"  Margin="0,5,0,0">
+                            <TextBlock Text="超武生成器:" VerticalAlignment="Center"/>
+                            <TextBox Width="35" GotFocus="TextBox_GotFocus" Text="{Binding Path=Info.SuperWeaponNum}"/>
+                            <Button Content="激活超武" Click="Button_OnClick"/>
+                        </StackPanel>
                         <TextBlock Text="待续..." Margin="0,5,0,0" />
                     </StackPanel>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="360,35,0,35">
+            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="387,35,0,35">
                 <Grid Name="UnitCheat" Margin="0,5,0,0">
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
                         <TextBlock Text="单位等级" />

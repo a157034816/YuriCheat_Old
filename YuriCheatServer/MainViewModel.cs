@@ -84,6 +84,8 @@ namespace YuriCheatServer
 
         private void Call(Socket socket, object[] objects)
         {
+            try
+            {
             Console.WriteLine((指令0) objects[0]);
             switch ((指令0) objects[0])
             {
@@ -158,6 +160,22 @@ namespace YuriCheatServer
 
                     break;
             }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+            }
+//            if ((objects[0] is byte ? (byte) objects[0] : 0) == 255)
+//            {
+//                if ((byte)objects[1] == 0)
+//                {
+//                    ++InfoModel.当前使用人数;
+//                }
+//                else if ((byte)objects[1] == 1)
+//                {
+//                    --InfoModel.当前使用人数;
+//                }
+//            }
         }
 
         public void Free()

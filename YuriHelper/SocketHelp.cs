@@ -110,7 +110,7 @@ namespace YuriHelper
                     try
                     {
                         int length = socket.EndReceive(ar);
-                        if (length!=0)
+                        if (length>0)
                         {
                             object[] objects = UnPack(buf.Take(length).ToArray());
                             call(socket, objects);
@@ -276,60 +276,69 @@ namespace YuriHelper
 
         private static object[] UnPack(byte[] bytes)
         {
-            int paramsLength = bytes[0];
-            byte[] types = bytes.Skip(1).Take(paramsLength).ToArray();
-            int[] lengths = BytesToInt(bytes.Skip(1 + paramsLength).Take(paramsLength * 4).ToArray());
-            byte[] contents = bytes.Skip(1 + paramsLength + paramsLength * 4).ToArray();
-
-            object[] result = new object[paramsLength];
-            int lastPos = 0;
-            for (int i = 0; i < paramsLength; i++)
+            try
             {
-                Typer type = (Typer)types[i];
-                byte[] content = contents.Skip(lastPos).Take(lengths[i]).ToArray();
-                lastPos += lengths[i];
-                switch (type)
+                int paramsLength = bytes[0];
+                byte[] types = bytes.Skip(1).Take(paramsLength).ToArray();
+                int[] lengths = BytesToInt(bytes.Skip(1 + paramsLength).Take(paramsLength * 4).ToArray());
+                byte[] contents = bytes.Skip(1 + paramsLength + paramsLength * 4).ToArray();
+
+                object[] result = new object[paramsLength];
+                int lastPos = 0;
+                for (int i = 0; i < paramsLength; i++)
                 {
-                    case Typer.String:
-                        result[i] = Encoding.UTF8.GetString(content);
-                        break;
-                    case Typer.Char:
-                        result[i] = content[0];
-                        break;
-                    case Typer.Byte:
-                        result[i] = content[0];
-                        break;
-                    case Typer.Bytes:
-                        result[i] = content;
-                        break;
-                    case Typer.Short:
-                        result[i] = BitConverter.ToInt16(content, 0);
-                        break;
-                    case Typer.UShort:
-                        result[i] = BitConverter.ToUInt16(content, 0);
-                        break;
-                    case Typer.Int:
-                        result[i] = BitConverter.ToInt32(content, 0);
-                        break;
-                    case Typer.UInt:
-                        result[i] = BitConverter.ToUInt32(content, 0);
-                        break;
-                    case Typer.Long:
-                        result[i] = BitConverter.ToInt64(content, 0);
-                        break;
-                    case Typer.ULong:
-                        result[i] = BitConverter.ToUInt64(content, 0);
-                        break;
-                    case Typer.Float:
-                        result[i] = BitConverter.ToSingle(content, 0);
-                        break;
-                    case Typer.Double:
-                        result[i] = BitConverter.ToDouble(content, 0);
-                        break;
+                    Typer type = (Typer)types[i];
+                    byte[] content = contents.Skip(lastPos).Take(lengths[i]).ToArray();
+                    lastPos += lengths[i];
+                    switch (type)
+                    {
+                        case Typer.String:
+                            result[i] = Encoding.UTF8.GetString(content);
+                            break;
+                        case Typer.Char:
+                            result[i] = content[0];
+                            break;
+                        case Typer.Byte:
+                            result[i] = content[0];
+                            break;
+                        case Typer.Bytes:
+                            result[i] = content;
+                            break;
+                        case Typer.Short:
+                            result[i] = BitConverter.ToInt16(content, 0);
+                            break;
+                        case Typer.UShort:
+                            result[i] = BitConverter.ToUInt16(content, 0);
+                            break;
+                        case Typer.Int:
+                            result[i] = BitConverter.ToInt32(content, 0);
+                            break;
+                        case Typer.UInt:
+                            result[i] = BitConverter.ToUInt32(content, 0);
+                            break;
+                        case Typer.Long:
+                            result[i] = BitConverter.ToInt64(content, 0);
+                            break;
+                        case Typer.ULong:
+                            result[i] = BitConverter.ToUInt64(content, 0);
+                            break;
+                        case Typer.Float:
+                            result[i] = BitConverter.ToSingle(content, 0);
+                            break;
+                        case Typer.Double:
+                            result[i] = BitConverter.ToDouble(content, 0);
+                            break;
+                    }
                 }
+
+                return result;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
             }
 
-            return result;
+            return new object[]{};
         }
 
         private static int[] BytesToInt(byte[] bytes)

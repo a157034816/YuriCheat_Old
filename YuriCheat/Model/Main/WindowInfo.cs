@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Windows;
 using YuriCheat.Annotations;
 using YuriCheat.Lib.CheatHelp;
+using YuriCheat.Model.UnitEdit;
 using YuriCheat.ViewModel.Main;
 
 namespace YuriCheat.Model.Main
@@ -24,6 +26,8 @@ namespace YuriCheat.Model.Main
                     CombatIsRun = false;
                     金钱不减 = false;
                     随处建造 = false;
+                    科技全开 = false;
+                    心灵探测 = false;
                 }
 
                 OnPropertyChanged("GameIsRunValue");
@@ -136,6 +140,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr + i, (byte) 0x90);
                     }
+
                     Global.DisplayMessage("金钱不减-已开启");
                 }
                 else
@@ -144,6 +149,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr + i, 金钱不减缓存表[i]);
                     }
+
                     Global.DisplayMessage("金钱不减-已关闭");
                 }
 
@@ -177,6 +183,7 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr2 + i, (byte) 0x90);
                     }
+
                     Global.DisplayMessage("随处建造(伪)-已开启");
                 }
                 else
@@ -190,10 +197,107 @@ namespace YuriCheat.Model.Main
                     {
                         MemoryControlHelp.WriteValue(addr2 + i, 建造拦截缓存表2[2]);
                     }
+
                     Global.DisplayMessage("随处建造(伪)-已关闭");
                 }
 
                 OnPropertyChanged("随处建造");
+            }
+        }
+
+        private bool _科技全开;
+
+        //用于避免删除无用的选项
+        private byte[] 科技全开_开_建筑 = {0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
+        private byte[] 科技全开_开_坦克 = {0x8B, 0x04, 0xB2, 0x8B, 0x80, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90};
+        private byte[] 科技全开_开_步兵 = {0x8B, 0x14, 0xB1, 0x8B, 0x82, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
+        private byte[] 科技全开_开_飞机 = {0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
+
+        private byte[] 科技全开_关_建筑 = {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x0C, 0xB0, 0x51, 0x8B, 0x0D, 0x4C, 0x3D, 0xA8, 0x00, 0xE8, 0x13, 0x21, 0x0B, 0x00, 0x85, 0xC0};
+        private byte[] 科技全开_关_坦克 = {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x04, 0xB2, 0x50, 0xE8, 0xCE, 0x20, 0x0B, 0x00, 0x85, 0xC0};
+        private byte[] 科技全开_关_步兵 = {0x6A,0x01,0x6A,0x00,0x8B,0x14,0xB1,0x8B,0x0D,0x4C,0x3D,0xA8,0x00,0x52,0xE8,0x8D,0x20,0x0B,0x00,0x85,0xC0,0x74,0x0D,0x56,0x6A};
+        private byte[] 科技全开_关_飞机 = {0x6A,0x01,0x6A,0x00,0x8B,0x0C,0xB0,0x51,0x8B,0x0D,0x4C,0x3D,0xA8,0x00,0xE8,0x4D,0x20,0x0B,0x00,0x85,0xC0,0x74,0x0D,0x56,0x6A};
+
+        //用于避免删除无用的选项
+        private byte[] 科技全开_开 = {0xE9, 0xDB, 0x02, 0x00, 0x00, 0x90};
+        private byte[] 科技全开_关 = {0x0F, 0x85, 0xDA, 0x02, 0x00, 0x00};
+
+
+        public bool 科技全开
+        {
+            get { return _科技全开; }
+            set
+            {
+                _科技全开 = value;
+                if (value)
+                {
+                    MemoryControlHelp.WriteBytes(0x0044574A, 科技全开_开_建筑);
+                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_开_坦克);
+                    MemoryControlHelp.WriteBytes(0x004457D0, 科技全开_开_步兵);
+                    MemoryControlHelp.WriteBytes(0x00445810, 科技全开_开_飞机);
+
+                    MemoryControlHelp.WriteBytes(0x006AA788, 科技全开_开);
+
+                    Global.DisplayMessage("科技全开-已开启");
+                }
+                else
+                {
+                    MemoryControlHelp.WriteBytes(0x0044574A, 科技全开_关_建筑);
+                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_关_坦克);
+                    MemoryControlHelp.WriteBytes(0x004457D0, 科技全开_关_步兵);
+                    MemoryControlHelp.WriteBytes(0x00445810, 科技全开_关_飞机);
+                    
+                    MemoryControlHelp.WriteBytes(0x006AA788, 科技全开_关);
+                    Global.DisplayMessage("科技全开-已关闭");
+                }
+
+                OnPropertyChanged("科技全开");
+            }
+        }
+
+        private bool _心灵探测;
+
+        private byte[] 心灵探测_开 = {0xC7, 0x80, 0x0C, 0x17, 0x00, 0x00, 0xFF, 0xFF, 0x7F, 0x00};
+        private byte[] 心灵探测_关 = {0x8B, 0x88, 0x0C, 0x17, 0x00, 0x00, 0x85, 0xC9, 0x7E, 0x47};
+
+        public bool 心灵探测
+        {
+            get { return _心灵探测; }
+            set
+            {
+                _心灵探测 = value;
+                if (value)
+                {
+                    MemoryControlHelp.WriteBytes(0x004414A0, 心灵探测_开);
+                    Global.DisplayMessage("心灵探测-已开启");
+                }
+                else
+                {
+                    MemoryControlHelp.WriteBytes(0x004414A0, 心灵探测_关);
+                    Global.DisplayMessage("心灵探测-已关闭");
+                }
+
+                OnPropertyChanged("心灵探测");
+            }
+        }
+
+        private string _superWeaponNum = "0";
+
+        public string SuperWeaponNum
+        {
+            get { return _superWeaponNum; }
+            set
+            {
+                try
+                {
+                    int result = int.Parse(value);
+                    _superWeaponNum = value;
+                }
+                catch
+                {
+                }
+
+                OnPropertyChanged("SuperWeaponNum");
             }
         }
 
