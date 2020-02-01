@@ -84,7 +84,7 @@
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" />
                         <StackPanel Orientation="Horizontal"  Margin="0,5,0,0">
                             <TextBlock Text="超武生成器:" VerticalAlignment="Center"/>
-                            <TextBox Width="35" GotFocus="TextBox_GotFocus" Text="{Binding Path=Info.SuperWeaponNum}"/>
+                            <TextBox Width="35" GotFocus="TextBox_GotFocus" TextChanged="TextBox_OnTextChanged" Text="{Binding Path=Info.SuperWeaponNum}"/>
                             <Button Content="激活超武" Click="Button_OnClick"/>
                         </StackPanel>
                         <TextBlock Text="待续..." Margin="0,5,0,0" />

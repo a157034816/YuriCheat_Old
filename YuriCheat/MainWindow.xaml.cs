@@ -526,5 +526,10 @@ namespace YuriCheat
         {
             Global.DisplayMessage("在里面只能输入超武的序号哦,例如:0,1,2,3,4,5(从0开始)");
         }
+
+        private void TextBoxBase_OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
