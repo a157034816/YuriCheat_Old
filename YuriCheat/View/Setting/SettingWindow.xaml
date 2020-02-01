@@ -31,11 +31,11 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Grid>
-                                    <CheckBox HorizontalAlignment="Left" Margin="0,0,0,0" Content="{Binding Path=Name}" IsChecked="{Binding Path=Check,Mode=TwoWay}" />
-                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="{Binding Path=CheckShift,Mode=TwoWay}" />
-                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl,Mode=TwoWay}" />
-                                    <CheckBox HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt,Mode=TwoWay}" />
-                                    <ComboBox HorizontalAlignment="Right" Margin="0,0,0,0" Width="70" SelectedValue="{Binding Path=Key,Mode=TwoWay}"
+                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,0" Content="{Binding Path=Name}" IsChecked="{Binding Path=Check,Mode=TwoWay}" />
+                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="{Binding Path=CheckShift,Mode=TwoWay}" />
+                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl,Mode=TwoWay}" />
+                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt,Mode=TwoWay}" />
+                                    <ComboBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,0" Width="70" SelectedValue="{Binding Path=Key,Mode=TwoWay}"
                                               ItemsSource="{Binding Path=KeyList}" />
                                 </Grid>
                             </DataTemplate>
