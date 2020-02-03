@@ -308,6 +308,17 @@ namespace YuriCheat
                 case "选项":
                     Global.SettingWindow.Show();
                     break;
+                case "测试":
+                    int i = (int)MemoryControlHelp.ReadValue(00400000 + 0x683CE4, typeof(int));
+                    if (i == 0)
+                    {
+                        MessageBox.Show("读取内存失败,试试联系作者吧~");
+                    }
+                    else
+                    {
+                        MessageBox.Show("读取内存成功,你可以开心的玩啦~");
+                    }
+                    break;
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
                     break;

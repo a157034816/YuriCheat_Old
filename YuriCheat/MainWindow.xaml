@@ -32,6 +32,7 @@
                 <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False" />
                 <MenuItem Header="选项" Click="MenuItem_OnClick" />
             </MenuItem>
+            <MenuItem Header="测试" Click="MenuItem_OnClick"></MenuItem>
             <MenuItem Name="MI声明" Header="" IsEnabled="False"></MenuItem>
         </Menu>
         <!-- <StackPanel Width="1" Height="200" Background="Black" Tag="竖杠" Margin="90,22,0,0" HorizontalAlignment="Left" -->
