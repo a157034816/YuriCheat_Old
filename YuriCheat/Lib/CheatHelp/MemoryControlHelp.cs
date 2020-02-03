@@ -193,6 +193,11 @@ namespace YuriCheat.Lib.CheatHelp
         }
 
 
+        /// <summary>
+        /// 注入内存
+        /// </summary>
+        /// <param name="values">数据</param>
+        /// <returns>地址</returns>
         public static int AllocAndWriteBytes(byte[] values)
         {
             int addr = Alloc(values.Length);

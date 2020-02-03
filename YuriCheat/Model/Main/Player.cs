@@ -1,8 +1,11 @@
-﻿using YuriCheat.Lib.CheatHelp;
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using YuriCheat.Annotations;
+using YuriCheat.Lib.CheatHelp;
 
 namespace YuriCheat.Model.Main
 {
-    public class Player
+    public class Player:INotifyPropertyChanged
     {
         private int _id;
 
@@ -61,6 +64,8 @@ namespace YuriCheat.Model.Main
                 {
                     Global.DisplayMessage($"{Name}:快速建造-已关闭");
                 }
+
+                OnPropertyChanged("快速建造");
             }
         }
 
@@ -88,12 +93,21 @@ namespace YuriCheat.Model.Main
                 
                 
                 Global.DisplayMessage($"{Name}:AI帮玩-已切换");
+                OnPropertyChanged("AI帮玩");
             }
         }
 
         public Player(int id)
         {
             ID = id;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        [NotifyPropertyChangedInvocator]
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

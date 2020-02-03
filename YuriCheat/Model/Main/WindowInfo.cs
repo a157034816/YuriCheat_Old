@@ -30,6 +30,7 @@ namespace YuriCheat.Model.Main
                     心灵探测 = false;
                 }
 
+                OnPropertyChanged("GameIsRun");
                 OnPropertyChanged("GameIsRunValue");
             }
         }

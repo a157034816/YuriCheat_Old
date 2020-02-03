@@ -55,8 +55,8 @@
             <StatusBarItem Name="提示文本" Content="" Height="{Binding ElementName=StatusBar,Path=Height}" />
         </StatusBar>
 
-        <Grid IsEnabled="{Binding Path=Info.AllIsEnable}">
-            <GroupBox Header="玩家操作" Width="200" HorizontalAlignment="Left" Margin="0,35,0,35">
+        <Grid>
+            <GroupBox Header="玩家操作" Width="200" HorizontalAlignment="Left" Margin="0,35,0,35" IsEnabled="{Binding Path=Info.AllIsEnable}">
                 <Grid>
                     <StackPanel>
                         <Label Content="玩家对象:" />
@@ -74,7 +74,7 @@
                     </Grid>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="杂项" Width="177" HorizontalAlignment="Left" Margin="205,35,0,35">
+            <GroupBox Header="杂项" Width="177" HorizontalAlignment="Left" Margin="205,35,0,35" IsEnabled="{Binding Path=Info.GameIsRun}">
                 <Grid Margin="0,5,0,0">
                     <StackPanel Margin="5,0,0,0">
                         <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" />
@@ -91,7 +91,7 @@
                     </StackPanel>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="387,35,0,35">
+            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="387,35,0,35" IsEnabled="{Binding Path=Info.AllIsEnable}">
                 <Grid Name="UnitCheat" Margin="0,5,0,0">
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
                         <TextBlock Text="单位等级" />

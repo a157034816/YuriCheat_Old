@@ -45,9 +45,8 @@ namespace YuriCheat.ViewModel.Main
                         {
                             Thread.Sleep(1000);
                             //判断对局状态
-                            int addr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x00683D4C, typeof(int));
-                            int tag = (int) MemoryControlHelp.ReadValue(addr + 0x30C, typeof(int));
-                            if (tag > 0)
+                            int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
+                            if (currentPlayer > 0)
                             {
                                 if (!Info.CombatIsRun)
                                 {

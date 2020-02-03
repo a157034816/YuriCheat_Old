@@ -180,6 +180,8 @@ namespace YuriCheat
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
         {
             MenuItem MI = sender as MenuItem;
+            int UnitBase;
+            int UnitAddr;
             switch (MI.Header)
             {
                 case "启动":
@@ -217,11 +219,11 @@ namespace YuriCheat
                     break;
                 case "获取当前单位ini的ID":
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
-                    int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
+                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
                     if (UnitCount == 1)
                     {
-                        int UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase, typeof(int));
+                        UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase, typeof(int));
                         int BuildingAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                         int InfantryAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                         int VehicleAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
