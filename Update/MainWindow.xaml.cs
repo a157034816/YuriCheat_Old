@@ -160,9 +160,18 @@ namespace Update
                                     sb.Append(Directory.GetCurrentDirectory());
                                     sb.Append("\\bin\\YuriCheatEngine.exe");
 
-                                    Process.Start(new ProcessStartInfo(sb.ToString()));
+                                    ShellExecute(IntPtr.Zero, "open", sb.ToString(), "", "", ShowWindowCommands.SW_SHOWNORMAL);
                                     Environment.Exit(0);
                                 }
+                            }
+                            else
+                            {
+                                StringBuilder sb = new StringBuilder();
+                                sb.Append(Directory.GetCurrentDirectory());
+                                sb.Append("\\bin\\YuriCheatEngine.exe");
+
+                                ShellExecute(IntPtr.Zero, "open", sb.ToString(), "", "", ShowWindowCommands.SW_SHOWNORMAL);
+                                Environment.Exit(0);
                             }
 
                             break;
