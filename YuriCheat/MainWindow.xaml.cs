@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -6,6 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -21,6 +23,7 @@ using YuriCheat.Model.UnitEdit;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
+using YuriHelper;
 
 namespace YuriCheat
 {
@@ -33,7 +36,6 @@ namespace YuriCheat
 
         public MainViewModel MainViewModel { get; }
         public IntPtr Hwnd;
-        private Socket _socket;
 
         public MainWindow()
         {
@@ -79,21 +81,6 @@ namespace YuriCheat
                 Application.Current.Shutdown();
             }
 
-            string ip = "122.51.143.42";
-            int port = 15704;
-            IPAddress ipAddress = IPAddress.Parse(ip);
-            IPEndPoint ipEndPoint = new IPEndPoint(ipAddress, port);
-            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-            try
-            {
-                _socket.Connect(ipEndPoint);
-                _socket.Send(new byte[] {2, 2, 2, 255, 0}); //发送"玩家使用"
-            }
-            catch (SocketException e)
-            {
-                Console.WriteLine(e);
-            }
-
             IniInit();
         }
 
@@ -111,8 +98,7 @@ namespace YuriCheat
             Global.RulesConfig = new iniHelp();
             Global.RulesConfig.OpenFile("./RulesConfig.ini");
 
-            var path = "";
-            path = Global.SettingWindow.General.GamePath;
+            var path = Global.SettingWindow.General.GamePath;
             if (!File.Exists(path))
             {
                 Global.INIChangeGamePath();
@@ -124,7 +110,8 @@ namespace YuriCheat
                 Global.INIChangeRa2Path();
             }
         }
-
+        
+        #region 快捷键
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
@@ -176,6 +163,7 @@ namespace YuriCheat
 
             return IntPtr.Zero;
         }
+        #endregion
 
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
         {
@@ -308,15 +296,22 @@ namespace YuriCheat
                 case "选项":
                     Global.SettingWindow.Show();
                     break;
-                case "测试":
+                case "测试修改器运行是否正常":
                     int i = (int)MemoryControlHelp.ReadValue(00400000 + 0x683CE4, typeof(int));
-                    if (i == 0)
+                    if (MainViewModel.Info.GameIsRun)
                     {
-                        MessageBox.Show("读取内存失败,试试联系作者吧~");
+                        if (i == 0)
+                        {
+                            MessageBox.Show("读取内存失败,试试联系作者吧~");
+                        }
+                        else
+                        {
+                            MessageBox.Show("读取内存成功,你可以开心的玩啦~");
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("读取内存成功,你可以开心的玩啦~");
+                        MessageBox.Show("游戏还没有开哦(或者没有检测到游戏)");
                     }
                     break;
                 default:
@@ -488,9 +483,7 @@ namespace YuriCheat
 
         private void MainWindow_OnClosed(object sender, EventArgs e)
         {
-            _socket.Send(new byte[] {2, 2, 2, 255, 1}); //发送"玩家使用结束"
             MainViewModel.Free();
-            _socket.Close();
             Process.GetCurrentProcess().Kill();
         }
 

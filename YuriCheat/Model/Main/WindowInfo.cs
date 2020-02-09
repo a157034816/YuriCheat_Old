@@ -239,6 +239,22 @@ namespace YuriCheat.Model.Main
 
                     MemoryControlHelp.WriteBytes(0x006AA788, 科技全开_开);
 
+                    #region 不安全模式代码
+
+                    int pid = ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName);
+                    
+                    Asm asm = new Asm();
+                    asm.Pushad();
+                    asm.Mov_EAX(0);asm.Push_EAX();
+                    asm.Mov_EAX(0x28);asm.Push_EAX();
+                    asm.Mov_ECX(0x87F7E8);
+                    asm.Mov_EAX(0x006A6300);asm.Call_EAX();
+                    asm.Popad();
+                    asm.Ret();
+                    asm.RunAsm(pid);
+
+                    #endregion
+
                     Global.DisplayMessage("科技全开-已开启");
                 }
                 else
@@ -254,6 +270,14 @@ namespace YuriCheat.Model.Main
 
                 OnPropertyChanged("科技全开");
             }
+        }
+
+        private bool _科技全开不安全模式;
+        
+        public bool 科技全开不安全模式
+        {
+            get { return _科技全开不安全模式; }
+            set { _科技全开不安全模式 = value; }
         }
 
         private bool _心灵探测;

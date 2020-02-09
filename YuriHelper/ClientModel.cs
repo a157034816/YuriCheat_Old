@@ -11,13 +11,12 @@ namespace YuriHelper
         public short CurrentFileIndex = 0;
         //
         public Socket Socket;
+        public DownLoadState DownLoadState = DownLoadState.Ready;
 
         public ClientModel(Socket socket)
         {
             Socket = socket;
             FileList = new List<FileModel>();
         }
-
-        public DownLoadState DownLoadState = DownLoadState.Ready;
     }
 }

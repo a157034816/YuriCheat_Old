@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading;
 using System.Windows;
 using YuriHelper;
@@ -19,6 +21,32 @@ namespace Update
         private Socket _socket;
         private Thread _socketThread;
 
+        public enum ShowWindowCommands : int
+        {
+            SW_HIDE = 0,
+            SW_SHOWNORMAL = 1, //用最近的大小和位置显示，激活
+            SW_NORMAL = 1,
+            SW_SHOWMINIMIZED = 2,
+            SW_SHOWMAXIMIZED = 3,
+            SW_MAXIMIZE = 3,
+            SW_SHOWNOACTIVATE = 4,
+            SW_SHOW = 5,
+            SW_MINIMIZE = 6,
+            SW_SHOWMINNOACTIVE = 7,
+            SW_SHOWNA = 8,
+            SW_RESTORE = 9,
+            SW_SHOWDEFAULT = 10,
+            SW_MAX = 10
+        }
+
+        [DllImport("shell32.dll")]
+        static extern IntPtr ShellExecute(
+            IntPtr hwnd,
+            string lpOperation,
+            string lpFile,
+            string lpParameters,
+            string lpDirectory,
+            ShowWindowCommands nShowCmd);
 
         public MainWindow()
         {
@@ -51,7 +79,10 @@ namespace Update
 
         private void Call(Socket socket, object[] objects)
         {
-            if (objects.Length == 0) { return; }
+            if (objects.Length == 0)
+            {
+                return;
+            }
 
             Print($"{(指令0) objects[1]}");
             switch ((指令0) objects[0])
@@ -90,13 +121,15 @@ namespace Update
                     switch ((指令1版本) objects[1])
                     {
                         case 指令1版本.校对MD5:
-                            string[] fileNames = ((string) objects[2]).Split(new string[] {"|"}, StringSplitOptions.None);
-                            string[] fileMD5s = ((string) objects[3]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            string[] fileNames =
+                                ((string) objects[2]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            string[] fileMD5s =
+                                ((string) objects[3]).Split(new string[] {"|"}, StringSplitOptions.None);
                             List<string> downLoadFiles = new List<string>();
 
                             for (int i = 0; i < fileNames.Length; i++)
                             {
-                                string path = fileNames[i].Replace("YuriCheat/", "");
+                                string path = fileNames[i].Replace("YuriCheat\\", "");
                                 if (File.Exists(path))
                                 {
                                     FileModel fm = new FileModel(path);
@@ -115,21 +148,20 @@ namespace Update
 
                             if (downLoadFiles.Count > 0)
                             {
-                                if (MessageBox.Show($"修改器版本不一致,是否更新?", "更新提示", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                                if (MessageBox.Show($"修改器版本不一致,是否更新?", "更新提示", MessageBoxButton.YesNo) ==
+                                    MessageBoxResult.Yes)
                                 {
                                     SocketHelp.SendAsync(socket, 指令0.下载, 指令1下载.开始下载, string.Join("|", downLoadFiles));
                                     DisplayContent("正在下载,可能比较慢,请耐心等待...");
                                 }
                                 else
                                 {
-                                    Process.GetCurrentProcess().Kill();
-                                }
-                            }
-                            else
-                            {
-                                if (MessageBox.Show("已经是最新版本了!","更新提示",MessageBoxButton.OK) == MessageBoxResult.OK)
-                                {
-                                    Process.GetCurrentProcess().Kill();
+                                    StringBuilder sb = new StringBuilder();
+                                    sb.Append(Directory.GetCurrentDirectory());
+                                    sb.Append("\\bin\\YuriCheatEngine.exe");
+
+                                    Process.Start(new ProcessStartInfo(sb.ToString()));
+                                    Environment.Exit(0);
                                 }
                             }
 
@@ -146,18 +178,20 @@ namespace Update
                     switch ((指令1下载) objects[1])
                     {
                         case 指令1下载.下载文件:
-                            if (!Directory.Exists("./New"))
+                            downLoadPath = ((string) objects[2]).Replace("YuriCheat\\", "New\\");
+                            string path = Path.GetDirectoryName(downLoadPath);
+                            if (!Directory.Exists(path))
                             {
-                                Directory.CreateDirectory("./New");
+                                Directory.CreateDirectory(path);
                             }
 
-                            downLoadPath = ((string) objects[2]).Replace("YuriCheat/", "New/");
+                            DisplayContent("正在下载,可能比较慢,请耐心等待..." + "\n" + Path.GetFileName(downLoadPath));
 
                             fs = File.Create(downLoadPath, Convert.ToInt32(objects[3]));
                             fs.Close();
                             break;
                         case 指令1下载.正在传输字节:
-                            downLoadPath = ((string) objects[2]).Replace("YuriCheat/", "New/");
+                            downLoadPath = ((string) objects[2]).Replace("YuriCheat\\", "New\\");
                             byte[] bytes = (byte[]) objects[3];
                             fs = new FileStream(downLoadPath, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
                             fs.Seek((long) objects[4], SeekOrigin.Begin);
@@ -165,23 +199,9 @@ namespace Update
                             fs.Close();
                             break;
                         case 指令1下载.全部下载完成:
-                            string[] strings = FileModel.GetAllFilesFromPath(".\\New", true);
-                            KillProc("YuriCheatEngine.exe");
-                            foreach (string s in strings)
-                            {
-                                string newPath = s.Replace("New\\", "");
-                                File.Delete(newPath);
-                                File.Move(s, newPath);
-                            }
 
-                            Directory.Delete("./New");
-
-
-                            if (MessageBox.Show($"更新完毕!", "更新提示", MessageBoxButton.OK) == MessageBoxResult.OK)
-                            {
-                                Process.GetCurrentProcess().Kill();
-                            }
-
+                            MessageBox.Show("更新完毕!请重新运行\"修改器主程序\"", "更新提示", MessageBoxButton.OK);
+                            Environment.Exit(0);
 
                             break;
                         default:
@@ -244,16 +264,9 @@ namespace Update
             }
         }
 
-        private void MainWindow_OnClosed(object sender, EventArgs e)
-        {
-            _socket.Close();
-            _socketThread.Abort();
-            Process.GetCurrentProcess().Kill();
-        }
-
         private string ExcuteCmd(string c, string workDirectory = null)
         {
-            System.Diagnostics.Process process = new System.Diagnostics.Process();
+            Process process = new Process();
             process.StartInfo.FileName = "cmd.exe";
             process.StartInfo.WorkingDirectory = workDirectory;
             process.StartInfo.UseShellExecute = false;
@@ -261,31 +274,35 @@ namespace Update
             process.StartInfo.RedirectStandardOutput = true;
             process.StartInfo.RedirectStandardInput = true;
             process.Start();
- 
+
             process.StandardInput.WriteLine(c);
             process.StandardInput.AutoFlush = true;
             process.StandardInput.WriteLine("exit");
- 
-            StreamReader reader = process.StandardOutput;//截取输出流
- 
-            string output = reader.ReadLine();//每次读取一行
- 
+
+            StreamReader reader = process.StandardOutput; //截取输出流
+
+            string output = reader.ReadLine(); //每次读取一行
+
             while (!reader.EndOfStream)
             {
                 //PrintThrendInfo(output);
                 output += reader.ReadLine();
             }
- 
+
             process.WaitForExit();
             return output;
         }
 
+        private void MainWindow_OnClosed(object sender, EventArgs e)
+        {
+            _socket.Close();
+            _socketThread.Abort();
+            Process.GetCurrentProcess().Kill();
+        }
+
         private void DisplayContent(string str)
         {
-            标签.Dispatcher.Invoke(() =>
-            {
-                标签.Content = str;
-            });
+            标签.Dispatcher.Invoke(() => { 标签.Content = str; });
         }
 
 #if DEBUG

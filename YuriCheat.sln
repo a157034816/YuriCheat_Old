@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YuriHelper", "YuriHelper\Yu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Update", "Update\Update.csproj", "{AF4F59A3-F5DC-438F-848C-DCB23014106C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MainProgram", "MainProgram\MainProgram.csproj", "{3B586DA4-6A2C-439F-B2D2-C363A930963D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{AF4F59A3-F5DC-438F-848C-DCB23014106C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF4F59A3-F5DC-438F-848C-DCB23014106C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AF4F59A3-F5DC-438F-848C-DCB23014106C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B586DA4-6A2C-439F-B2D2-C363A930963D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B586DA4-6A2C-439F-B2D2-C363A930963D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B586DA4-6A2C-439F-B2D2-C363A930963D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B586DA4-6A2C-439F-B2D2-C363A930963D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

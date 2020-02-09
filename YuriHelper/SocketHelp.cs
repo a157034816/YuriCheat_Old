@@ -143,7 +143,14 @@ namespace YuriHelper
             {
                 socket.BeginSend(buf, 0, buf.Length, SocketFlags.None, (ar =>
                 {
-                    int length = socket.EndSend(ar);
+                    try
+                    {
+                        int length = socket.EndSend(ar);
+                    }
+                    catch (SocketException e)
+                    {
+                        Console.WriteLine(e);
+                    }
                 }), null);
             }
             catch (SocketException se)

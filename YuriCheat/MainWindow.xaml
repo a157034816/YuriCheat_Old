@@ -32,7 +32,9 @@
                 <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False" />
                 <MenuItem Header="选项" Click="MenuItem_OnClick" />
             </MenuItem>
-            <MenuItem Header="测试" Click="MenuItem_OnClick"></MenuItem>
+            <MenuItem Header="测试">
+                <MenuItem Header="测试修改器运行是否正常" Click="MenuItem_OnClick"></MenuItem>
+            </MenuItem>
             <MenuItem Name="MI声明" Header="" IsEnabled="False"></MenuItem>
         </Menu>
         <!-- <StackPanel Width="1" Height="200" Background="Black" Tag="竖杠" Margin="90,22,0,0" HorizontalAlignment="Left" -->
@@ -80,7 +82,10 @@
                     <StackPanel Margin="5,0,0,0">
                         <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" />
                         <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" />
-                        <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                            <CheckBox Content="科技全开" IsChecked="{Binding Path=Info.科技全开}" />
+                            <CheckBox Content="不安全模式" Margin="10,0,0,0" IsChecked="{Binding Path=Info.科技全开不安全模式}" />
+                        </StackPanel>
                         <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" />
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" />
                         <StackPanel Orientation="Horizontal"  Margin="0,5,0,0">
