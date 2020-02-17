@@ -81,11 +81,11 @@
             <GroupBox Header="杂项" Width="177" HorizontalAlignment="Left" Margin="205,35,0,35" IsEnabled="{Binding Path=Info.GameIsRun}">
                 <Grid Margin="0,5,0,0">
                     <StackPanel Margin="5,0,0,0">
-                        <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" ToolTip="电脑是共享的"/>
-                        <CheckBox Content="没有负载" Margin="0,5,0,0" IsChecked="{Binding Path=Info.没有负载}" ToolTip="电脑是共享的"/>
-                        <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" ToolTip="电脑是共享的" />
-                        <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" ToolTip="电脑是共享的,不过电脑本身就是科技全开" />
-                        <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" ToolTip="电脑是共享的,不过想想电脑有这个也没用啊=.="/>
+                        <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" ToolTip="对电脑玩家是生效的"/>
+                        <CheckBox Content="没有负载" Margin="0,5,0,0" IsChecked="{Binding Path=Info.没有负载}" ToolTip="对电脑玩家是生效的"/>
+                        <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" ToolTip="对电脑玩家是生效的,不过他们不会这么做" />
+                        <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" ToolTip="对电脑玩家是生效的,不过他们本身就是科技全开" />
+                        <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" ToolTip="对电脑玩家是生效的,不过想想电脑有这个也没用啊=.="/>
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" ToolTip="这个只有自己有效,联机不知道可以用不=.=我没试过"/>
                         <StackPanel Orientation="Horizontal"  Margin="0,5,0,0">
                             <TextBlock Text="超武生成器:" VerticalAlignment="Center"/>
