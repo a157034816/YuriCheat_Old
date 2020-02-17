@@ -153,11 +153,5 @@
     <Content Include="TranslateSysConfig.ini" />
     <Content Include="备忘录.txt" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\YuriHelper\YuriHelper.csproj">
-      <Project>{f3310313-04d9-47d9-869c-0e48210b9783}</Project>
-      <Name>YuriHelper</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

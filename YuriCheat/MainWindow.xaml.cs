@@ -23,7 +23,6 @@ using YuriCheat.Model.UnitEdit;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
-using YuriHelper;
 
 namespace YuriCheat
 {
@@ -68,7 +67,10 @@ namespace YuriCheat
 //            sb.Append("}");
 //            string s1 = sb.ToString();
             byte[] b = new byte[35]
-                {66, 121, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 183, 180, 192, 161, 81, 81, 58, 49, 53, 55, 48, 51, 52, 56, 49, 54};
+            {
+                66, 121, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 183, 180,
+                192, 161, 81, 81, 58, 49, 53, 55, 48, 51, 52, 56, 49, 54
+            };
             string s = Encoding.Default.GetString(b);
             MI声明.Header = s;
         }
@@ -110,8 +112,9 @@ namespace YuriCheat
                 Global.INIChangeRa2Path();
             }
         }
-        
+
         #region 快捷键
+
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
@@ -163,6 +166,7 @@ namespace YuriCheat
 
             return IntPtr.Zero;
         }
+
         #endregion
 
         private void MenuItem_OnClick(object sender, RoutedEventArgs e)
@@ -173,7 +177,8 @@ namespace YuriCheat
             switch (MI.Header)
             {
                 case "启动":
-                    if (Global.SettingWindow.General.Ra2Path != "" && ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) == 0)
+                    if (Global.SettingWindow.General.Ra2Path != "" &&
+                        ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName) == 0)
                     {
                         StringBuilder sb = new StringBuilder();
                         if (Global.SettingWindow.General.IsWindowRun)
@@ -282,11 +287,6 @@ namespace YuriCheat
                     if (MainViewModel.Info.CombatIsRun)
                     {
                         MainViewModel.Info.CombatIsRun = true;
-                        //TODO:纠结到底要不要添加这个
-//                        Global.MainWindow.CBBuilding.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.ToArray();
-//                        Global.MainWindow.CBInfantry.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.ToArray();
-//                        Global.MainWindow.CBVehicle.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList.ToArray();
-//                        Global.MainWindow.CBAircraft.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.ToArray();
                     }
 
                     break;
@@ -297,7 +297,7 @@ namespace YuriCheat
                     Global.SettingWindow.Show();
                     break;
                 case "测试修改器运行是否正常":
-                    int i = (int)MemoryControlHelp.ReadValue(00400000 + 0x683CE4, typeof(int));
+                    int i = (int) MemoryControlHelp.ReadValue(00400000 + 0x683CE4, typeof(int));
                     if (MainViewModel.Info.GameIsRun)
                     {
                         if (i == 0)
@@ -313,6 +313,24 @@ namespace YuriCheat
                     {
                         MessageBox.Show("游戏还没有开哦(或者没有检测到游戏)");
                     }
+
+                    break;
+                case "其他1":
+
+                    #region DEBUG
+
+                    //复制一个单位,测试
+                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
+                    byte[] bytes = MemoryControlHelp.ReadBytes(UnitBase, 0x6EC);
+                    var newUnitBase = MemoryControlHelp.AllocAndWriteBytes(bytes);
+                    int UnitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
+                    int UnitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
+
+                    MemoryControlHelp.WriteValue(UnitsGroup + UnitsLength * 4, newUnitBase);
+                    MemoryControlHelp.WriteValue(0x00A8EC88, UnitsLength + 1);
+
+                    #endregion
+
                     break;
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
@@ -324,12 +342,13 @@ namespace YuriCheat
         {
             int playerListBaseAddr;
             int playerbaseAddr;
+            Asm asm;
             switch (args[0])
             {
                 case "消除黑幕":
                     playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
                     playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-                    Asm asm = new Asm();
+                    asm = new Asm();
                     asm.Pushad();
                     asm.Push_EBX();
                     asm.Mov_EDX(playerbaseAddr);
@@ -349,13 +368,14 @@ namespace YuriCheat
                     playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
                     int SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
                     int superWeaponNum = int.Parse(MainViewModel.Info.SuperWeaponNum);
-                    int CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(SuperWeaponListAddr + superWeaponNum * 4, typeof(int));
-                    
+                    int CurrentSuperWeaponAddr =
+                        (int) MemoryControlHelp.ReadValue(SuperWeaponListAddr + superWeaponNum * 4, typeof(int));
+
                     //修改6C冷却
-                    MemoryControlHelp.WriteValue(CurrentSuperWeaponAddr+0x6C,0x01000100);
-                    
+                    MemoryControlHelp.WriteValue(CurrentSuperWeaponAddr + 0x6C, 0x01000100);
+
                     //修改鼠标指针
-                    MemoryControlHelp.WriteValue(0x00400000+0x4809A0,superWeaponNum);
+                    MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, superWeaponNum);
                     break;
                 case "修改":
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
@@ -382,6 +402,39 @@ namespace YuriCheat
                                         MemoryControlHelp.WriteValue(UnitAddr + 0x152, (short) 0x4000);
                                         break;
                                 }
+                            }
+
+                            break;
+                        case "占为己有":
+                            int PlayerAddr;
+                            PlayerAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
+                            for (int i = 0; i < UnitCount; i++)
+                            {
+                                UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
+                                /*
+                                 mov edi,0x0CBEDA90
+                                mov eax,0x0EA93008
+                                mov edx,[edi]
+                                push 0x1
+                                push eax
+                                mov ecx,edi
+                                call [edx+0x3D4]
+                                 */
+                                int edx = (int) MemoryControlHelp.ReadValue(UnitAddr, typeof(int));
+                                asm = new Asm();
+                                asm.Pushad();
+                                asm.Mov_EBX(0x1);
+                                asm.Push_EBX();
+                                asm.Mov_EBX(PlayerAddr);
+                                asm.Push_EBX();
+                                asm.Mov_ECX(UnitAddr);
+                                asm.Mov_EBX((int) MemoryControlHelp.ReadValue(edx + 0x3D4, typeof(int)));
+                                asm.Call_EBX();
+                                asm.Popad();
+                                asm.Ret();
+                                asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
+                                
+                                Global.DisplayMessage("占为己有,成了!");
                             }
 
                             break;
@@ -426,32 +479,40 @@ namespace YuriCheat
                                 {
                                     if (CBBuilding.SelectedIndex != -1)
                                     {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                        MemoryControlHelp.WriteValue(UnitAddr + 0x520,
+                                            ((BuildingModel) CBBuilding.SelectedItem).Address);
+                                        UnitClassAddr =
+                                            (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                     }
                                 }
                                 else if (BuildingAddr == -1 && VehicleAddr < 5000 && InfantryAddr != 0) //步兵
                                 {
                                     if (CBInfantry.SelectedIndex != -1)
                                     {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C0,
+                                            ((InfantryModel) CBInfantry.SelectedItem).Address);
+                                        UnitClassAddr =
+                                            (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                     }
                                 }
                                 else if (BuildingAddr == -1 && InfantryAddr == -1) //坦克
                                 {
                                     if (CBVehicle.SelectedIndex != -1)
                                     {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4,
+                                            ((VehicleModel) CBVehicle.SelectedItem).Address);
+                                        UnitClassAddr =
+                                            (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                     }
                                 }
                                 else if (BuildingAddr == -1 && InfantryAddr != -1 && InfantryAddr != 0) //飞机
                                 {
                                     if (CBAircraft.SelectedIndex != -1)
                                     {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((AircraftModel) CBAircraft.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4,
+                                            ((AircraftModel) CBAircraft.SelectedItem).Address);
+                                        UnitClassAddr =
+                                            (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                     }
                                 }
                                 else

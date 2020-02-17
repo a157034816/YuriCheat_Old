@@ -26,6 +26,14 @@ namespace YuriCheat.ViewModel.Setting
             });
             HotKeyList.Add(new HotKeySettingModel()
             {
+                Name = "转移控制",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("修改","占为己有");
+                }
+            });
+            HotKeyList.Add(new HotKeySettingModel()
+            {
                 Name = "修改攻击倍数",
                 Exec = () =>
                 {

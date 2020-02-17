@@ -25,6 +25,7 @@ namespace YuriCheat.Model.Main
                 {
                     CombatIsRun = false;
                     金钱不减 = false;
+                    没有负载 = false;
                     随处建造 = false;
                     科技全开 = false;
                     心灵探测 = false;
@@ -66,16 +67,24 @@ namespace YuriCheat.Model.Main
                             //初始化赋值单位选择框
                             string Building = Global.OptionConfig.Read("CheatClass", "Building");
                             if (Building != "")
-                                Global.MainWindow.CBBuilding.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x => x.Name == Building);
+                                Global.MainWindow.CBBuilding.SelectedItem =
+                                    Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x =>
+                                        x.Name == Building);
                             string Infantry = Global.OptionConfig.Read("CheatClass", "Infantry");
                             if (Infantry != "")
-                                Global.MainWindow.CBInfantry.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x => x.Name == Infantry);
+                                Global.MainWindow.CBInfantry.SelectedItem =
+                                    Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x =>
+                                        x.Name == Infantry);
                             string Vehicle = Global.OptionConfig.Read("CheatClass", "Vehicle");
                             if (Vehicle != "")
-                                Global.MainWindow.CBVehicle.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList.Find(x => x.Name == Vehicle);
+                                Global.MainWindow.CBVehicle.SelectedItem =
+                                    Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList
+                                        .Find(x => x.Name == Vehicle);
                             string Aircraft = Global.OptionConfig.Read("CheatClass", "Aircraft");
                             if (Aircraft != "")
-                                Global.MainWindow.CBAircraft.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x => x.Name == Aircraft);
+                                Global.MainWindow.CBAircraft.SelectedItem =
+                                    Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x =>
+                                        x.Name == Aircraft);
                         });
                     }
                     catch (Exception e)
@@ -158,6 +167,34 @@ namespace YuriCheat.Model.Main
             }
         }
 
+        private bool _没有负载;
+
+        private static byte[] 负载缓存表原本 = {0x89, 0x96, 0xA8, 0x53, 0x00, 0x00};
+        private static byte[] 负载缓存表生效 = {0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
+
+        public bool 没有负载
+        {
+            get { return _没有负载; }
+            set
+            {
+                _没有负载 = value;
+
+                const long addr = 0x00508D18;
+                if (value)
+                {
+                    MemoryControlHelp.WriteBytes(addr, 负载缓存表生效);
+                    Global.DisplayMessage("没有负载-已开启");
+                }
+                else
+                {
+                    MemoryControlHelp.WriteBytes(addr, 负载缓存表原本);
+                    Global.DisplayMessage("没有负载-已关闭");
+                }
+                
+                OnPropertyChanged("没有负载");
+            }
+        }
+
         private bool _随处建造;
 
         private static byte[] 建造拦截缓存表1 = {0x0F, 0x84, 0xC4, 0x01, 0x00, 0x00};
@@ -175,29 +212,21 @@ namespace YuriCheat.Model.Main
 
                 if (value)
                 {
+                    byte[] nop = new byte[6];
                     for (var i = 0; i < 6; i++)
                     {
-                        MemoryControlHelp.WriteValue(addr1 + i, (byte) 0x90);
+                        nop[i] = 0x90;
                     }
-
-                    for (var i = 0; i < 6; i++)
-                    {
-                        MemoryControlHelp.WriteValue(addr2 + i, (byte) 0x90);
-                    }
+                    
+                    MemoryControlHelp.WriteBytes(addr1, nop);
+                    MemoryControlHelp.WriteBytes(addr2, nop);
 
                     Global.DisplayMessage("随处建造(伪)-已开启");
                 }
                 else
                 {
-                    for (var i = 0; i < 6; i++)
-                    {
-                        MemoryControlHelp.WriteValue(addr1 + i, 建造拦截缓存表1[i]);
-                    }
-
-                    for (var i = 0; i < 6; i++)
-                    {
-                        MemoryControlHelp.WriteValue(addr2 + i, 建造拦截缓存表2[2]);
-                    }
+                    MemoryControlHelp.WriteBytes(addr1, 建造拦截缓存表1);
+                    MemoryControlHelp.WriteBytes(addr2, 建造拦截缓存表2);
 
                     Global.DisplayMessage("随处建造(伪)-已关闭");
                 }
@@ -209,15 +238,47 @@ namespace YuriCheat.Model.Main
         private bool _科技全开;
 
         //用于避免删除无用的选项
-        private byte[] 科技全开_开_建筑 = {0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
-        private byte[] 科技全开_开_坦克 = {0x8B, 0x04, 0xB2, 0x8B, 0x80, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90};
-        private byte[] 科技全开_开_步兵 = {0x8B, 0x14, 0xB1, 0x8B, 0x82, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
-        private byte[] 科技全开_开_飞机 = {0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90};
+        private byte[] 科技全开_开_建筑 =
+        {
+            0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90,
+            0x90, 0x90, 0x90
+        };
 
-        private byte[] 科技全开_关_建筑 = {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x0C, 0xB0, 0x51, 0x8B, 0x0D, 0x4C, 0x3D, 0xA8, 0x00, 0xE8, 0x13, 0x21, 0x0B, 0x00, 0x85, 0xC0};
-        private byte[] 科技全开_关_坦克 = {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x04, 0xB2, 0x50, 0xE8, 0xCE, 0x20, 0x0B, 0x00, 0x85, 0xC0};
-        private byte[] 科技全开_关_步兵 = {0x6A,0x01,0x6A,0x00,0x8B,0x14,0xB1,0x8B,0x0D,0x4C,0x3D,0xA8,0x00,0x52,0xE8,0x8D,0x20,0x0B,0x00,0x85,0xC0,0x74,0x0D,0x56,0x6A};
-        private byte[] 科技全开_关_飞机 = {0x6A,0x01,0x6A,0x00,0x8B,0x0C,0xB0,0x51,0x8B,0x0D,0x4C,0x3D,0xA8,0x00,0xE8,0x4D,0x20,0x0B,0x00,0x85,0xC0,0x74,0x0D,0x56,0x6A};
+        private byte[] 科技全开_开_坦克 =
+            {0x8B, 0x04, 0xB2, 0x8B, 0x80, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90};
+
+        private byte[] 科技全开_开_步兵 =
+        {
+            0x8B, 0x14, 0xB1, 0x8B, 0x82, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90,
+            0x90, 0x90, 0x90
+        };
+
+        private byte[] 科技全开_开_飞机 =
+        {
+            0x8B, 0x0C, 0xB0, 0x8B, 0x81, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90,
+            0x90, 0x90, 0x90
+        };
+
+        private byte[] 科技全开_关_建筑 =
+        {
+            0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x0C, 0xB0, 0x51, 0x8B, 0x0D, 0x4C, 0x3D, 0xA8, 0x00, 0xE8, 0x13, 0x21, 0x0B,
+            0x00, 0x85, 0xC0
+        };
+
+        private byte[] 科技全开_关_坦克 =
+            {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x04, 0xB2, 0x50, 0xE8, 0xCE, 0x20, 0x0B, 0x00, 0x85, 0xC0};
+
+        private byte[] 科技全开_关_步兵 =
+        {
+            0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x14, 0xB1, 0x8B, 0x0D, 0x4C, 0x3D, 0xA8, 0x00, 0x52, 0xE8, 0x8D, 0x20, 0x0B,
+            0x00, 0x85, 0xC0, 0x74, 0x0D, 0x56, 0x6A
+        };
+
+        private byte[] 科技全开_关_飞机 =
+        {
+            0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x0C, 0xB0, 0x51, 0x8B, 0x0D, 0x4C, 0x3D, 0xA8, 0x00, 0xE8, 0x4D, 0x20, 0x0B,
+            0x00, 0x85, 0xC0, 0x74, 0x0D, 0x56, 0x6A
+        };
 
         //用于避免删除无用的选项
         private byte[] 科技全开_开 = {0xE9, 0xDB, 0x02, 0x00, 0x00, 0x90};
@@ -239,22 +300,6 @@ namespace YuriCheat.Model.Main
 
                     MemoryControlHelp.WriteBytes(0x006AA788, 科技全开_开);
 
-                    #region 不安全模式代码
-
-                    int pid = ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName);
-                    
-                    Asm asm = new Asm();
-                    asm.Pushad();
-                    asm.Mov_EAX(0);asm.Push_EAX();
-                    asm.Mov_EAX(0x28);asm.Push_EAX();
-                    asm.Mov_ECX(0x87F7E8);
-                    asm.Mov_EAX(0x006A6300);asm.Call_EAX();
-                    asm.Popad();
-                    asm.Ret();
-                    asm.RunAsm(pid);
-
-                    #endregion
-
                     Global.DisplayMessage("科技全开-已开启");
                 }
                 else
@@ -263,21 +308,13 @@ namespace YuriCheat.Model.Main
                     MemoryControlHelp.WriteBytes(0x00445795, 科技全开_关_坦克);
                     MemoryControlHelp.WriteBytes(0x004457D0, 科技全开_关_步兵);
                     MemoryControlHelp.WriteBytes(0x00445810, 科技全开_关_飞机);
-                    
+
                     MemoryControlHelp.WriteBytes(0x006AA788, 科技全开_关);
                     Global.DisplayMessage("科技全开-已关闭");
                 }
 
                 OnPropertyChanged("科技全开");
             }
-        }
-
-        private bool _科技全开不安全模式;
-        
-        public bool 科技全开不安全模式
-        {
-            get { return _科技全开不安全模式; }
-            set { _科技全开不安全模式 = value; }
         }
 
         private bool _心灵探测;
