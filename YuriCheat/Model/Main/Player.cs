@@ -7,7 +7,7 @@ namespace YuriCheat.Model.Main
 {
     public class Player:INotifyPropertyChanged
     {
-        private const int BuidingNum = 60;
+        private const int BuidingNum = 15;
         
         private int _id;
 
