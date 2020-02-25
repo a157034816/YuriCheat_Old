@@ -23,7 +23,7 @@ namespace YuriCheat.ViewModel.Main
 
             Init();
         }
-        
+
         private void Init()
         {
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
@@ -43,7 +43,7 @@ namespace YuriCheat.ViewModel.Main
 
                         while (true)
                         {
-                            Thread.Sleep(1000);
+                            Thread.Sleep(500);
                             //判断对局状态
                             int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                             if (currentPlayer > 0)
@@ -51,6 +51,31 @@ namespace YuriCheat.ViewModel.Main
                                 if (!Info.CombatIsRun)
                                 {
                                     Info.CombatIsRun = true;
+                                }
+                                else
+                                {
+                                    #region 对局中:解冻超时空
+
+                                    if (Info.消除超时空)
+                                    {
+                                        int unitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
+                                        int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
+                                        for (int i = 0; i < unitsLength; i++)
+                                        {
+                                            var unitAddr = (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
+                                            var unitPlayer = (int) MemoryControlHelp.ReadValue(unitAddr + 0x21C, typeof(int));
+                                            if (unitPlayer == currentPlayer)
+                                            {
+                                                var value = (byte) MemoryControlHelp.ReadValue(unitAddr + 0x271, typeof(byte));
+                                                if (value == 1)
+                                                {
+                                                    MemoryControlHelp.WriteValue(unitAddr + 0x271, (byte) 0);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    #endregion
                                 }
                             }
                             else

@@ -5,10 +5,10 @@ using YuriCheat.Lib.CheatHelp;
 
 namespace YuriCheat.Model.Main
 {
-    public class Player:INotifyPropertyChanged
+    public class Player : INotifyPropertyChanged
     {
         private const int BuidingNum = 15;
-        
+
         private int _id;
 
         public int ID
@@ -39,23 +39,28 @@ namespace YuriCheat.Model.Main
                 int Addr;
 
                 Addr = playerbaseAddr + 0x5378;
-                MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
+                MemoryControlHelp.WriteValue(Addr,
+                    (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
 //                Console.WriteLine($@"飞机建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 Addr = playerbaseAddr + 0x537C;
-                MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
+                MemoryControlHelp.WriteValue(Addr,
+                    (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
 //                Console.WriteLine($@"步兵建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 Addr = playerbaseAddr + 0x5380;
-                MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
+                MemoryControlHelp.WriteValue(Addr,
+                    (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
 //                Console.WriteLine($@"战车建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 Addr = playerbaseAddr + 0x5384;
-                MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
+                MemoryControlHelp.WriteValue(Addr,
+                    (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
 //                Console.WriteLine($@"建筑建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 Addr = playerbaseAddr + 0x5388;
-                MemoryControlHelp.WriteValue(Addr, (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
+                MemoryControlHelp.WriteValue(Addr,
+                    (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
 //                Console.WriteLine($@"船只建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 if (value)
@@ -88,12 +93,11 @@ namespace YuriCheat.Model.Main
                 int Addr = playerbaseAddr + 0x1EC;
 
                 byte current = (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte));
-                MemoryControlHelp.WriteValue(Addr, current == 1 ? 0 : 1);
-                MemoryControlHelp.WriteValue(Addr + 1, current == 1 ? 1 : 0);
-                MemoryControlHelp.WriteValue(Addr + 2, current == 1 ? 1 : 0);
-                MemoryControlHelp.WriteValue(Addr + 3, current == 1 ? 1 : 0);
-                
-                
+                MemoryControlHelp.WriteValue(Addr, (byte) (current == 1 ? 0 : 1));
+
+                MemoryControlHelp.WriteValue(playerbaseAddr + 0x1F0, 0x01010001);
+
+
                 Global.DisplayMessage($"{Name}:AI帮玩-已切换");
                 OnPropertyChanged("AI帮玩");
             }

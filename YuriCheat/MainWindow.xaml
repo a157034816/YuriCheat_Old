@@ -12,6 +12,7 @@
             <StackPanel Margin="5,5,0,0">
                 <CheckBox Name="CB_快速建造" Content="快速建造" IsChecked="{Binding Path=快速建造}" ToolTip="相当于提升了额外30个以上的建造厂的速率"/>
                 <CheckBox Name="CB_AI帮玩" Content="AI帮玩" Margin="0,5,0,0" IsChecked="{Binding Path=AI帮玩}" ToolTip="可以让电脑帮你玩,只不过在一打多的情况下,击败一个电脑就判定胜利了"/>
+                <Button Name="BTN_切换控制" Content="切换控制(暂时没用,等下次更新)" Width="170" HorizontalAlignment="Left" Margin="0,5,0,0" Click="Button_OnClick" ToolTip="下次更新" IsEnabled="False"></Button>
                 <!-- <TextBox Name="TB_金钱数量" Text="{Binding Path=金钱数量}" Margin="0,5,0,0" Tag="{Binding Path=ID}" -->
                 <!--          TextChanged="TB_金钱数量_OnTextChanged" /> -->
                 <TextBlock Text="待续..." Margin="0,5,0,0" />
@@ -86,6 +87,7 @@
                         <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" ToolTip="对电脑玩家是生效的,不过他们不会这么做" />
                         <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" ToolTip="对电脑玩家是生效的,不过他们本身就是科技全开" />
                         <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" ToolTip="对电脑玩家是生效的,不过想想电脑有这个也没用啊=.="/>
+                        <CheckBox Content="自动消除超时空冷却" Margin="0,5,0,0" IsChecked="{Binding Path=Info.消除超时空}" ToolTip="每过半秒消除一次全部单位的超时空跳跃带来的冻结(对当前玩家生效)"/>
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Tag="消除黑幕" Click="Button_OnClick" ToolTip="这个只有自己有效,联机不知道可以用不=.=我没试过"/>
                         <StackPanel Orientation="Horizontal"  Margin="0,5,0,0">
                             <TextBlock Text="超武生成器:" VerticalAlignment="Center"/>

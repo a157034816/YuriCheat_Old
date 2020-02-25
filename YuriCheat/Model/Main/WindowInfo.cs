@@ -190,7 +190,7 @@ namespace YuriCheat.Model.Main
                     MemoryControlHelp.WriteBytes(addr, 负载缓存表原本);
                     Global.DisplayMessage("没有负载-已关闭");
                 }
-                
+
                 OnPropertyChanged("没有负载");
             }
         }
@@ -217,7 +217,7 @@ namespace YuriCheat.Model.Main
                     {
                         nop[i] = 0x90;
                     }
-                    
+
                     MemoryControlHelp.WriteBytes(addr1, nop);
                     MemoryControlHelp.WriteBytes(addr2, nop);
 
@@ -341,6 +341,14 @@ namespace YuriCheat.Model.Main
 
                 OnPropertyChanged("心灵探测");
             }
+        }
+
+        private bool _消除超时空;
+
+        public bool 消除超时空
+        {
+            get { return _消除超时空; }
+            set { _消除超时空 = value; }
         }
 
         private string _superWeaponNum = "0";
