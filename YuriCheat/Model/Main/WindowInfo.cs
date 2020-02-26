@@ -351,6 +351,14 @@ namespace YuriCheat.Model.Main
             set { _消除超时空 = value; }
         }
 
+        private bool _瞬间建造;
+
+        public bool 瞬间建造
+        {
+            get { return _瞬间建造; }
+            set { _瞬间建造 = value; }
+        }
+
         private string _superWeaponNum = "0";
 
         public string SuperWeaponNum

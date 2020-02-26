@@ -198,11 +198,32 @@ namespace YuriCheat.Lib.CheatHelp
         /// </summary>
         /// <param name="values">数据</param>
         /// <returns>地址</returns>
-        public static int AllocAndWriteBytes(byte[] values)
+        public static int AllocAndWriteMemory(byte[] values)
         {
             int addr = Alloc(values.Length);
             WriteBytes(addr, values);
             return addr;
         }
+
+        /// <summary>
+        /// 释放内存
+        /// </summary>
+        /// <param name="addr"></param>
+        /// <returns>是否成功</returns>
+        public static bool FreeMemory(int addr)
+        {
+            foreach (AddrAndLen addrAndLen in AllocList)
+            {
+                if (addrAndLen.Addr == addr)
+                {
+                    VirtualFreeEx((int) CurrentProcess, addr, addrAndLen.Lenght, MEM_RELEASE);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        
+        
     }
 }

@@ -1668,7 +1668,7 @@ namespace YuriCheat.Lib.CheatHelp
             this.Asmcode = "";
         }
 
-        private byte[] AsmChangebytes(string asmPram)
+        public byte[] AsmChangebytes(string asmPram)
         {
             byte[] reAsmCode = new byte[asmPram.Length / 2];
             for (int i = 0; i < reAsmCode.Length; i++)

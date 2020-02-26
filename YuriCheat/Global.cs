@@ -34,6 +34,16 @@ namespace YuriCheat
             if (OpenFileDialog.ShowDialog() == true)
             {
                 SettingWindow.General.GamePath = OpenFileDialog.FileName;
+
+                if (!SettingWindow.General.GameName.ToLower().Contains("game"))
+                {
+                    MessageBox.Show("你选择的游戏路径很可能是不正确的,或许你得重新找找游戏的路径(游戏安装路径下的gamemd文件),如果你觉得正确,且的确是正确的,那么你可以点击右上角X(不会再弹出框框了),然后反馈给作者");
+                    INIChangeGamePath();
+                }
+                else
+                {
+                    MessageBox.Show("路径正确");
+                }
             }
         }
 

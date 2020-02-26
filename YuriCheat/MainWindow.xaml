@@ -10,9 +10,10 @@
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
             <StackPanel Margin="5,5,0,0">
-                <CheckBox Name="CB_快速建造" Content="快速建造" IsChecked="{Binding Path=快速建造}" ToolTip="相当于提升了额外30个以上的建造厂的速率"/>
+                <CheckBox Name="CB_快速建造" Content="快速建造" IsChecked="{Binding Path=快速建造}" ToolTip="相当于提升了额外15个以上的建造厂的速率"/>
                 <CheckBox Name="CB_AI帮玩" Content="AI帮玩" Margin="0,5,0,0" IsChecked="{Binding Path=AI帮玩}" ToolTip="可以让电脑帮你玩,只不过在一打多的情况下,击败一个电脑就判定胜利了"/>
-                <Button Name="BTN_切换控制" Content="切换控制(暂时没用,等下次更新)" Width="170" HorizontalAlignment="Left" Margin="0,5,0,0" Click="Button_OnClick" ToolTip="下次更新" IsEnabled="False"></Button>
+                <CheckBox Name="CB_渗透状态" Content="渗透状态" Margin="0,5,0,0" IsChecked="{Binding Path=渗透状态}" ToolTip="此玩家将会获得多方的渗透科技,且出厂一星"/>
+                <Button Name="BTN_切换控制" Content="切换控制" Width="70" HorizontalAlignment="Left" Margin="0,5,0,0" Click="Button_OnClick" ToolTip="切换当前控制的玩家"></Button>
                 <!-- <TextBox Name="TB_金钱数量" Text="{Binding Path=金钱数量}" Margin="0,5,0,0" Tag="{Binding Path=ID}" -->
                 <!--          TextChanged="TB_金钱数量_OnTextChanged" /> -->
                 <TextBlock Text="待续..." Margin="0,5,0,0" />
@@ -84,6 +85,7 @@
                     <StackPanel Margin="5,0,0,0">
                         <CheckBox Content="金钱不减" Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}" ToolTip="对电脑玩家是生效的"/>
                         <CheckBox Content="没有负载" Margin="0,5,0,0" IsChecked="{Binding Path=Info.没有负载}" ToolTip="对电脑玩家是生效的"/>
+                        <CheckBox Content="瞬间建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.瞬间建造}" ToolTip="放心,对电脑无效,速度比玩家模块功能中的快速建造快" />
                         <CheckBox Content="随处建造" Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}" ToolTip="对电脑玩家是生效的,不过他们不会这么做" />
                         <CheckBox Content="科技全开" Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}" ToolTip="对电脑玩家是生效的,不过他们本身就是科技全开" />
                         <CheckBox Content="心灵探测" Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}" ToolTip="对电脑玩家是生效的,不过想想电脑有这个也没用啊=.="/>

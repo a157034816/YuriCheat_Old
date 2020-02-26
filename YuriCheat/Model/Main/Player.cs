@@ -92,14 +92,42 @@ namespace YuriCheat.Model.Main
                 int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr + _id * 4, typeof(int));
                 int Addr = playerbaseAddr + 0x1EC;
 
-                byte current = (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte));
-                MemoryControlHelp.WriteValue(Addr, (byte) (current == 1 ? 0 : 1));
+                bool b = (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) == 0;
+                MemoryControlHelp.WriteValue(Addr, (byte) (!b ? 0 : 1));
 
                 MemoryControlHelp.WriteValue(playerbaseAddr + 0x1F0, 0x01010001);
 
 
                 Global.DisplayMessage($"{Name}:AI帮玩-已切换");
                 OnPropertyChanged("AI帮玩");
+            }
+        }
+
+        public bool 渗透状态
+        {
+            get
+            {
+                int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr + _id * 4, typeof(int));
+                int Addr = playerbaseAddr + 0x2BC;
+
+                return (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) == 1;
+            }
+            set
+            {
+                int playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                int playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr + _id * 4, typeof(int));
+                int Addr = playerbaseAddr + 0x2BC;
+
+                byte v = (byte) (渗透状态 ? 0 : 1);
+                for (int i = 0; i < 5; i++)
+                {
+                    MemoryControlHelp.WriteValue(Addr + i, v); 
+                }
+
+
+                Global.DisplayMessage($"{Name}:此玩家的间谍成功渗透其他国家(出厂一星,并且骇入多方科技)");
+                OnPropertyChanged("渗透状态");
             }
         }
 

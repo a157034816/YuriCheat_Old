@@ -26,6 +26,7 @@ namespace YuriCheat.ViewModel.Main
 
         private void Init()
         {
+            int[] offsets = {0x53BC, 0x53CC, 0x53B0, 0x53B4, 0x53B8, 0x53AC};
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
             {
                 while (true)
@@ -62,11 +63,14 @@ namespace YuriCheat.ViewModel.Main
                                         int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
                                         for (int i = 0; i < unitsLength; i++)
                                         {
-                                            var unitAddr = (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
-                                            var unitPlayer = (int) MemoryControlHelp.ReadValue(unitAddr + 0x21C, typeof(int));
+                                            var unitAddr =
+                                                (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
+                                            var unitPlayer =
+                                                (int) MemoryControlHelp.ReadValue(unitAddr + 0x21C, typeof(int));
                                             if (unitPlayer == currentPlayer)
                                             {
-                                                var value = (byte) MemoryControlHelp.ReadValue(unitAddr + 0x271, typeof(byte));
+                                                var value = (byte) MemoryControlHelp.ReadValue(unitAddr + 0x271,
+                                                    typeof(byte));
                                                 if (value == 1)
                                                 {
                                                     MemoryControlHelp.WriteValue(unitAddr + 0x271, (byte) 0);
@@ -76,6 +80,25 @@ namespace YuriCheat.ViewModel.Main
                                     }
 
                                     #endregion
+
+                                    if (Info.瞬间建造)
+                                    {
+                                        var 当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
+                                        for (int i = 0; i < offsets.Length; i++)
+                                        {
+                                            var 当前建造单位信息 =
+                                                (int) MemoryControlHelp.ReadValue(当前玩家地址 + offsets[i], typeof(int));
+                                            if (当前建造单位信息 != 0)
+                                            {
+                                                var 当前建造进度 =
+                                                    (int) MemoryControlHelp.ReadValue(当前建造单位信息 + 0x24, typeof(int));
+                                                if (当前建造进度<53)
+                                                {
+                                                    MemoryControlHelp.WriteValue(当前建造单位信息 + 0x24, 53);
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                             else

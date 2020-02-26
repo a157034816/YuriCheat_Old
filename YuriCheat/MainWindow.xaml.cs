@@ -322,7 +322,7 @@ namespace YuriCheat
                     //复制一个单位,测试
                     UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
                     byte[] bytes = MemoryControlHelp.ReadBytes(UnitBase, 0x6EC);
-                    var newUnitBase = MemoryControlHelp.AllocAndWriteBytes(bytes);
+                    var newUnitBase = MemoryControlHelp.AllocAndWriteMemory(bytes);
                     int UnitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
                     int UnitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
 
@@ -376,6 +376,22 @@ namespace YuriCheat
 
                     //修改鼠标指针
                     MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, superWeaponNum);
+                    break;
+                case "切换控制":
+                    var id = MainViewModel.Info.CurrentPlayer.ID;
+                    playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                    playerbaseAddr =
+                        (int) MemoryControlHelp.ReadValue(playerListBaseAddr + id * 4, typeof(int)); //当前选择框所选的玩家
+
+                    var currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int)); //游戏中当前玩家
+
+                    if (currentPlayer != playerbaseAddr)
+                    {
+                        
+                        MemoryControlHelp.WriteValue(playerbaseAddr+0x1EC, (byte)1);
+                        MemoryControlHelp.WriteValue(0x00A83D4C,playerbaseAddr);
+                    }
+
                     break;
                 case "修改":
                     int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
@@ -433,7 +449,7 @@ namespace YuriCheat
                                 asm.Popad();
                                 asm.Ret();
                                 asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
-                                
+
                                 Global.DisplayMessage("占为己有,成了!");
                             }
 

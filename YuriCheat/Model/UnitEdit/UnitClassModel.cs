@@ -41,7 +41,7 @@ namespace YuriCheat.Model.UnitEdit
             {
                 if (_currentMemoryAddr == default)
                 {
-                    _currentMemoryAddr = MemoryControlHelp.AllocAndWriteBytes(Bytes);
+                    _currentMemoryAddr = MemoryControlHelp.AllocAndWriteMemory(Bytes);
                 }
 
                 return _currentMemoryAddr;
