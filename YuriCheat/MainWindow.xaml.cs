@@ -113,8 +113,11 @@ namespace YuriCheat
             }
 
 
-            var announcementWindow = new AnnouncementWindow();
-            announcementWindow.Show();
+            if (File.Exists("./公告.txt"))
+            {
+                var announcementWindow = new AnnouncementWindow();
+                announcementWindow.Show();
+            }
         }
 
         #region 快捷键
