@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Text;
 using System.Windows;
 
 namespace YuriCheat
@@ -14,7 +15,7 @@ namespace YuriCheat
 
         private void Init()
         {
-            string s = File.ReadAllText("./公告.txt");
+            string s = File.ReadAllText("./公告.txt",Encoding.Default);
             TB_公告.Text = s;
         }
     }
