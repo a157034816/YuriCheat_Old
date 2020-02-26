@@ -111,6 +111,10 @@ namespace YuriCheat
             {
                 Global.INIChangeRa2Path();
             }
+
+
+            var announcementWindow = new AnnouncementWindow();
+            announcementWindow.Show();
         }
 
         #region 快捷键

@@ -68,6 +68,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AnnouncementWindow.xaml.cs">
+      <DependentUpon>AnnouncementWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Lib\CheatHelp\Asm.cs" />
     <Compile Include="Lib\CheatHelp\HotKeyHelp\HotKeyManager.cs" />
     <Compile Include="Lib\CheatHelp\HotKeyHelp\Keys.cs" />
@@ -112,6 +115,7 @@
     </Compile>
     <Compile Include="Global.cs" />
     <Compile Include="Lib\ini操作.cs" />
+    <Page Include="AnnouncementWindow.xaml" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
