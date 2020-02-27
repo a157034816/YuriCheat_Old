@@ -50,17 +50,45 @@
     <Grid Name="BaseGrid">
         <Menu Name="Menu" Background="Bisque" VerticalAlignment="Top" Height="30">
             <MenuItem Header="游戏" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Header="启动" Click="MenuItem_OnClick" ToolTip="刚开始选的Ra2md现在派上用场了,用于启动游戏" />
+                <MenuItem Tag="启动" Click="MenuItem_OnClick" ToolTip="刚开始选的Ra2md现在派上用场了,用于启动游戏" />
             </MenuItem>
             <MenuItem Header="其他" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Header="获取当前单位ini的ID" Click="MenuItem_OnClick" ToolTip="获取当前单位的信息,用于单位类别修改(右下角)" />
-                <MenuItem Header="刷新单位列表" Click="MenuItem_OnClick" ToolTip="当右下角的单位列表有异常(乱码除外)可以尝试用这个刷新列表" />
-                <MenuItem Header="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False" ToolTip="暂时还没有做好" />
-                <MenuItem Header="选项" Click="MenuItem_OnClick" />
+                <MenuItem Tag="获取当前单位ini的ID" Click="MenuItem_OnClick">
+                    <MenuItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="获取当前单位ini的ID"></TextBlock>
+                            <TextBlock Text="( ? )" ToolTip="获取当前单位的信息,用于单位类别修改(显示在下面),如果点击没有反应的话,先使用'刷新单位列表',再尝试" Foreground="#FFFF7D7D" />
+                        </StackPanel>
+                    </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Tag="刷新单位列表" Click="MenuItem_OnClick">
+                    <MenuItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="刷新单位列表"></TextBlock>
+                            <TextBlock Text="( ? )" ToolTip="当右下角的单位列表有异常(乱码除外)可以尝试用这个刷新列表" Foreground="#FFFF7D7D" />
+                        </StackPanel>
+                    </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Tag="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False">
+                    <MenuItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="单位模板编辑器"></TextBlock>
+                            <TextBlock Text="( ? )" ToolTip="暂时还没有做好" Foreground="#FFFF7D7D" />
+                        </StackPanel>
+                    </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Header="选项" Tag="选项" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Header="测试">
-                <MenuItem Header="测试修改器运行是否正常" Click="MenuItem_OnClick" ToolTip="看看修改器在你的电脑上犯的什么毛病!!!!帮我狠狠调教!!!" />
-                <MenuItem Header="其他1" Click="MenuItem_OnClick" />
+                <MenuItem Tag="测试修改器运行是否正常" Click="MenuItem_OnClick" ToolTip="">
+                    <MenuItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="测试修改器运行是否正常"></TextBlock>
+                            <TextBlock Text="( ? )" ToolTip="看看修改器在你的电脑上犯的什么毛病!!!!帮我狠狠调教!!!" Foreground="#FFFF7D7D" />
+                        </StackPanel>
+                    </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Header="其他1" Tag="其他1" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Name="MI声明" Header="" IsEnabled="False" />
         </Menu>

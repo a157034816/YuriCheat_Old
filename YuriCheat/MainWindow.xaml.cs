@@ -181,7 +181,7 @@ namespace YuriCheat
             MenuItem MI = sender as MenuItem;
             int UnitBase;
             int UnitAddr;
-            switch (MI.Header)
+            switch (MI.Tag)
             {
                 case "启动":
                     if (Global.SettingWindow.General.Ra2Path != "" &&
