@@ -304,7 +304,7 @@ namespace YuriCheat
                     Global.SettingWindow.Show();
                     break;
                 case "测试修改器运行是否正常":
-                    int i = (int) MemoryControlHelp.ReadValue(00400000 + 0x683CE4, typeof(int));
+                    int i = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
                     if (MainViewModel.Info.GameIsRun)
                     {
                         if (i == 0)
@@ -324,19 +324,19 @@ namespace YuriCheat
                     break;
                 case "其他1":
 
-                    #region DEBUG
-
-                    //复制一个单位,测试
-                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
-                    byte[] bytes = MemoryControlHelp.ReadBytes(UnitBase, 0x6EC);
-                    var newUnitBase = MemoryControlHelp.AllocAndWriteMemory(bytes);
-                    int UnitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
-                    int UnitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
-
-                    MemoryControlHelp.WriteValue(UnitsGroup + UnitsLength * 4, newUnitBase);
-                    MemoryControlHelp.WriteValue(0x00A8EC88, UnitsLength + 1);
-
-                    #endregion
+//                    #region DEBUG
+//
+//                    //复制一个单位,测试
+//                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
+//                    byte[] bytes = MemoryControlHelp.ReadBytes(UnitBase, 0x6EC);
+//                    var newUnitBase = MemoryControlHelp.AllocAndWriteMemory(bytes);
+//                    int UnitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
+//                    int UnitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
+//
+//                    MemoryControlHelp.WriteValue(UnitsGroup + UnitsLength * 4, newUnitBase);
+//                    MemoryControlHelp.WriteValue(0x00A8EC88, UnitsLength + 1);
+//
+//                    #endregion
 
                     break;
                 default:
@@ -394,9 +394,81 @@ namespace YuriCheat
 
                     if (currentPlayer != playerbaseAddr)
                     {
-                        
-                        MemoryControlHelp.WriteValue(playerbaseAddr+0x1EC, (byte)1);
-                        MemoryControlHelp.WriteValue(0x00A83D4C,playerbaseAddr);
+                        MemoryControlHelp.WriteValue(playerbaseAddr + 0x1EC, (byte) 1);
+                        MemoryControlHelp.WriteValue(0x00A83D4C, playerbaseAddr);
+                    }
+
+                    break;
+                case "召唤":
+                    var unitGroupAddr = 0;
+                    int unitAddr;
+                    switch (((ComboBoxItem) CB_单位类型.SelectedItem).Content)
+                    {
+                        case "建筑":
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683C6C, typeof(int));
+                            break;
+                        case "步兵":
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68E34C, typeof(int));
+                            break;
+                        case "坦克":
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
+                            break;
+                        case "飞机":
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68B21C, typeof(int));
+                            break;
+                    }
+
+                    unitAddr = (int) MemoryControlHelp.ReadValue(unitGroupAddr + Convert.ToInt32(TB_单位代码.Text) * 4,
+                        typeof(int));
+
+                    if (MainViewModel.Info.CheckAres)
+                    {
+                        int TrajectoryHelper_GetObstacle = MainViewModel.Info.TrajectoryHelper_GetObstacle;
+
+                        if (TrajectoryHelper_GetObstacle != 0)
+                        {
+                            var mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
+                            var mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
+                            List<byte> unit_bytes = new List<byte>();
+
+                            for (int i = 0; i < MainViewModel.Info.召唤数量; i++)
+                            {
+                                unit_bytes.AddRange(BitConverter.GetBytes(unitAddr));
+                            }
+
+                            var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(unit_bytes.ToArray()); //注入单位列表
+
+                            MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
+                            MemoryControlHelp.WriteValue(mov_edi + 1,
+                                开始地址 + unit_bytes.Count); //esi+单位数*4||esi+单位数组字节长度
+                            MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
+                            MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
+                            MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
+                            MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
+
+                            if (MainViewModel.Info.IsMO3)
+                            {
+                                playerListBaseAddr =
+                                    (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                                playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                                int _SuperWeaponListAddr =
+                                    (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
+                                int _superWeaponNum = 61;
+                                int _CurrentSuperWeaponAddr =
+                                    (int) MemoryControlHelp.ReadValue(_SuperWeaponListAddr + _superWeaponNum * 4,
+                                        typeof(int));
+
+                                //修改6C冷却
+                                MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
+
+                                //修改鼠标指针
+                                MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
+                            }
+                        }
+                        else
+                        {
+                            Global.DisplayMessage("召唤失败,没有找到Ares函数的地址");
+                        }
                     }
 
                     break;

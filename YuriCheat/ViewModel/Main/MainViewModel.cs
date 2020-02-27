@@ -40,6 +40,45 @@ namespace YuriCheat.ViewModel.Main
                         if (!Info.GameIsRun)
                         {
                             Info.GameIsRun = true;
+
+                            foreach (Process p in Process.GetProcessesByName(Global.SettingWindow.General.GameName))
+                            {
+                                foreach (ProcessModule m in p.Modules)
+                                {
+                                    if (m.FileName.ToLower().Contains("ares.dll"))
+                                    {
+                                        Info.CheckAres = true;
+                                        Info.AresAddr = m.BaseAddress.ToInt32();
+                                        int[] findMemory = MemoryControlHelp.FindMemory(
+                                            new byte[]
+                                            {
+                                                0x56, 0x8B, 0x74, 0x24, 0x08, 0x8B, 0x4E, 0x14, 0xFF, 0x71, 0x18
+                                            },
+                                            Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
+                                        foreach (int v in findMemory)
+                                        {
+                                            if ((byte) MemoryControlHelp.ReadValue(v + 0x34, typeof(byte)) == 0xC3)
+                                            {
+                                                Info.TrajectoryHelper_GetObstacle = v;
+                                                break;
+                                            }
+                                        }
+                                    }
+
+                                    if (m.FileName.ToLower().Contains("gamemd.exe"))
+                                    {
+                                        if (File.Exists($"{Path.GetDirectoryName(m.FileName)}\\MentalOmegaClient.exe"))
+                                        {
+                                            Info.IsMO3 = true;
+                                        }
+                                    }
+
+                                    if (m.FileName.ToLower().Contains("gamern.exe"))
+                                    {
+                                        Info.IsRN = true;
+                                    }
+                                }
+                            }
                         }
 
                         while (true)
@@ -92,7 +131,7 @@ namespace YuriCheat.ViewModel.Main
                                             {
                                                 var 当前建造进度 =
                                                     (int) MemoryControlHelp.ReadValue(当前建造单位信息 + 0x24, typeof(int));
-                                                if (当前建造进度<53)
+                                                if (当前建造进度 < 53)
                                                 {
                                                     MemoryControlHelp.WriteValue(当前建造单位信息 + 0x24, 53);
                                                 }

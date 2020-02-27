@@ -24,6 +24,9 @@ namespace YuriCheat.Model.Main
                 if (value == false)
                 {
                     CombatIsRun = false;
+                    CheckAres = false;
+                    IsMO3 = false;
+                    IsRN = false;
                     金钱不减 = false;
                     没有负载 = false;
                     随处建造 = false;
@@ -35,6 +38,33 @@ namespace YuriCheat.Model.Main
                 OnPropertyChanged("GameIsRunValue");
             }
         }
+
+        private bool _CheckAres;
+
+        public bool CheckAres
+        {
+            get { return _CheckAres; }
+            set
+            {
+                _CheckAres = value;
+                OnPropertyChanged("CheckAres");
+                OnPropertyChanged("CheckAresValue");
+            }
+        }
+
+        private int _AresAddr;
+
+        public int AresAddr
+        {
+            get { return _AresAddr; }
+            set
+            {
+                _AresAddr = value;
+                OnPropertyChanged("AresAddr");
+            }
+        }
+        
+        public int TrajectoryHelper_GetObstacle = 0;
 
         private bool _combatIsRun = false;
 
@@ -98,6 +128,53 @@ namespace YuriCheat.Model.Main
             }
         }
 
+        private bool _IsMO3;
+
+        public bool IsMO3
+        {
+            get { return _IsMO3; }
+            set
+            {
+                _IsMO3 = value;
+                OnPropertyChanged("IsMO3");
+                OnPropertyChanged("支持召唤单位");
+            }
+        }
+
+        private bool _IsRN;
+
+        public bool IsRN
+        {
+            get { return _IsRN; }
+            set
+            {
+                _IsRN = value;
+                OnPropertyChanged("IsRN");
+                OnPropertyChanged("支持召唤单位");
+            }
+        }
+
+        public bool 支持召唤单位
+        {
+            get { return IsRN || IsMO3; }
+            set { }
+        }
+
+        private int _召唤数量 = 1;
+
+        public int 召唤数量
+        {
+            get { return _召唤数量; }
+            set
+            {
+                if (value > 0 && value < 100)
+                {
+                    _召唤数量 = value;
+                }
+                OnPropertyChanged("召唤数量");
+            }
+        }
+
         public byte GameIsRunValue
         {
             get { return (byte) (GameIsRun ? 100 : 0); }
@@ -107,6 +184,12 @@ namespace YuriCheat.Model.Main
         public byte CombatIsRunValue
         {
             get { return (byte) (CombatIsRun ? 100 : 0); }
+            set { }
+        }
+
+        public byte CheckAresValue
+        {
+            get { return (byte) (CheckAres ? 100 : 0); }
             set { }
         }
 
