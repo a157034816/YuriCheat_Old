@@ -80,6 +80,22 @@ namespace YuriCheat.ViewModel.Setting
                     Global.MainWindow.Button_OnClickEx("召唤");
                 }
             });
+            HotKeyList.Add(new HotKeySettingModel()
+            {
+                Name = "复制",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("复制");
+                }
+            });
+            HotKeyList.Add(new HotKeySettingModel()
+            {
+                Name = "粘贴",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("粘贴");
+                }
+            });
         }
     }
 }

@@ -344,11 +344,16 @@ namespace YuriCheat
             }
         }
 
+        private List<byte> 单位字节剪贴板 = new List<byte>();
+
         public void Button_OnClickEx(params string[] args)
         {
             int playerListBaseAddr;
             int playerbaseAddr;
             Asm asm;
+            int UnitCount;
+            int UnitBase;
+            int UnitAddr;
             switch (args[0])
             {
                 case "消除黑幕":
@@ -486,11 +491,109 @@ namespace YuriCheat
                     }
 
                     break;
-                case "修改":
-                    int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
-                    int UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
+                case "复制":
+                    单位字节剪贴板.Clear();
+                    UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
+                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
-                    int UnitAddr;
+                    for (int i = 0; i < UnitCount; i++)
+                    {
+                        UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
+                        int BuildingAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                        int InfantryAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                        int VehicleAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+
+                        int UnitClassAddr = 0;
+                        if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
+                        {
+                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                        }
+                        else if (BuildingAddr == -1 && VehicleAddr < 5000 && InfantryAddr != 0) //步兵
+                        {
+                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                        }
+                        else if (BuildingAddr == -1 && InfantryAddr == -1) //坦克
+                        {
+                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                        }
+                        else if (BuildingAddr == -1 && InfantryAddr != -1 && InfantryAddr != 0) //飞机
+                        {
+                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                        }
+
+                        if (UnitClassAddr != 0)
+                        {
+                            单位字节剪贴板.AddRange(BitConverter.GetBytes(UnitClassAddr));
+                        }
+                    }
+
+                    break;
+                case "粘贴":
+
+                    if (MainViewModel.Info.CheckAres)
+                    {
+                        int TrajectoryHelper_GetObstacle = MainViewModel.Info.TrajectoryHelper_GetObstacle;
+
+                        if (TrajectoryHelper_GetObstacle != 0)
+                        {
+                            if (MainViewModel.Info.支持召唤单位)
+                            {
+                                int mov_edi;
+                                int mov_esi;
+                                if (MainViewModel.Info.IsRN)
+                                {
+                                    mov_edi = TrajectoryHelper_GetObstacle + 0x7488;
+                                    mov_esi = TrajectoryHelper_GetObstacle + 0x748E;
+                                }
+                                else
+                                {
+                                    mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
+                                    mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
+                                }
+
+                                var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(单位字节剪贴板.ToArray()); //注入单位列表
+
+                                MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
+                                MemoryControlHelp.WriteValue(mov_edi + 1, 开始地址 + 单位字节剪贴板.Count); //esi+单位数*4||esi+单位数组字节长度
+                                MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
+                                MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
+                                MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
+                                MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
+
+                                playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                                playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                                int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
+                                int _superWeaponNum;
+                                if (MainViewModel.Info.IsMO3)
+                                    _superWeaponNum = 61;
+                                else if (MainViewModel.Info.IsRN)
+                                    _superWeaponNum = 51;
+                                else
+                                    goto 超武调用失败;
+
+                                int _CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(_SuperWeaponListAddr + _superWeaponNum * 4, typeof(int));
+
+                                //修改6C冷却
+                                MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
+                                //修改鼠标指针
+                                MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
+                                goto 超武调用成功;
+                                超武调用失败:
+                                Global.DisplayMessage("调用召唤超武失败,请自行调用");
+                                超武调用成功:
+                                Global.DisplayMessage("调用召唤超武成功");
+                            }
+                        }
+                        else
+                        {
+                            Global.DisplayMessage("召唤失败,没有找到Ares函数的地址");
+                        }
+                    }
+
+                    break;
+                case "修改":
+                    UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
+                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
                     switch (args[1])
                     {
@@ -692,11 +795,6 @@ namespace YuriCheat
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {
             Global.DisplayMessage("在里面只能输入超武的序号哦,例如:0,1,2,3,4,5(从0开始)");
-        }
-
-        private void TextBoxBase_OnTextChanged(object sender, TextChangedEventArgs e)
-        {
-            throw new NotImplementedException();
         }
     }
 }
