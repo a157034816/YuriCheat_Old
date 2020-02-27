@@ -32,6 +32,8 @@ namespace YuriCheat.Model.Main
                     随处建造 = false;
                     科技全开 = false;
                     心灵探测 = false;
+                    瞬间建造 = false;
+                    消除超时空 = false;
                 }
 
                 OnPropertyChanged("GameIsRun");
