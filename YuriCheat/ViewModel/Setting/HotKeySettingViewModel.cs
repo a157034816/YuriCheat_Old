@@ -72,6 +72,14 @@ namespace YuriCheat.ViewModel.Setting
                     Global.MainWindow.Button_OnClickEx("激活超武");
                 }
             });
+            HotKeyList.Add(new HotKeySettingModel()
+            {
+                Name = "召唤单位",
+                Exec = () =>
+                {
+                    Global.MainWindow.Button_OnClickEx("召唤");
+                }
+            });
         }
     }
 }
