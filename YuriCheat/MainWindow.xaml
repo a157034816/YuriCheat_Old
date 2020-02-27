@@ -50,7 +50,7 @@
     <Grid Name="BaseGrid">
         <Menu Name="Menu" Background="Bisque" VerticalAlignment="Top" Height="30">
             <MenuItem Header="游戏" Height="{Binding ElementName=Menu,Path=Height}">
-                <MenuItem Tag="启动" Click="MenuItem_OnClick" ToolTip="刚开始选的Ra2md现在派上用场了,用于启动游戏" />
+                <MenuItem Header="启动" Tag="启动" Click="MenuItem_OnClick" ToolTip="刚开始选的Ra2md现在派上用场了,用于启动游戏" />
             </MenuItem>
             <MenuItem Header="其他" Height="{Binding ElementName=Menu,Path=Height}">
                 <MenuItem Tag="获取当前单位ini的ID" Click="MenuItem_OnClick">
