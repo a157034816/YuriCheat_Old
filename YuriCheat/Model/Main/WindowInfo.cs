@@ -158,7 +158,7 @@ namespace YuriCheat.Model.Main
 
         public bool 支持召唤单位
         {
-            get { return IsRN || IsMO3; }
+            get { return CheckAres; }
             set { }
         }
 

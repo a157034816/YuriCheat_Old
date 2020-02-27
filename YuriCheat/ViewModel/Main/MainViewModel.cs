@@ -45,23 +45,30 @@ namespace YuriCheat.ViewModel.Main
                             {
                                 foreach (ProcessModule m in p.Modules)
                                 {
-                                    if (m.FileName.ToLower().Contains("ares.dll"))
+                                    if (m.FileName.ToLower().Contains("ares.dll") ||
+                                        m.FileName.ToLower().Contains("revenge.ext"))
                                     {
                                         Info.CheckAres = true;
                                         Info.AresAddr = m.BaseAddress.ToInt32();
-                                        int[] findMemory = MemoryControlHelp.FindMemory(
-                                            new byte[]
-                                            {
-                                                0x56, 0x8B, 0x74, 0x24, 0x08, 0x8B, 0x4E, 0x14, 0xFF, 0x71, 0x18
-                                            },
-                                            Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
-                                        foreach (int v in findMemory)
+                                        
+                                        if (m.FileName.ToLower().Contains("revenge.ext"))
                                         {
-                                            if ((byte) MemoryControlHelp.ReadValue(v + 0x34, typeof(byte)) == 0xC3)
-                                            {
-                                                Info.TrajectoryHelper_GetObstacle = v;
-                                                break;
-                                            }
+                                            Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
+                                                new byte[]
+                                                {
+                                                    0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8, 0x83, 0xEC, 0x0C, 0x53, 0x8B,
+                                                    0x5D, 0x08
+                                                },
+                                                Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
+                                        }
+                                        else
+                                        {
+                                            Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
+                                                new byte[]
+                                                {
+                                                    0x56, 0x8B, 0x74, 0x24, 0x08, 0x8B, 0x4E, 0x14, 0xFF, 0x71, 0x18
+                                                },
+                                                Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
                                         }
                                     }
 

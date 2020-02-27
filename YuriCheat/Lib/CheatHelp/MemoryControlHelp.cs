@@ -282,42 +282,40 @@ namespace YuriCheat.Lib.CheatHelp
 
             return resultAddresss.ToArray();
         }
-//
-//        public static int[] FindMemoryOnlyOne(byte[] findBytes,int startAddr = 0,int endAddr = 0)
-//        {
-//            List<int> resultAddresss = new List<int>();
-//            int 内存地址 = startAddr;
-//            var sizeOf = Marshal.SizeOf(typeof(MEMORY_BASIC_INFORMATION));
-//            byte[] 缓冲区;
-//            bool readResult;
-//            int findedAddr = 0;
-//            while (VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
-//            {
-//                if (memoryInfo.Protect != 16 && memoryInfo.Protect != 1 && memoryInfo.Protect != 512)
-//                {
-//                    缓冲区 = new byte[memoryInfo.RegionSize];
-//                    readResult=ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
-//                    while (readResult)
-//                    {
-//                        findedAddr = IndexOf(缓冲区, findBytes,findedAddr);
-//                        if (findedAddr==-1)
-//                        {
-//                            findedAddr = 0;
-//                            break;
-//                        }
-//                        else
-//                        {
-//                            resultAddresss.Add(findedAddr+内存地址);
-//                            findedAddr += findBytes.Length;
-//                        }
-//                    }
-//                }
-//
-//                内存地址 += memoryInfo.RegionSize; //搜索下一内存块
-//            }
-//
-//            return resultAddresss.ToArray();
-//        }
+
+        public static int FindMemoryOnlyOne(byte[] findBytes,int startAddr = 0,int endAddr = 0)
+        {
+            int 内存地址 = startAddr;
+            var sizeOf = Marshal.SizeOf(typeof(MEMORY_BASIC_INFORMATION));
+            byte[] 缓冲区;
+            bool readResult;
+            int findedAddr = 0;
+            while (内存地址<=endAddr && VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
+            {
+                if (memoryInfo.Protect != 16 && memoryInfo.Protect != 1 && memoryInfo.Protect != 512)
+                {
+                    缓冲区 = new byte[memoryInfo.RegionSize];
+                    readResult=ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
+                    while (readResult)
+                    {
+                        findedAddr = IndexOf(缓冲区, findBytes,findedAddr);
+                        if (findedAddr==-1)
+                        {
+                            findedAddr = 0;
+                            break;
+                        }
+                        else
+                        {
+                            return findedAddr + 内存地址;
+                        }
+                    }
+                }
+
+                内存地址 += memoryInfo.RegionSize; //搜索下一内存块
+            }
+
+            return 0;
+        }
 
         private static int IndexOf(byte[] parentArray,byte[] array,int startIndex = 0)
         {
