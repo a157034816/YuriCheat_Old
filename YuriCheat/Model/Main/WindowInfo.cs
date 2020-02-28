@@ -80,7 +80,7 @@ namespace YuriCheat.Model.Main
                 if (value == false)
                 {
                     //找不到对局了
-                    MemoryControlHelp.FreeAddr();
+                    MemoryControlHelp.FreeAll();
                 }
                 else
                 {

@@ -73,7 +73,18 @@ namespace YuriCheat.Lib.CheatHelp
             out MEMORY_BASIC_INFORMATION lpBuffer, int dwLength);
 
 
-        public static void FreeAddr()
+        public static void FreeAddr(int addr)
+        {
+            foreach (var addrAndLen in AllocList)
+            {
+                if (addrAndLen.Addr == addr)
+                {
+                    VirtualFreeEx((int) CurrentProcess, addrAndLen.Addr, addrAndLen.Lenght, MEM_RELEASE);
+                }
+            }
+        }
+
+        public static void FreeAll()
         {
             foreach (var addrAndLen in AllocList)
             {
@@ -81,11 +92,6 @@ namespace YuriCheat.Lib.CheatHelp
             }
 
             AllocList.Clear();
-        }
-
-        public static void FreeAll()
-        {
-            FreeAddr();
             CloseHandle(CurrentProcess);
         }
 

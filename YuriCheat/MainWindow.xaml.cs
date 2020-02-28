@@ -73,7 +73,8 @@ namespace YuriCheat
 //            };
             byte[] b = new byte[66]
             {
-                215, 247, 213, 223, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 32, 32, 188, 248, 211, 218, 195, 187, 211, 208, 186, 220, 186, 195, 181, 216, 189, 187, 193, 247, 198, 189, 204, 168, 44, 206, 210,
+                215, 247, 213, 223, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 32, 32, 188, 248, 211, 218, 195, 187, 211, 208, 186, 220, 186, 195, 181, 216, 189, 187, 193, 247, 198, 189, 204, 168, 44,
+                206, 210,
                 197, 170, 193, 203, 184, 246, 200, 186, 58, 57, 54, 55, 56, 56, 53, 52, 49, 53
             };
             string s = Encoding.Default.GetString(b);
@@ -467,26 +468,7 @@ namespace YuriCheat
 
                                 playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
                                 playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-                                int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
-                                int _superWeaponNum;
-                                if (MainViewModel.Info.IsMO3)
-                                    _superWeaponNum = 61;
-                                else if (MainViewModel.Info.IsRN)
-                                    _superWeaponNum = 51;
-                                else
-                                    goto 超武调用失败;
-
-                                int _CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(_SuperWeaponListAddr + _superWeaponNum * 4, typeof(int));
-
-                                //修改6C冷却
-                                MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
-                                //修改鼠标指针
-                                MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
-                                goto 超武调用成功;
-                                超武调用失败:
-                                Global.DisplayMessage("调用召唤超武失败,请自行调用");
-                                超武调用成功:
-                                Global.DisplayMessage("调用召唤超武成功");
+                                调用召唤超武(playerbaseAddr, 开始地址);
                             }
                         }
                         else
@@ -567,26 +549,7 @@ namespace YuriCheat
 
                                 playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
                                 playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-                                int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
-                                int _superWeaponNum;
-                                if (MainViewModel.Info.IsMO3)
-                                    _superWeaponNum = 61;
-                                else if (MainViewModel.Info.IsRN)
-                                    _superWeaponNum = 51;
-                                else
-                                    goto 超武调用失败;
-
-                                int _CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(_SuperWeaponListAddr + _superWeaponNum * 4, typeof(int));
-
-                                //修改6C冷却
-                                MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
-                                //修改鼠标指针
-                                MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
-                                goto 超武调用成功;
-                                超武调用失败:
-                                Global.DisplayMessage("调用召唤超武失败,请自行调用");
-                                超武调用成功:
-                                Global.DisplayMessage("调用召唤超武成功");
+                                调用召唤超武(playerbaseAddr, 开始地址);
                             }
                         }
                         else
@@ -742,6 +705,71 @@ namespace YuriCheat
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
                     return;
             }
+        }
+
+        private byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
+        private byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
+        private List<Thread> _threads = new List<Thread>();
+        private void 调用召唤超武(int playerbaseAddr, int unitGroupAddr)
+        {
+            int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
+            int _superWeaponNum;
+            if (MainViewModel.Info.IsMO3)
+                _superWeaponNum = 61;
+            else if (MainViewModel.Info.IsRN)
+                _superWeaponNum = 51;
+            else
+                goto 超武调用失败;
+
+            int _CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(_SuperWeaponListAddr + _superWeaponNum * 4, typeof(int));
+
+            //修改6C冷却
+            MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
+            //修改鼠标指针
+            MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
+            goto 超武调用成功;
+            超武调用失败:
+            Global.DisplayMessage("调用召唤超武失败,请自行调用");
+            return;
+            超武调用成功:
+            Global.DisplayMessage("调用召唤超武成功");
+            
+            Thread thread = null;
+            thread = new Thread(() =>
+            {
+                _threads.Add(thread);
+                var CurrentSuperWeaponAddr = _CurrentSuperWeaponAddr;
+                var UnitGroupAddr = unitGroupAddr;
+                while (true)
+                {
+                    Thread.Sleep(5000);
+                    if ((int) MemoryControlHelp.ReadValue(CurrentSuperWeaponAddr + 0x6C, typeof(int)) != 0x01000100)
+                    {
+                        MemoryControlHelp.FreeAddr(UnitGroupAddr);
+
+                        if (_threads.Count == 1)
+                        {
+                            //还原代码
+                            int TrajectoryHelper_GetObstacle = MainViewModel.Info.TrajectoryHelper_GetObstacle;
+                            int addr;
+                            if (MainViewModel.Info.IsRN)
+                            {
+                                addr = TrajectoryHelper_GetObstacle + 0x7488;
+                                MemoryControlHelp.WriteBytes(addr, RN7488);
+                            }
+                            else
+                            {
+                                addr = TrajectoryHelper_GetObstacle + 0x72A7;
+                                MemoryControlHelp.WriteBytes(addr, Ares72A7);
+                            }
+                        }
+
+                        _threads.Remove(thread);
+                        thread.Abort();
+                    }
+                }
+            });
+            thread.Start();
         }
 
         private void Button_OnClick(object sender, RoutedEventArgs e)
