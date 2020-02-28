@@ -435,41 +435,38 @@ namespace YuriCheat
 
                         if (TrajectoryHelper_GetObstacle != 0)
                         {
-                            if (MainViewModel.Info.支持召唤单位)
+                            int mov_edi;
+                            int mov_esi;
+                            if (MainViewModel.Info.IsRN)
                             {
-                                int mov_edi;
-                                int mov_esi;
-                                if (MainViewModel.Info.IsRN)
-                                {
-                                    mov_edi = TrajectoryHelper_GetObstacle + 0x7488;
-                                    mov_esi = TrajectoryHelper_GetObstacle + 0x748E;
-                                }
-                                else
-                                {
-                                    mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
-                                    mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
-                                }
-
-                                List<byte> unit_bytes = new List<byte>();
-
-                                for (int i = 0; i < MainViewModel.Info.召唤数量; i++)
-                                {
-                                    unit_bytes.AddRange(BitConverter.GetBytes(unitAddr));
-                                }
-
-                                var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(unit_bytes.ToArray()); //注入单位列表
-
-                                MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
-                                MemoryControlHelp.WriteValue(mov_edi + 1, 开始地址 + unit_bytes.Count); //esi+单位数*4||esi+单位数组字节长度
-                                MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
-                                MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
-                                MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
-                                MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
-
-                                playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                                playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-                                调用召唤超武(playerbaseAddr, 开始地址);
+                                mov_edi = TrajectoryHelper_GetObstacle + 0x7488;
+                                mov_esi = TrajectoryHelper_GetObstacle + 0x748E;
                             }
+                            else
+                            {
+                                mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
+                                mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
+                            }
+
+                            List<byte> unit_bytes = new List<byte>();
+
+                            for (int i = 0; i < MainViewModel.Info.召唤数量; i++)
+                            {
+                                unit_bytes.AddRange(BitConverter.GetBytes(unitAddr));
+                            }
+
+                            var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(unit_bytes.ToArray()); //注入单位列表
+
+                            MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
+                            MemoryControlHelp.WriteValue(mov_edi + 1, 开始地址 + unit_bytes.Count); //esi+单位数*4||esi+单位数组字节长度
+                            MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
+                            MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
+                            MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
+                            MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
+
+                            playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                            调用召唤超武(playerbaseAddr, 开始地址);
                         }
                         else
                         {
@@ -523,34 +520,31 @@ namespace YuriCheat
 
                         if (TrajectoryHelper_GetObstacle != 0)
                         {
-                            if (MainViewModel.Info.支持召唤单位)
+                            int mov_edi;
+                            int mov_esi;
+                            if (MainViewModel.Info.IsRN)
                             {
-                                int mov_edi;
-                                int mov_esi;
-                                if (MainViewModel.Info.IsRN)
-                                {
-                                    mov_edi = TrajectoryHelper_GetObstacle + 0x7488;
-                                    mov_esi = TrajectoryHelper_GetObstacle + 0x748E;
-                                }
-                                else
-                                {
-                                    mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
-                                    mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
-                                }
-
-                                var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(单位字节剪贴板.ToArray()); //注入单位列表
-
-                                MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
-                                MemoryControlHelp.WriteValue(mov_edi + 1, 开始地址 + 单位字节剪贴板.Count); //esi+单位数*4||esi+单位数组字节长度
-                                MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
-                                MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
-                                MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
-                                MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
-
-                                playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                                playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
-                                调用召唤超武(playerbaseAddr, 开始地址);
+                                mov_edi = TrajectoryHelper_GetObstacle + 0x7488;
+                                mov_esi = TrajectoryHelper_GetObstacle + 0x748E;
                             }
+                            else
+                            {
+                                mov_edi = TrajectoryHelper_GetObstacle + 0x72A7;
+                                mov_esi = TrajectoryHelper_GetObstacle + 0x72AD;
+                            }
+
+                            var 开始地址 = MemoryControlHelp.AllocAndWriteMemory(单位字节剪贴板.ToArray()); //注入单位列表
+
+                            MemoryControlHelp.WriteValue(mov_edi, (byte) 0xBF);
+                            MemoryControlHelp.WriteValue(mov_edi + 1, 开始地址 + 单位字节剪贴板.Count); //esi+单位数*4||esi+单位数组字节长度
+                            MemoryControlHelp.WriteValue(mov_edi + 5, (byte) 0x90);
+                            MemoryControlHelp.WriteValue(mov_esi, (byte) 0xBE);
+                            MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
+                            MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
+
+                            playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                            调用召唤超武(playerbaseAddr, 开始地址);
                         }
                         else
                         {

@@ -236,7 +236,7 @@
                         <GroupBox>
                             <GroupBox.Header>
                                 <StackPanel Orientation="Horizontal">
-                                    <CheckBox Name="CB_召唤单位_是否启用" IsChecked="{Binding Path=Info.支持召唤单位}" IsEnabled="False" />
+                                    <CheckBox Name="CB_召唤单位_是否启用" IsChecked="{Binding Path=Info.CheckAres}" IsEnabled="False" />
                                     <TextBlock Text="召唤单位" />
                                     <TextBlock Text="( ? )" ToolTip="仅支持部分Mod,如:心灵终结3,复仇时刻。运行这几个mod时将会自动勾选这个选项" Foreground="#FFFF7D7D" />
                                 </StackPanel>
@@ -258,7 +258,7 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="单位数量:" />
-                                    <TextBox Text="{Binding Path=Info.召唤数量}" Width="70" />
+                                    <TextBox Text="{Binding Path=Info.召唤数量}"  TextChanged="TextBox_OnTextChanged" Width="70" />
                                 </StackPanel>
                                 <Button Content="召唤" Click="Button_OnClick" />
                                 <StackPanel Orientation="Horizontal">

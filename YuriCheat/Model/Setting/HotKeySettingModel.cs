@@ -87,9 +87,14 @@ namespace YuriCheat.Model.Setting
                 {
                     if (!已注册)
                     {
-                        已注册 = true;
                         HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++, (ModifierKeys) FunctionKey, (int) Key);
                     }
+                    else
+                    {
+                        HotKeyManager.UnregisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId);
+                        HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++, (ModifierKeys) FunctionKey, (int) Key);
+                    }
+                    已注册 = true;
                 }
                 else
                 {

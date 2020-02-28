@@ -4,8 +4,11 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows;
+using System.Windows.Input;
 using YuriCheat.Annotations;
 using YuriCheat.Lib.CheatHelp;
+using YuriCheat.Lib.CheatHelp.HotKeyHelp;
+using YuriCheat.Model.Setting;
 using YuriCheat.Model.UnitEdit;
 using YuriCheat.ViewModel.Main;
 
@@ -139,7 +142,6 @@ namespace YuriCheat.Model.Main
             {
                 _IsMO3 = value;
                 OnPropertyChanged("IsMO3");
-                OnPropertyChanged("支持召唤单位");
             }
         }
 
@@ -152,14 +154,7 @@ namespace YuriCheat.Model.Main
             {
                 _IsRN = value;
                 OnPropertyChanged("IsRN");
-                OnPropertyChanged("支持召唤单位");
             }
-        }
-
-        public bool 支持召唤单位
-        {
-            get { return CheckAres; }
-            set { }
         }
 
         private int _召唤数量 = 1;
