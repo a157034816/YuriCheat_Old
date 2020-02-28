@@ -128,8 +128,9 @@
                     <ProgressBar Width="15" Height="15" Value="{Binding Path=Info.CombatIsRunValue}" />
                 </StatusBarItem.Content>
             </StatusBarItem>
-            <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <TextBlock Text="( ? )" ToolTip="打开游戏,中间一列功能就会解锁。进入战斗,所有可用功能都会解锁。" Foreground="#FFFF7D7D" />
+            <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
+            <Image Source="Resources/AddGroup.png" HorizontalAlignment="Right" Cursor="Hand" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
         </StatusBar>
 
         <Grid>
@@ -327,5 +328,6 @@
                 </Grid>
             </GroupBox>
         </Grid>
+        <Image HorizontalAlignment="Left" Height="100" Margin="853,387,-356,-34" VerticalAlignment="Top" Width="100"/>
     </Grid>
 </Window>

@@ -68,7 +68,7 @@ namespace YuriCheat.Model.Main
                 OnPropertyChanged("AresAddr");
             }
         }
-        
+
         public int TrajectoryHelper_GetObstacle = 0;
 
         private bool _combatIsRun = false;
@@ -168,6 +168,7 @@ namespace YuriCheat.Model.Main
                 {
                     _召唤数量 = value;
                 }
+
                 OnPropertyChanged("召唤数量");
             }
         }
@@ -428,7 +429,19 @@ namespace YuriCheat.Model.Main
         public bool 消除超时空
         {
             get { return _消除超时空; }
-            set { _消除超时空 = value; }
+            set
+            {
+                _消除超时空 = value;
+                if (value)
+                {
+                    Global.DisplayMessage("消除超时空-已开启");
+                }
+                else
+                {
+                    Global.DisplayMessage("消除超时空-已关闭");
+                }
+                OnPropertyChanged("消除超时空");
+            }
         }
 
         private bool _瞬间建造;
@@ -436,7 +449,20 @@ namespace YuriCheat.Model.Main
         public bool 瞬间建造
         {
             get { return _瞬间建造; }
-            set { _瞬间建造 = value; }
+            set
+            {
+                _瞬间建造 = value;
+                if (value)
+                {
+                    Global.DisplayMessage("瞬间建造-已开启");
+                }
+                else
+                {
+                    Global.DisplayMessage("瞬间建造-已关闭");
+                }
+
+                OnPropertyChanged("瞬间建造");
+            }
         }
 
         private string _superWeaponNum = "0";

@@ -79,6 +79,7 @@ namespace YuriCheat
             };
             string s = Encoding.Default.GetString(b);
             MI声明.Header = s;
+            //
         }
 
         private void Init()
@@ -822,6 +823,11 @@ namespace YuriCheat
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {
             Global.DisplayMessage("在里面只能输入超武的序号哦,例如:0,1,2,3,4,5(从0开始)");
+        }
+
+        private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Process.Start("http://shang.qq.com/wpa/qunwpa?idkey=e15243636c1a5eb95096ce418dafb81d985d82ee6873960eb91fe0f94988f451");
         }
     }
 }
