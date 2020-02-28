@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="尤里的复仇修改器" Height="482.333" Width="603" ResizeMode="NoResize"
+        Title="曙光    尤里的复仇的通用修改器" Height="482" Width="603" ResizeMode="NoResize"
         Closed="MainWindow_OnClosed" WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
