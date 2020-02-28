@@ -37,6 +37,7 @@ namespace YuriCheat.Model.Main
                     心灵探测 = false;
                     瞬间建造 = false;
                     消除超时空 = false;
+                    自动修理建筑 = false;
                 }
 
                 OnPropertyChanged("GameIsRun");
@@ -482,6 +483,22 @@ namespace YuriCheat.Model.Main
                 }
 
                 OnPropertyChanged("SuperWeaponNum");
+            }
+        }
+
+
+        private bool _自动修理建筑;
+
+        public bool 自动修理建筑
+        {
+            get
+            {
+                return _自动修理建筑;
+            }
+            set
+            {
+                _自动修理建筑 = value;
+                OnPropertyChanged("自动修理建筑");
             }
         }
 

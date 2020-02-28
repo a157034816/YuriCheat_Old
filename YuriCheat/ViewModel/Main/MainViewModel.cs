@@ -103,23 +103,28 @@ namespace YuriCheat.ViewModel.Main
                                 {
                                     #region 对局中:解冻超时空
 
-                                    if (Info.消除超时空)
+                                    if (Info.消除超时空 || Info.自动修理建筑)
                                     {
                                         int unitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
                                         int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
                                         for (int i = 0; i < unitsLength; i++)
                                         {
-                                            var unitAddr =
-                                                (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
-                                            var unitPlayer =
-                                                (int) MemoryControlHelp.ReadValue(unitAddr + 0x21C, typeof(int));
+                                            var unitAddr = (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
+                                            var unitPlayer = (int) MemoryControlHelp.ReadValue(unitAddr + 0x21C, typeof(int));
                                             if (unitPlayer == currentPlayer)
                                             {
-                                                var value = (byte) MemoryControlHelp.ReadValue(unitAddr + 0x271,
-                                                    typeof(byte));
-                                                if (value == 1)
+                                                if (Info.消除超时空)
                                                 {
-                                                    MemoryControlHelp.WriteValue(unitAddr + 0x271, (byte) 0);
+                                                    var value = (byte) MemoryControlHelp.ReadValue(unitAddr + 0x271, typeof(byte));
+                                                    if (value == 1)
+                                                    {
+                                                        MemoryControlHelp.WriteValue(unitAddr + 0x271, (byte) 0);
+                                                    }
+                                                }
+
+                                                if (Info.自动修理建筑)
+                                                {
+                                                    MemoryControlHelp.WriteValue(unitAddr+0x6E8,(byte)1);
                                                 }
                                             }
                                         }
