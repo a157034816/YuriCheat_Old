@@ -124,7 +124,17 @@ namespace YuriCheat.ViewModel.Main
 
                                                 if (Info.自动修理建筑)
                                                 {
-                                                    MemoryControlHelp.WriteValue(unitAddr+0x6E8,(byte)1);
+                                                    int BuildingAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));
+                                                    if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
+                                                    {
+                                                        var MaxHP = (int) MemoryControlHelp.ReadValue(BuildingAddr + 0xA0, typeof(int));
+                                                        int HP = (int)MemoryControlHelp.ReadValue(unitAddr + 0x6C, typeof(int));
+                                                        if (HP<MaxHP)
+                                                        {
+                                                            MemoryControlHelp.WriteValue(unitAddr + 0x6E8, (byte) 1);
+                                                        }
+                                                    }
+                                                    
                                                 }
                                             }
                                         }

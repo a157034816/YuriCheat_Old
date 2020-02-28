@@ -134,9 +134,6 @@
         </StatusBar>
 
         <Grid>
-            <Grid.Background>
-                <ImageBrush/>
-            </Grid.Background>
             <GroupBox Width="200" HorizontalAlignment="Left" Margin="0,35,0,61" IsEnabled="{Binding Path=Info.AllIsEnable}">
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal">
