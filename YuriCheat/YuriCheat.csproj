@@ -158,8 +158,6 @@
     <Resource Include="Resources\AddGroup.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Background.jpg" />
-    <Resource Include="Background.jpg" />
     <Content Include="TranslateSysConfig.ini" />
     <Content Include="备忘录.txt" />
   </ItemGroup>
