@@ -121,10 +121,8 @@ namespace Update
                     switch ((指令1版本) objects[1])
                     {
                         case 指令1版本.校对MD5:
-                            string[] fileNames =
-                                ((string) objects[2]).Split(new string[] {"|"}, StringSplitOptions.None);
-                            string[] fileMD5s =
-                                ((string) objects[3]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            string[] fileNames = ((string) objects[2]).Split(new string[] {"|"}, StringSplitOptions.None);
+                            string[] fileMD5s = ((string) objects[3]).Split(new string[] {"|"}, StringSplitOptions.None);
                             List<string> downLoadFiles = new List<string>();
 
                             for (int i = 0; i < fileNames.Length; i++)
@@ -132,13 +130,20 @@ namespace Update
                                 string path = fileNames[i].Replace("YuriCheat\\", "");
                                 if (File.Exists(path))
                                 {
-                                    FileModel fm = new FileModel(path);
-                                    if (!fm.CheckMD5(fileMD5s[i]))
+                                    if (GetFileSize(path)>0)
+                                    {
+                                        FileModel fm = new FileModel(path);
+                                        if (!fm.CheckMD5(fileMD5s[i]))
+                                        {
+                                            downLoadFiles.Add(fileNames[i]);
+                                        }
+
+                                        fm.Free();
+                                    }
+                                    else
                                     {
                                         downLoadFiles.Add(fileNames[i]);
                                     }
-
-                                    fm.Free();
                                 }
                                 else
                                 {
@@ -300,6 +305,14 @@ namespace Update
 
             process.WaitForExit();
             return output;
+        }
+        
+        public static long GetFileSize(string sFullName)
+        {
+            long lSize = 0;
+            if (File.Exists(sFullName))
+                lSize = new FileInfo(sFullName).Length;
+            return lSize;
         }
 
         private void MainWindow_OnClosed(object sender, EventArgs e)
