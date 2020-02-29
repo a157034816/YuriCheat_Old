@@ -63,7 +63,7 @@
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="获取当前单位ini的ID"></TextBlock>
-                            <TextBlock Text="( ? )" ToolTip="获取当前单位的信息,用于单位类别修改(显示在下面),如果点击没有反应的话,先使用'刷新单位列表',再尝试" Foreground="Yellow" />
+                            <TextBlock Text="( ? )" ToolTip="获取当前单位的信息,用于单位类别修改(显示在下面),如果点击没有反应的话,先使用'刷新单位列表',再尝试" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
@@ -71,7 +71,7 @@
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="刷新单位列表"></TextBlock>
-                            <TextBlock Text="( ? )" ToolTip="当右下角的单位列表有异常(乱码除外)可以尝试用这个刷新列表" Foreground="Yellow" />
+                            <TextBlock Text="( ? )" ToolTip="当右下角的单位列表有异常(乱码除外)可以尝试用这个刷新列表" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
@@ -79,7 +79,7 @@
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="单位模板编辑器"></TextBlock>
-                            <TextBlock Text="( ? )" ToolTip="暂时还没有做好" Foreground="Yellow" />
+                            <TextBlock Text="( ? )" ToolTip="暂时还没有做好" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
@@ -90,7 +90,7 @@
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="测试修改器运行是否正常"></TextBlock>
-                            <TextBlock Text="( ? )" ToolTip="看看修改器在你的电脑上犯的什么毛病!!!!帮我狠狠调教!!!" Foreground="Yellow" />
+                            <TextBlock Text="( ? )" ToolTip="看看修改器在你的电脑上犯的什么毛病!!!!帮我狠狠调教!!!" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
