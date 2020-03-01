@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YuriCheat"
         mc:Ignorable="d"
-        Title="尤里的复仇的通用修改器-曙光" Height="526" Width="603" ResizeMode="NoResize"
+        Title="尤里的复仇的通用修改器-曙光" Height="436" Width="618" ResizeMode="NoResize"
         Closed="MainWindow_OnClosed" WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <DataTemplate x:Key="PlayerViewTemplate">
@@ -51,8 +51,8 @@
         <Menu Name="Menu" VerticalAlignment="Top" Height="30">
             <Menu.Background>
                 <LinearGradientBrush EndPoint="1,1" StartPoint="0,0">
-                    <GradientStop Color="#FF7E7E7E"/>
-                    <GradientStop Color="White" Offset="1"/>
+                    <GradientStop Color="#FF7E7E7E" />
+                    <GradientStop Color="White" Offset="1" />
                 </LinearGradientBrush>
             </Menu.Background>
             <MenuItem Header="游戏" Height="{Binding ElementName=Menu,Path=Height}">
@@ -62,7 +62,7 @@
                 <MenuItem Tag="获取当前单位ini的ID" Click="MenuItem_OnClick">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="获取当前单位ini的ID"></TextBlock>
+                            <TextBlock Text="获取当前单位ini的ID" />
                             <TextBlock Text="( ? )" ToolTip="获取当前单位的信息,用于单位类别修改(显示在下面),如果点击没有反应的话,先使用'刷新单位列表',再尝试" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
@@ -70,7 +70,7 @@
                 <MenuItem Tag="刷新单位列表" Click="MenuItem_OnClick">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="刷新单位列表"></TextBlock>
+                            <TextBlock Text="刷新单位列表" />
                             <TextBlock Text="( ? )" ToolTip="当右下角的单位列表有异常(乱码除外)可以尝试用这个刷新列表" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
@@ -78,7 +78,7 @@
                 <MenuItem Tag="单位模板编辑器" Click="MenuItem_OnClick" IsEnabled="False">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="单位模板编辑器"></TextBlock>
+                            <TextBlock Text="单位模板编辑器" />
                             <TextBlock Text="( ? )" ToolTip="暂时还没有做好" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
@@ -89,7 +89,7 @@
                 <MenuItem Tag="测试修改器运行是否正常" Click="MenuItem_OnClick" ToolTip="">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="测试修改器运行是否正常"></TextBlock>
+                            <TextBlock Text="测试修改器运行是否正常" />
                             <TextBlock Text="( ? )" ToolTip="看看修改器在你的电脑上犯的什么毛病!!!!帮我狠狠调教!!!" Foreground="Orange" />
                         </StackPanel>
                     </MenuItem.Header>
@@ -136,11 +136,11 @@
             </StatusBarItem>
             <TextBlock Text="( ? )" ToolTip="打开游戏,中间一列功能就会解锁。进入战斗,所有可用功能都会解锁。" Foreground="Yellow" />
             <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
-            <Image Source="Resources/AddGroup.png" HorizontalAlignment="Right" Cursor="Hand" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+            <Image Source="Resources/AddGroup.png" HorizontalAlignment="Right" Cursor="Hand" MouseLeftButtonDown="Image_MouseLeftButtonDown" />
         </StatusBar>
 
         <Grid>
-            <GroupBox Width="200" HorizontalAlignment="Left" Margin="0,35,0,61" IsEnabled="{Binding Path=Info.AllIsEnable}">
+            <GroupBox Width="200" HorizontalAlignment="Left" Margin="0,35,0,0" IsEnabled="{Binding Path=Info.AllIsEnable}" Height="165" VerticalAlignment="Top">
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="玩家操作" />
@@ -163,184 +163,190 @@
                     </Grid>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="杂项" Width="177" HorizontalAlignment="Left" Margin="205,35,0,61" IsEnabled="{Binding Path=Info.GameIsRun}">
-                <Grid Margin="0,5,0,0">
-                    <StackPanel Margin="5,0,0,0">
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="金钱不减" />
-                                    <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.没有负载}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="没有负载" />
-                                    <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.瞬间建造}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="瞬间建造" />
-                                    <TextBlock Text="( ? )" ToolTip="放心,对电脑无效,速度比玩家模块功能中的快速建造快(但是这个功能可能会拖慢修改器运行速度...当然,程度不明显)" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="随处建造" />
-                                    <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过他们不会这么做" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="科技全开" />
-                                    <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过他们本身就是科技全开" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="心灵探测" />
-                                    <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过想想电脑有这个也没用啊=.=" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.消除超时空}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="自动消除超时空冷却" />
-                                    <TextBlock Text="( ? )" ToolTip="每过半秒消除一次全部单位的超时空跳跃带来的冻结(对当前玩家生效)" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.自动修理建筑}">
-                            <CheckBox.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="自动修理建筑" />
-                                    <TextBlock Text="( ? )" ToolTip="每过半秒修理已经受伤的建筑" Foreground="Yellow" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                            <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Tag="消除黑幕" Click="Button_OnClick" />
-                            <TextBlock Text="( ? )" ToolTip="这个只有自己有效,联机不知道可以用不=.=我没试过" Foreground="Yellow" />
-                        </StackPanel>
-                        <GroupBox>
-                            <GroupBox.Header>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="超武生成器" />
-                                    <TextBlock Text="( ? )" ToolTip="原版的超武10个左右,其他版本不一定,超过了的话,按下激活超武,游戏可能面临奔溃" Foreground="Yellow" />
-                                </StackPanel>
-                            </GroupBox.Header>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="超武序号:" />
-                                <TextBox Width="35" GotFocus="TextBox_GotFocus" TextChanged="TextBox_OnTextChanged" Text="{Binding Path=Info.SuperWeaponNum}" />
-                                <Button Content="激活超武" Click="Button_OnClick" />
-                            </StackPanel>
-                        </GroupBox>
-                        <TextBlock Text="待续..." Margin="0,5,0,0" />
-                    </StackPanel>
-                </Grid>
-            </GroupBox>
-            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="387,35,0,61">
+            <GroupBox Header="杂项" Margin="0,200,412,61">
                 <StackPanel>
-                <Grid Name="UnitCheat" IsEnabled="{Binding Path=Info.AllIsEnable}">
-                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                        <TextBlock Text="单位等级" />
-                        <ComboBox Width="70" Height="{Binding Path=GeneralHeigth}" SelectedIndex="{Binding Path=Level}">
-                            <ComboBoxItem Content="普通" Tag="0" />
-                            <ComboBoxItem Content="一等兵" Tag="1" />
-                            <ComboBoxItem Content="三等兵" Tag="2" />
-                        </ComboBox>
-                        <Button Content="修改" Width="70" Tag="等级" Click="Button_OnClick" ToolTip="升级4000个单位完全只是瞬间的事" />
-                    </StackPanel>
-                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,25,0,0">
-                        <TextBlock Text="转移控制" />
-                        <Button Content="修改" Width="140" Tag="占为己有" Click="Button_OnClick" />
-                    </StackPanel>
-                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,50,0,0">
-                        <TextBlock Text="攻击倍数" />
-                        <TextBox Text="{Binding Path=Attack,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
-                        <Button Content="修改" Width="70" Tag="攻击倍数" Click="Button_OnClick" />
-                    </StackPanel>
-                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,75,0,0">
-                        <TextBlock Text="护甲倍数" />
-                        <TextBox Text="{Binding Path=Armor,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
-                        <Button Content="修改" Width="70" Tag="防御倍数" Click="Button_OnClick" />
-                    </StackPanel>
-                    <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,100,0,0">
-                        <TextBlock Text="速度倍数" />
-                        <TextBox Text="{Binding Path=Speed,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
-                        <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick" />
-                    </StackPanel>
-                    <GroupBox Header="改变单位" Margin="0,119,0,0" Height="138" VerticalAlignment="Top">
-                        <StackPanel Margin="0,10,0,0">
-                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                <TextBlock Text="改变建筑" />
-                                <ComboBox Name="CBBuilding" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                    <GroupBox Margin="0,0,-2,-3" Height="112" VerticalAlignment="Top">
+                        <GroupBox.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox Name="CB_召唤单位_是否启用" IsChecked="{Binding Info.CheckAres}" IsEnabled="False" />
+                                <TextBlock Text="召唤单位" />
+                                <TextBlock Text="( ? )" ToolTip="仅支持部分Mod,如:心灵终结3,复仇时刻。运行这几个mod时将会自动勾选这个选项" Foreground="Yellow" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                <TextBlock Text="改变步兵" />
-                                <ComboBox Name="CBInfantry" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                        </GroupBox.Header>
+                        <StackPanel IsEnabled="{Binding IsChecked, ElementName=CB_召唤单位_是否启用}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="单位类型:" />
+                                <ComboBox x:Name="CB_单位类型" Width="70" SelectedIndex="2">
+                                    <ComboBoxItem Content="建筑" />
+                                    <ComboBoxItem Content="步兵" />
+                                    <ComboBoxItem Content="坦克" />
+                                    <ComboBoxItem Content="飞机" />
+                                </ComboBox>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                <TextBlock Text="改变战车" />
-                                <ComboBox Name="CBVehicle" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="单位代码:" />
+                                <TextBox x:Name="TB_单位代码" Text="0" Width="70" />
+                                <TextBlock Text="( ? )" ToolTip="菜单-&gt;其他-&gt;获取当前单位ini的ID,获得的信息中[id]就可以填写到这里" Foreground="Yellow" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                <TextBlock Text="改变飞机" />
-                                <ComboBox Name="CBAircraft" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged" IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="单位数量:" />
+                                <TextBox Text="{Binding Info.召唤数量}" TextChanged="TextBox_OnTextChanged" Width="70" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                <Button Content="修改" Width="168" Tag="改变单位" Click="Button_OnClick" ToolTip="将选中的单位分别按照类型(步兵,坦克)替换为当前选择的目标" />
+                            <Button Content="召唤" Click="Button_OnClick" />
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox IsChecked="{Binding IsChecked, ElementName=CB_召唤单位_是否启用}" IsEnabled="False" />
+                                <TextBlock Text="可否复制粘贴" />
+                                <TextBlock Text="( ? )" ToolTip="由快捷键触发,在选项-&gt;快捷键,设置" Foreground="Yellow" />
                             </StackPanel>
                         </StackPanel>
                     </GroupBox>
-                </Grid>
-                <GroupBox Height="112" VerticalAlignment="Top">
-                    <GroupBox.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <CheckBox x:Name="CB_召唤单位_是否启用" IsChecked="{Binding Info.CheckAres}" IsEnabled="False" />
-                            <TextBlock Text="召唤单位" />
-                            <TextBlock Text="( ? )" ToolTip="仅支持部分Mod,如:心灵终结3,复仇时刻。运行这几个mod时将会自动勾选这个选项" Foreground="Yellow" />
-                        </StackPanel>
-                    </GroupBox.Header>
-                    <StackPanel IsEnabled="{Binding IsChecked, ElementName=CB_召唤单位_是否启用}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="单位类型:" />
-                            <ComboBox x:Name="CB_单位类型" Width="70" SelectedIndex="2">
-                                <ComboBoxItem Content="建筑" />
-                                <ComboBoxItem Content="步兵" />
-                                <ComboBoxItem Content="坦克" />
-                                <ComboBoxItem Content="飞机" />
-                            </ComboBox>
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="单位代码:" />
-                            <TextBox x:Name="TB_单位代码" Text="0" Width="70" />
-                            <TextBlock Text="( ? )" ToolTip="菜单-&gt;其他-&gt;获取当前单位ini的ID,获得的信息中[id]就可以填写到这里" Foreground="Yellow" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="单位数量:" />
-                            <TextBox Text="{Binding Info.召唤数量}"  TextChanged="TextBox_OnTextChanged" Width="70" />
-                        </StackPanel>
-                        <Button Content="召唤" Click="Button_OnClick" />
-                        <StackPanel Orientation="Horizontal">
-                            <CheckBox IsChecked="{Binding IsChecked, ElementName=CB_召唤单位_是否启用}" IsEnabled="False" />
-                            <TextBlock Text="可否复制粘贴" />
-                            <TextBlock Text="( ? )" ToolTip="由快捷键触发,在选项-&gt;快捷键,设置" Foreground="Yellow" />
-                        </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="杂项" Width="200" HorizontalAlignment="Left" Margin="205,35,0,61" IsEnabled="{Binding Path=Info.GameIsRun}">
+                <StackPanel>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.金钱不减}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="金钱不减" />
+                                <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.没有负载}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="没有负载" />
+                                <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.瞬间建造}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="瞬间建造" />
+                                <TextBlock Text="( ? )" ToolTip="放心,对电脑无效,速度比玩家模块功能中的快速建造快(但是这个功能可能会拖慢修改器运行速度...当然,程度不明显)" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.随处建造}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="随处建造" />
+                                <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过他们不会这么做" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.科技全开}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="科技全开" />
+                                <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过他们本身就是科技全开" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.心灵探测}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="心灵探测" />
+                                <TextBlock Text="( ? )" ToolTip="对电脑玩家是生效的,不过想想电脑有这个也没用啊=.=" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.消除超时空}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="自动消除超时空冷却" />
+                                <TextBlock Text="( ? )" ToolTip="每过半秒消除一次全部单位的超时空跳跃带来的冻结(对当前玩家生效)" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.自动修理建筑}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="自动修理建筑" />
+                                <TextBlock Text="( ? )" ToolTip="每过半秒修理已经受伤的建筑" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Tag="消除黑幕" Click="Button_OnClick" />
+                        <TextBlock Text="( ? )" ToolTip="这个只有自己有效,联机不知道可以用不=.=我没试过" Foreground="Yellow" />
                     </StackPanel>
-                </GroupBox>
+                    <GroupBox>
+                        <GroupBox.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="超武生成器" />
+                                <TextBlock Text="( ? )" ToolTip="原版的超武10个左右,其他版本不一定,超过了的话,按下激活超武,游戏可能面临奔溃" Foreground="Yellow" />
+                            </StackPanel>
+                        </GroupBox.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="超武序号:" />
+                            <TextBox Width="35" GotFocus="TextBox_GotFocus" TextChanged="TextBox_OnTextChanged" Text="{Binding Path=Info.SuperWeaponNum}" />
+                            <Button Content="激活超武" Click="Button_OnClick" />
+                        </StackPanel>
+                    </GroupBox>
+                    <TextBlock Text="待续..." Margin="0,5,0,0" />
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="405,35,0,61">
+                <StackPanel>
+                    <Grid Name="UnitCheat" IsEnabled="{Binding Path=Info.AllIsEnable}">
+                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                            <TextBlock Text="单位等级" />
+                            <ComboBox Width="70" Height="{Binding Path=GeneralHeigth}" SelectedIndex="{Binding Path=Level}">
+                                <ComboBoxItem Content="普通" Tag="0" />
+                                <ComboBoxItem Content="一等兵" Tag="1" />
+                                <ComboBoxItem Content="三等兵" Tag="2" />
+                            </ComboBox>
+                            <Button Content="修改" Width="70" Tag="等级" Click="Button_OnClick" ToolTip="升级4000个单位完全只是瞬间的事" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,25,0,0">
+                            <TextBlock Text="转移控制" />
+                            <Button Content="修改" Width="140" Tag="占为己有" Click="Button_OnClick" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,50,0,0">
+                            <TextBlock Text="攻击倍数" />
+                            <TextBox Text="{Binding Path=Attack,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                            <Button Content="修改" Width="70" Tag="攻击倍数" Click="Button_OnClick" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,75,0,0">
+                            <TextBlock Text="护甲倍数" />
+                            <TextBox Text="{Binding Path=Armor,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                            <Button Content="修改" Width="70" Tag="防御倍数" Click="Button_OnClick" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}" Margin="0,100,0,0">
+                            <TextBlock Text="速度倍数" />
+                            <TextBox Text="{Binding Path=Speed,Mode=TwoWay}" Width="70" Height="{Binding Path=GeneralHeigth}" TextChanged="TextBox_OnTextChanged" />
+                            <Button Content="修改" Width="70" Tag="速度倍数" Click="Button_OnClick" />
+                        </StackPanel>
+                        <GroupBox Header="改变单位" Margin="0,119,0,0" Height="138" VerticalAlignment="Top">
+                            <StackPanel Margin="0,10,0,0">
+                                <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                    <TextBlock Text="改变建筑" />
+                                    <ComboBox Name="CBBuilding" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged"
+                                              IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                    <TextBlock Text="改变步兵" />
+                                    <ComboBox Name="CBInfantry" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged"
+                                              IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                    <TextBlock Text="改变战车" />
+                                    <ComboBox Name="CBVehicle" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged"
+                                              IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                    <TextBlock Text="改变飞机" />
+                                    <ComboBox Name="CBAircraft" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged"
+                                              IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
+                                    <Button Content="修改" Width="168" Tag="改变单位" Click="Button_OnClick" ToolTip="将选中的单位分别按照类型(步兵,坦克)替换为当前选择的目标" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                    </Grid>
                 </StackPanel>
             </GroupBox>
         </Grid>

@@ -103,24 +103,16 @@ namespace YuriCheat.Model.Main
                             //初始化赋值单位选择框
                             string Building = Global.OptionConfig.Read("CheatClass", "Building");
                             if (Building != "")
-                                Global.MainWindow.CBBuilding.SelectedItem =
-                                    Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x =>
-                                        x.Name == Building);
+                                Global.MainWindow.CBBuilding.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList.Find(x => x.Name == Building);
                             string Infantry = Global.OptionConfig.Read("CheatClass", "Infantry");
                             if (Infantry != "")
-                                Global.MainWindow.CBInfantry.SelectedItem =
-                                    Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x =>
-                                        x.Name == Infantry);
+                                Global.MainWindow.CBInfantry.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList.Find(x => x.Name == Infantry);
                             string Vehicle = Global.OptionConfig.Read("CheatClass", "Vehicle");
                             if (Vehicle != "")
-                                Global.MainWindow.CBVehicle.SelectedItem =
-                                    Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList
-                                        .Find(x => x.Name == Vehicle);
+                                Global.MainWindow.CBVehicle.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList.Find(x => x.Name == Vehicle);
                             string Aircraft = Global.OptionConfig.Read("CheatClass", "Aircraft");
                             if (Aircraft != "")
-                                Global.MainWindow.CBAircraft.SelectedItem =
-                                    Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x =>
-                                        x.Name == Aircraft);
+                                Global.MainWindow.CBAircraft.SelectedItem = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList.Find(x => x.Name == Aircraft);
                         });
                     }
                     catch (Exception e)
