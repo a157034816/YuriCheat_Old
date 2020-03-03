@@ -43,47 +43,54 @@ namespace YuriCheat.ViewModel.Main
 
                             foreach (Process p in Process.GetProcessesByName(Global.SettingWindow.General.GameName))
                             {
-                                foreach (ProcessModule m in p.Modules)
+                                try
                                 {
-                                    if (m.FileName.ToLower().Contains("ares.dll") ||
-                                        m.FileName.ToLower().Contains("revenge.ext"))
+                                    foreach (ProcessModule m in p.Modules)
                                     {
-                                        Info.CheckAres = true;
-                                        Info.AresAddr = m.BaseAddress.ToInt32();
-                                        
-                                        if (m.FileName.ToLower().Contains("revenge.ext"))
+                                        if (m.FileName.ToLower().Contains("ares.dll") ||
+                                            m.FileName.ToLower().Contains("revenge.ext"))
                                         {
-                                            Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
-                                                new byte[]
-                                                {
-                                                    0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8, 0x83, 0xEC, 0x0C, 0x53, 0x8B,
-                                                    0x5D, 0x08
-                                                },
-                                                Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
-                                        }
-                                        else
-                                        {
-                                            Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
-                                                new byte[]
-                                                {
-                                                    0x56, 0x8B, 0x74, 0x24, 0x08, 0x8B, 0x4E, 0x14, 0xFF, 0x71, 0x18
-                                                },
-                                                Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
-                                        }
-                                    }
+                                            Info.CheckAres = true;
+                                            Info.AresAddr = m.BaseAddress.ToInt32();
 
-                                    if (m.FileName.ToLower().Contains("gamemd.exe"))
-                                    {
-                                        if (File.Exists($"{Path.GetDirectoryName(m.FileName)}\\MentalOmegaClient.exe"))
+                                            if (m.FileName.ToLower().Contains("revenge.ext"))
+                                            {
+                                                Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
+                                                    new byte[]
+                                                    {
+                                                        0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8, 0x83, 0xEC, 0x0C, 0x53, 0x8B,
+                                                        0x5D, 0x08
+                                                    },
+                                                    Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
+                                            }
+                                            else
+                                            {
+                                                Info.TrajectoryHelper_GetObstacle = MemoryControlHelp.FindMemoryOnlyOne(
+                                                    new byte[]
+                                                    {
+                                                        0x56, 0x8B, 0x74, 0x24, 0x08, 0x8B, 0x4E, 0x14, 0xFF, 0x71, 0x18
+                                                    },
+                                                    Info.AresAddr + 0x050000, Info.AresAddr + 0x0FFFFF);
+                                            }
+                                        }
+
+                                        if (m.FileName.ToLower().Contains("gamemd.exe"))
                                         {
-                                            Info.IsMO3 = true;
+                                            if (File.Exists($"{Path.GetDirectoryName(m.FileName)}\\MentalOmegaClient.exe"))
+                                            {
+                                                Info.IsMO3 = true;
+                                            }
+                                        }
+
+                                        if (m.FileName.ToLower().Contains("gamern.exe"))
+                                        {
+                                            Info.IsRN = true;
                                         }
                                     }
-
-                                    if (m.FileName.ToLower().Contains("gamern.exe"))
-                                    {
-                                        Info.IsRN = true;
-                                    }
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e);
                                 }
                             }
                         }
@@ -128,13 +135,12 @@ namespace YuriCheat.ViewModel.Main
                                                     if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
                                                     {
                                                         var MaxHP = (int) MemoryControlHelp.ReadValue(BuildingAddr + 0xA0, typeof(int));
-                                                        int HP = (int)MemoryControlHelp.ReadValue(unitAddr + 0x6C, typeof(int));
-                                                        if (HP<MaxHP)
+                                                        int HP = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C, typeof(int));
+                                                        if (HP < MaxHP)
                                                         {
                                                             MemoryControlHelp.WriteValue(unitAddr + 0x6E8, (byte) 1);
                                                         }
                                                     }
-                                                    
                                                 }
                                             }
                                         }

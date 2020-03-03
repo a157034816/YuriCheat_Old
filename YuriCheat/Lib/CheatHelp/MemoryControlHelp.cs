@@ -44,7 +44,7 @@ namespace YuriCheat.Lib.CheatHelp
         [DllImport("kernel32.dll")]
         private static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, IntPtr lpBuffer, int nSize,
             IntPtr lpNumberOfBytesRead);
-        
+
         [DllImport("kernel32.dll")]
         private static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, byte[] lpBuffer, int nSize,
             IntPtr lpNumberOfBytesRead);
@@ -92,7 +92,10 @@ namespace YuriCheat.Lib.CheatHelp
             }
 
             AllocList.Clear();
-            CloseHandle(CurrentProcess);
+            if (CurrentProcess != null)
+            {
+                CloseHandle(CurrentProcess);
+            }
         }
 
         public static bool OpenProcess(string processName)
@@ -253,7 +256,7 @@ namespace YuriCheat.Lib.CheatHelp
             return false;
         }
 
-        public static int[] FindMemory(byte[] findBytes,int startAddr = 0,int endAddr = 0)
+        public static int[] FindMemory(byte[] findBytes, int startAddr = 0, int endAddr = 0)
         {
             List<int> resultAddresss = new List<int>();
             int 内存地址 = startAddr;
@@ -261,23 +264,23 @@ namespace YuriCheat.Lib.CheatHelp
             byte[] 缓冲区;
             bool readResult;
             int findedAddr = 0;
-            while (内存地址<=endAddr && VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
+            while (内存地址 <= endAddr && VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
             {
                 if (memoryInfo.Protect != 16 && memoryInfo.Protect != 1 && memoryInfo.Protect != 512)
                 {
                     缓冲区 = new byte[memoryInfo.RegionSize];
-                    readResult=ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
+                    readResult = ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
                     while (readResult)
                     {
-                        findedAddr = IndexOf(缓冲区, findBytes,findedAddr);
-                        if (findedAddr==-1)
+                        findedAddr = IndexOf(缓冲区, findBytes, findedAddr);
+                        if (findedAddr == -1)
                         {
                             findedAddr = 0;
                             break;
                         }
                         else
                         {
-                            resultAddresss.Add(findedAddr+内存地址);
+                            resultAddresss.Add(findedAddr + 内存地址);
                             findedAddr += findBytes.Length;
                         }
                     }
@@ -289,23 +292,23 @@ namespace YuriCheat.Lib.CheatHelp
             return resultAddresss.ToArray();
         }
 
-        public static int FindMemoryOnlyOne(byte[] findBytes,int startAddr = 0,int endAddr = 0)
+        public static int FindMemoryOnlyOne(byte[] findBytes, int startAddr = 0, int endAddr = 0)
         {
             int 内存地址 = startAddr;
             var sizeOf = Marshal.SizeOf(typeof(MEMORY_BASIC_INFORMATION));
             byte[] 缓冲区;
             bool readResult;
             int findedAddr = 0;
-            while (内存地址<=endAddr && VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
+            while (内存地址 <= endAddr && VirtualQueryEx(CurrentProcess, (IntPtr) 内存地址, out MEMORY_BASIC_INFORMATION memoryInfo, sizeOf) != 0)
             {
                 if (memoryInfo.Protect != 16 && memoryInfo.Protect != 1 && memoryInfo.Protect != 512)
                 {
                     缓冲区 = new byte[memoryInfo.RegionSize];
-                    readResult=ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
+                    readResult = ReadProcessMemory(CurrentProcess, (IntPtr) 内存地址, 缓冲区, memoryInfo.RegionSize, IntPtr.Zero);
                     while (readResult)
                     {
-                        findedAddr = IndexOf(缓冲区, findBytes,findedAddr);
-                        if (findedAddr==-1)
+                        findedAddr = IndexOf(缓冲区, findBytes, findedAddr);
+                        if (findedAddr == -1)
                         {
                             findedAddr = 0;
                             break;
@@ -323,21 +326,22 @@ namespace YuriCheat.Lib.CheatHelp
             return 0;
         }
 
-        private static int IndexOf(byte[] parentArray,byte[] array,int startIndex = 0)
+        private static int IndexOf(byte[] parentArray, byte[] array, int startIndex = 0)
         {
-            var firstIndex = Array.IndexOf(parentArray, array[0],startIndex);
+            var firstIndex = Array.IndexOf(parentArray, array[0], startIndex);
             if (firstIndex != -1)
             {
                 for (int i = firstIndex; i < parentArray.Length; i++)
                 {
-                    if (parentArray.Length-i<array.Length)
+                    if (parentArray.Length - i < array.Length)
                     {
                         return -1;
                     }
+
                     bool b = true;
                     for (int j = 0; j < array.Length; j++)
                     {
-                        if (parentArray[i+j] != array[j])
+                        if (parentArray[i + j] != array[j])
                         {
                             b = false;
                         }
@@ -347,7 +351,6 @@ namespace YuriCheat.Lib.CheatHelp
                     {
                         return i;
                     }
-                    
                 }
             }
 
