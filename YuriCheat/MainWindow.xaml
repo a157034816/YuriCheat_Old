@@ -136,6 +136,7 @@
             </StatusBarItem>
             <TextBlock Text="( ? )" ToolTip="打开游戏,中间一列功能就会解锁。进入战斗,所有可用功能都会解锁。" Foreground="Yellow" />
             <StatusBarItem Content="|" Height="{Binding ElementName=StatusBar,Path=Height}" />
+            <StatusBarItem Content="群里有功能的使用方法,不会用的进来看看" Height="{Binding ElementName=StatusBar,Path=Height}" />
             <Image Source="Resources/AddGroup.png" HorizontalAlignment="Right" Cursor="Hand" MouseLeftButtonDown="Image_MouseLeftButtonDown" />
         </StatusBar>
 
@@ -347,6 +348,7 @@
                             </StackPanel>
                         </GroupBox>
                     </Grid>
+                    <Button Content="预告-解限!(开启修改器测试功能)" IsEnabled="False" Height="22"/>
                 </StackPanel>
             </GroupBox>
         </Grid>
