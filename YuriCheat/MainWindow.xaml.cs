@@ -364,8 +364,8 @@ namespace YuriCheat
             switch (args[0])
             {
                 case "消除黑幕":
-                    playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                    // playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                     asm = new Asm();
                     asm.Pushad();
                     asm.Push_EBX();
@@ -382,8 +382,8 @@ namespace YuriCheat
                     Global.DisplayMessage("黑幕已经清除");
                     return;
                 case "激活超武":
-                    playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                    // playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                    playerbaseAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                     int SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
                     int superWeaponNum = int.Parse(MainViewModel.Info.SuperWeaponNum);
                     int CurrentSuperWeaponAddr = (int) MemoryControlHelp.ReadValue(SuperWeaponListAddr + superWeaponNum * 4, typeof(int));
@@ -465,8 +465,8 @@ namespace YuriCheat
                             MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
                             MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
 
-                            playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                            // playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                             调用召唤超武(playerbaseAddr, 开始地址);
                         }
                         else
@@ -543,8 +543,8 @@ namespace YuriCheat
                             MemoryControlHelp.WriteValue(mov_esi + 1, 开始地址); //开始地址
                             MemoryControlHelp.WriteValue(mov_esi + 5, (byte) 0x90);
 
-                            playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
-                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(playerListBaseAddr, typeof(int));
+                            // playerListBaseAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68022C, typeof(int));
+                            playerbaseAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                             调用召唤超武(playerbaseAddr, 开始地址);
                         }
                         else

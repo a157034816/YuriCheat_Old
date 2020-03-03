@@ -40,7 +40,7 @@ namespace YuriCheat.ViewModel.Main
                         if (!Info.GameIsRun)
                         {
                             Info.GameIsRun = true;
-
+                            Thread.Sleep(3000);
                             foreach (Process p in Process.GetProcessesByName(Global.SettingWindow.General.GameName))
                             {
                                 try
@@ -153,12 +153,10 @@ namespace YuriCheat.ViewModel.Main
                                         var 当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                                         for (int i = 0; i < offsets.Length; i++)
                                         {
-                                            var 当前建造单位信息 =
-                                                (int) MemoryControlHelp.ReadValue(当前玩家地址 + offsets[i], typeof(int));
+                                            var 当前建造单位信息 = (int) MemoryControlHelp.ReadValue(当前玩家地址 + offsets[i], typeof(int));
                                             if (当前建造单位信息 != 0)
                                             {
-                                                var 当前建造进度 =
-                                                    (int) MemoryControlHelp.ReadValue(当前建造单位信息 + 0x24, typeof(int));
+                                                var 当前建造进度 = (int) MemoryControlHelp.ReadValue(当前建造单位信息 + 0x24, typeof(int));
                                                 if (当前建造进度 < 53)
                                                 {
                                                     MemoryControlHelp.WriteValue(当前建造单位信息 + 0x24, 53);
