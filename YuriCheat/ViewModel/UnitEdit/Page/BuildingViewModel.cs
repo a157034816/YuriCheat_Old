@@ -51,7 +51,7 @@ namespace YuriCheat.ViewModel.UnitEdit.Page
                 }
                 else
                 {
-                    if (++空白单位计数 == 20)
+                    if (++空白单位计数 == 允许跳过数量)
                     {
                         break;
                     }

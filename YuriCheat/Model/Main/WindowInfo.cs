@@ -483,10 +483,7 @@ namespace YuriCheat.Model.Main
 
         public bool 自动修理建筑
         {
-            get
-            {
-                return _自动修理建筑;
-            }
+            get { return _自动修理建筑; }
             set
             {
                 _自动修理建筑 = value;
