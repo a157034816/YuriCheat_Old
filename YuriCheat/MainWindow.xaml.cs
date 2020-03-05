@@ -106,12 +106,11 @@ namespace YuriCheat
 
             Global.RulesConfig = new iniHelp();
             Global.RulesConfig.OpenFile("./RulesConfig.ini");
-
-            Global.CallQueueConfig = new iniHelp();
-            Global.CallQueueConfig.OpenFile("./队列召唤配置.ini");
+            
+            
             if (!File.Exists("./队列召唤配置.ini"))
             {
-                File.WriteAllText("./队列召唤配置.ini", 
+                File.WriteAllText("./队列召唤配置.ini",
                     @";    大家可以自己配置队列
 ;    快捷键是Ctrl+Alt+小键盘0    到    Ctrl+Alt+小键盘9
 ;    每个单位之间用逗号隔开,数量的话上限没有测试过,应该蛮多的
@@ -128,9 +127,9 @@ namespace YuriCheat
 队列7=
 队列8=
 队列9=
-",Encoding.Default);
+", Encoding.Default);
             }
-            
+
 
             var path = Global.SettingWindow.General.GamePath;
             if (!File.Exists(path))
@@ -172,6 +171,7 @@ namespace YuriCheat
             {
                 model.Check = true;
             }
+
             foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
             {
                 if (model.Check)
@@ -203,6 +203,7 @@ namespace YuriCheat
                             model.Exec();
                         }
                     }
+
                     foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
                     {
                         if (model.HotKeyStartId == sid)
@@ -271,7 +272,7 @@ namespace YuriCheat
 
                         switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                         {
-                            case 0://建筑
+                            case 0: //建筑
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                 foreach (BuildingModel model in Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList)
                                 {
@@ -281,8 +282,9 @@ namespace YuriCheat
                                         break;
                                     }
                                 }
+
                                 break;
-                            case 1://步兵
+                            case 1: //步兵
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                 foreach (InfantryModel model in Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList)
                                 {
@@ -292,8 +294,9 @@ namespace YuriCheat
                                         break;
                                     }
                                 }
+
                                 break;
-                            case 2://载具
+                            case 2: //载具
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
                                 {
@@ -303,8 +306,9 @@ namespace YuriCheat
                                         break;
                                     }
                                 }
+
                                 break;
-                            case 3://飞机
+                            case 3: //飞机
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
                                 {
@@ -314,6 +318,7 @@ namespace YuriCheat
                                         break;
                                     }
                                 }
+
                                 break;
                         }
                     }
@@ -515,16 +520,16 @@ namespace YuriCheat
 
                         switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                         {
-                            case 0://建筑
+                            case 0: //建筑
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                 break;
-                            case 1://步兵
+                            case 1: //步兵
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                 break;
-                            case 2://载具
+                            case 2: //载具
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 break;
-                            case 3://飞机
+                            case 3: //飞机
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 break;
                         }
@@ -672,33 +677,37 @@ namespace YuriCheat
                                 int UnitMaxHP;
                                 switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                                 {
-                                    case 0://建筑
+                                    case 0: //建筑
                                         if (CBBuilding.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectedItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
                                         }
+
                                         break;
-                                    case 1://步兵
+                                    case 1: //步兵
                                         if (CBInfantry.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectedItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                         }
+
                                         break;
-                                    case 2://载具
+                                    case 2: //载具
                                         if (CBVehicle.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectedItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                         }
+
                                         break;
-                                    case 3://飞机
+                                    case 3: //飞机
                                         if (CBAircraft.SelectedIndex != -1)
                                         {
                                             MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((AircraftModel) CBAircraft.SelectedItem).Address);
                                             UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                         }
+
                                         break;
                                 }
 
@@ -719,6 +728,7 @@ namespace YuriCheat
         private byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
         private byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
         private List<Thread> _threads = new List<Thread>();
+
         private void 调用召唤超武(int playerbaseAddr, int unitGroupAddr)
         {
             int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
@@ -742,7 +752,7 @@ namespace YuriCheat
             return;
             超武调用成功:
             Global.DisplayMessage("调用召唤超武成功");
-            
+
             Thread thread = null;
             thread = new Thread(() =>
             {
@@ -847,14 +857,35 @@ namespace YuriCheat
         public void 队列召唤(int i)
         {
             ++i;
-            string read = Global.CallQueueConfig.Read("队列配置", "队列" + i, "j:0");
+
+            bool 找到节点 = false;
+            string read = "j:0";
+            StreamReader sr = new StreamReader("./队列召唤配置.ini",Encoding.Default);
+            while (!sr.EndOfStream)
+            {
+                string str = sr.ReadLine(); //读取每行数据
+                if (str == "[队列配置]")
+                {
+                    找到节点 = true;
+                    continue;
+                }
+
+                if (找到节点)
+                {
+                    if (str.Contains("队列" + i))
+                    {
+                        string[] split = str.Split('=');
+                        read = split[1];
+                        break;
+                    }
+                }
+            }
             string[] strings = read.Split(',');
-            
+
+            单位字节剪贴板.Clear();
             int UnitClassAddr;
             int unitGroupAddr = 0;
-            
-            List<byte> bytes = new List<byte>();
-            
+
             foreach (string s in strings)
             {
                 string[] ss = s.Split(':');
@@ -863,31 +894,33 @@ namespace YuriCheat
                     MessageBox.Show("队列" + i + ":单位代码填写有误,如果检查不出来,推荐在群里寻求帮助,嘻嘻");
                     return;
                 }
+
                 switch (ss[0])
                 {
-                    case "j"://建筑
+                    case "j": //建筑
                         unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683C6C, typeof(int));
                         break;
-                    case "b"://步兵
+                    case "b": //步兵
                         unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68E34C, typeof(int));
                         break;
-                    case "z"://载具
+                    case "z": //载具
                         unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
                         break;
-                    case "f"://飞机
+                    case "f": //飞机
                         unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68B21C, typeof(int));
                         break;
                 }
 
                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitGroupAddr + Convert.ToInt32(ss[1]) * 4, typeof(int));
-                
+
 
                 if (UnitClassAddr != 0)
                 {
                     单位字节剪贴板.AddRange(BitConverter.GetBytes(UnitClassAddr));
-                    Button_OnClickEx("粘贴");
                 }
             }
+
+            Button_OnClickEx("粘贴");
         }
     }
 }
