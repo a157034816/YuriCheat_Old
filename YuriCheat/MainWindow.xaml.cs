@@ -106,8 +106,8 @@ namespace YuriCheat
 
             Global.RulesConfig = new iniHelp();
             Global.RulesConfig.OpenFile("./RulesConfig.ini");
-            
-            
+
+
             if (!File.Exists("./队列召唤配置.ini"))
             {
                 File.WriteAllText("./队列召唤配置.ini",
@@ -127,6 +127,7 @@ namespace YuriCheat
 队列7=
 队列8=
 队列9=
+队列10=
 ", Encoding.Default);
             }
 
@@ -860,7 +861,7 @@ namespace YuriCheat
 
             bool 找到节点 = false;
             string read = "j:0";
-            StreamReader sr = new StreamReader("./队列召唤配置.ini",Encoding.Default);
+            StreamReader sr = new StreamReader("./队列召唤配置.ini", Encoding.Default);
             while (!sr.EndOfStream)
             {
                 string str = sr.ReadLine(); //读取每行数据
@@ -872,14 +873,15 @@ namespace YuriCheat
 
                 if (找到节点)
                 {
-                    if (str.Contains("队列" + i))
+                    if (str.Contains($"队列{i}="))
                     {
                         string[] split = str.Split('=');
-                        read = split[1];
+                        read = split[1].Split(';')[0];
                         break;
                     }
                 }
             }
+
             string[] strings = read.Split(',');
 
             单位字节剪贴板.Clear();
