@@ -881,6 +881,7 @@ namespace YuriCheat
                     }
                 }
             }
+            sr.Close();
 
             string[] strings = read.Split(',');
 
