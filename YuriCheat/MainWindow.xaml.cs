@@ -107,6 +107,31 @@ namespace YuriCheat
             Global.RulesConfig = new iniHelp();
             Global.RulesConfig.OpenFile("./RulesConfig.ini");
 
+            Global.CallQueueConfig = new iniHelp();
+            Global.CallQueueConfig.OpenFile("./队列召唤配置.ini");
+            if (!File.Exists("./队列召唤配置.ini"))
+            {
+                File.WriteAllText("./队列召唤配置.ini", 
+                    @";    大家可以自己配置队列
+;    快捷键是Ctrl+Alt+小键盘0    到    Ctrl+Alt+小键盘9
+;    每个单位之间用逗号隔开,数量的话上限没有测试过,应该蛮多的
+;    逗号和冒号必须是这样的(,)(:)
+;    前缀j:建筑,b:步兵,z:载具,f:飞机
+;    下面会举例
+[队列配置]
+队列1=j:0,j:1,b:0,z:0
+队列2=
+队列3=
+队列4=
+队列5=
+队列6=
+队列7=
+队列8=
+队列9=
+",Encoding.Default);
+            }
+            
+
             var path = Global.SettingWindow.General.GamePath;
             if (!File.Exists(path))
             {
@@ -143,6 +168,10 @@ namespace YuriCheat
         {
             base.OnContentRendered(e);
 
+            foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.AndNumberPanelHotKeyList)
+            {
+                model.Check = true;
+            }
             foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
             {
                 if (model.Check)
@@ -167,6 +196,13 @@ namespace YuriCheat
             {
                 case HotKeyManager.WM_HOTKEY:
                     int sid = wideParam.ToInt32();
+                    foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.AndNumberPanelHotKeyList)
+                    {
+                        if (model.HotKeyStartId == sid)
+                        {
+                            model.Exec();
+                        }
+                    }
                     foreach (HotKeySettingModel model in Global.SettingWindow.HotKey.HotKeyList)
                     {
                         if (model.HotKeyStartId == sid)
@@ -231,63 +267,54 @@ namespace YuriCheat
                     if (UnitCount == 1)
                     {
                         UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase, typeof(int));
-                        int BuildingAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                        int InfantryAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                        int VehicleAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                         int addr = 0;
 
-                        if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
+                        switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                         {
-                            addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                            foreach (BuildingModel model in Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList)
-                            {
-                                if (addr == model.Address)
+                            case 0://建筑
+                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                foreach (BuildingModel model in Global.UnitClassEditWindow.UnitEdit.Building.UnitSysList)
                                 {
-                                    Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
-                                    break;
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                        break;
+                                    }
                                 }
-                            }
-                        }
-                        else if (BuildingAddr == -1 && VehicleAddr < 5000 && InfantryAddr != 0) //步兵
-                        {
-                            addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                            foreach (InfantryModel model in Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList)
-                            {
-                                if (addr == model.Address)
+                                break;
+                            case 1://步兵
+                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                foreach (InfantryModel model in Global.UnitClassEditWindow.UnitEdit.Infantry.UnitSysList)
                                 {
-                                    Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
-                                    break;
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                        break;
+                                    }
                                 }
-                            }
-                        }
-                        else if (BuildingAddr == -1 && InfantryAddr == -1) //坦克
-                        {
-                            addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                            foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
-                            {
-                                if (addr == model.Address)
+                                break;
+                            case 2://载具
+                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
                                 {
-                                    Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
-                                    break;
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                        break;
+                                    }
                                 }
-                            }
-                        }
-                        else if (BuildingAddr == -1 && InfantryAddr != -1 && InfantryAddr != 0) //飞机
-                        {
-                            addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                            foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
-                            {
-                                if (addr == model.Address)
+                                break;
+                            case 3://飞机
+                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
                                 {
-                                    Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
-                                    break;
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                        break;
+                                    }
                                 }
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show($"这个单位类型还没有记载\n如果有需要,请告诉作者\n这个是什么名称的单位并且截图给作者以下部分\nBuildingAddr:0x{BuildingAddr:X8}\nInfantryAddr:0x{InfantryAddr:X8}\nVehicleAddr:0x{VehicleAddr:X8}");
-                            return;
+                                break;
                         }
                     }
                     else
@@ -411,18 +438,18 @@ namespace YuriCheat
                 case "召唤":
                     var unitGroupAddr = 0;
                     int unitAddr;
-                    switch (((ComboBoxItem) CB_单位类型.SelectedItem).Content)
+                    switch (CB_单位类型.SelectedIndex)
                     {
-                        case "建筑":
+                        case 0:
                             unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683C6C, typeof(int));
                             break;
-                        case "步兵":
+                        case 1:
                             unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68E34C, typeof(int));
                             break;
-                        case "坦克":
+                        case 2:
                             unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
                             break;
-                        case "飞机":
+                        case 3:
                             unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68B21C, typeof(int));
                             break;
                     }
@@ -484,26 +511,22 @@ namespace YuriCheat
                     for (int i = 0; i < UnitCount; i++)
                     {
                         UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                        int BuildingAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                        int InfantryAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                        int VehicleAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-
                         int UnitClassAddr = 0;
-                        if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
+
+                        switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                         {
-                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                        }
-                        else if (BuildingAddr == -1 && VehicleAddr < 5000 && InfantryAddr != 0) //步兵
-                        {
-                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                        }
-                        else if (BuildingAddr == -1 && InfantryAddr == -1) //坦克
-                        {
-                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                        }
-                        else if (BuildingAddr == -1 && InfantryAddr != -1 && InfantryAddr != 0) //飞机
-                        {
-                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                            case 0://建筑
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                break;
+                            case 1://步兵
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                break;
+                            case 2://载具
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                break;
+                            case 3://飞机
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                break;
                         }
 
                         if (UnitClassAddr != 0)
@@ -644,48 +667,39 @@ namespace YuriCheat
                             for (int i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                                int BuildingAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                                int InfantryAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                                int VehicleAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
 
                                 int UnitClassAddr = 0;
                                 int UnitMaxHP;
-                                if (BuildingAddr != 0 && BuildingAddr != -1) //建筑
+                                switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                                 {
-                                    if (CBBuilding.SelectedIndex != -1)
-                                    {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
-                                    }
-                                }
-                                else if (BuildingAddr == -1 && VehicleAddr < 5000 && InfantryAddr != 0) //步兵
-                                {
-                                    if (CBInfantry.SelectedIndex != -1)
-                                    {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
-                                    }
-                                }
-                                else if (BuildingAddr == -1 && InfantryAddr == -1) //坦克
-                                {
-                                    if (CBVehicle.SelectedIndex != -1)
-                                    {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                                    }
-                                }
-                                else if (BuildingAddr == -1 && InfantryAddr != -1 && InfantryAddr != 0) //飞机
-                                {
-                                    if (CBAircraft.SelectedIndex != -1)
-                                    {
-                                        MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((AircraftModel) CBAircraft.SelectedItem).Address);
-                                        UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                                    }
-                                }
-                                else
-                                {
-                                    MessageBox.Show($"这个单位类型还没有记载\n如果有需要,请告诉作者\n这个是什么名称的单位并且截图给作者以下部分\nBuildingAddr:0x{BuildingAddr:X8}\nInfantryAddr:0x{InfantryAddr:X8}\nVehicleAddr:0x{VehicleAddr:X8}");
-                                    return;
+                                    case 0://建筑
+                                        if (CBBuilding.SelectedIndex != -1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x520, ((BuildingModel) CBBuilding.SelectedItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x520, typeof(int));
+                                        }
+                                        break;
+                                    case 1://步兵
+                                        if (CBInfantry.SelectedIndex != -1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C0, ((InfantryModel) CBInfantry.SelectedItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
+                                        }
+                                        break;
+                                    case 2://载具
+                                        if (CBVehicle.SelectedIndex != -1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((VehicleModel) CBVehicle.SelectedItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        }
+                                        break;
+                                    case 3://飞机
+                                        if (CBAircraft.SelectedIndex != -1)
+                                        {
+                                            MemoryControlHelp.WriteValue(UnitAddr + 0x6C4, ((AircraftModel) CBAircraft.SelectedItem).Address);
+                                            UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                        }
+                                        break;
                                 }
 
                                 UnitMaxHP = (int) MemoryControlHelp.ReadValue(UnitClassAddr + 0xA0, typeof(int));
@@ -828,6 +842,52 @@ namespace YuriCheat
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             Process.Start("http://shang.qq.com/wpa/qunwpa?idkey=e15243636c1a5eb95096ce418dafb81d985d82ee6873960eb91fe0f94988f451");
+        }
+
+        public void 队列召唤(int i)
+        {
+            ++i;
+            string read = Global.CallQueueConfig.Read("队列配置", "队列" + i, "j:0");
+            string[] strings = read.Split(',');
+            
+            int UnitClassAddr;
+            int unitGroupAddr = 0;
+            
+            List<byte> bytes = new List<byte>();
+            
+            foreach (string s in strings)
+            {
+                string[] ss = s.Split(':');
+                if (!Global.isNumberic(ss[1]))
+                {
+                    MessageBox.Show("队列" + i + ":单位代码填写有误,如果检查不出来,推荐在群里寻求帮助,嘻嘻");
+                    return;
+                }
+                switch (ss[0])
+                {
+                    case "j"://建筑
+                        unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683C6C, typeof(int));
+                        break;
+                    case "b"://步兵
+                        unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68E34C, typeof(int));
+                        break;
+                    case "z"://载具
+                        unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
+                        break;
+                    case "f"://飞机
+                        unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68B21C, typeof(int));
+                        break;
+                }
+
+                UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitGroupAddr + Convert.ToInt32(ss[1]) * 4, typeof(int));
+                
+
+                if (UnitClassAddr != 0)
+                {
+                    单位字节剪贴板.AddRange(BitConverter.GetBytes(UnitClassAddr));
+                    Button_OnClickEx("粘贴");
+                }
+            }
         }
     }
 }

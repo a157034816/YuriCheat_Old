@@ -51,7 +51,7 @@ namespace YuriCheat.Model.Main
                 Addr = playerbaseAddr + 0x5380;
                 MemoryControlHelp.WriteValue(Addr,
                     (byte) MemoryControlHelp.ReadValue(Addr, typeof(byte)) + (value ? BuidingNum : -BuidingNum));
-//                Console.WriteLine($@"战车建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
+//                Console.WriteLine($@"载具建造速度地址:{Addr},速度{MemoryControlHelp.ReadValue(Addr, typeof(byte))}");
 
                 Addr = playerbaseAddr + 0x5384;
                 MemoryControlHelp.WriteValue(Addr,

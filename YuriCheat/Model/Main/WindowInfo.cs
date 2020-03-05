@@ -318,7 +318,7 @@ namespace YuriCheat.Model.Main
             0x90, 0x90, 0x90
         };
 
-        private byte[] 科技全开_开_坦克 =
+        private byte[] 科技全开_开_载具 =
             {0x8B, 0x04, 0xB2, 0x8B, 0x80, 0x34, 0x06, 0x00, 0x00, 0x83, 0xF8, 0xFF, 0x90, 0x90, 0x90};
 
         private byte[] 科技全开_开_步兵 =
@@ -339,7 +339,7 @@ namespace YuriCheat.Model.Main
             0x00, 0x85, 0xC0
         };
 
-        private byte[] 科技全开_关_坦克 =
+        private byte[] 科技全开_关_载具 =
             {0x6A, 0x01, 0x6A, 0x00, 0x8B, 0x04, 0xB2, 0x50, 0xE8, 0xCE, 0x20, 0x0B, 0x00, 0x85, 0xC0};
 
         private byte[] 科技全开_关_步兵 =
@@ -368,7 +368,7 @@ namespace YuriCheat.Model.Main
                 if (value)
                 {
                     MemoryControlHelp.WriteBytes(0x0044574A, 科技全开_开_建筑);
-                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_开_坦克);
+                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_开_载具);
                     MemoryControlHelp.WriteBytes(0x004457D0, 科技全开_开_步兵);
                     MemoryControlHelp.WriteBytes(0x00445810, 科技全开_开_飞机);
 
@@ -379,7 +379,7 @@ namespace YuriCheat.Model.Main
                 else
                 {
                     MemoryControlHelp.WriteBytes(0x0044574A, 科技全开_关_建筑);
-                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_关_坦克);
+                    MemoryControlHelp.WriteBytes(0x00445795, 科技全开_关_载具);
                     MemoryControlHelp.WriteBytes(0x004457D0, 科技全开_关_步兵);
                     MemoryControlHelp.WriteBytes(0x00445810, 科技全开_关_飞机);
 

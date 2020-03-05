@@ -1,4 +1,5 @@
-﻿using System;
+﻿// #define 进程排错
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -41,10 +42,16 @@ namespace YuriCheat.ViewModel.Main
                         {
                             Info.GameIsRun = true;
                             Thread.Sleep(3000);
+#if 进程排错
+                            MessageBox.Show("1");
+#endif
                             foreach (Process p in Process.GetProcessesByName(Global.SettingWindow.General.GameName))
                             {
                                 try
                                 {
+#if 进程排错
+                                    MessageBox.Show("2");
+#endif
                                     foreach (ProcessModule m in p.Modules)
                                     {
                                         if (m.FileName.ToLower().Contains("ares.dll") ||
@@ -76,6 +83,9 @@ namespace YuriCheat.ViewModel.Main
 
                                         if (m.FileName.ToLower().Contains("gamemd.exe"))
                                         {
+#if 进程排错
+                                            MessageBox.Show("3");
+#endif
                                             if (File.Exists($"{Path.GetDirectoryName(m.FileName)}\\MentalOmegaClient.exe"))
                                             {
                                                 Info.IsMO3 = true;
@@ -100,15 +110,19 @@ namespace YuriCheat.ViewModel.Main
                             Thread.Sleep(500);
                             //判断对局状态
                             int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
+                            
                             if (currentPlayer > 0)
                             {
+#if 进程排错
+                                MessageBox.Show("4");
+#endif
                                 if (!Info.CombatIsRun)
                                 {
                                     Info.CombatIsRun = true;
                                 }
                                 else
                                 {
-                                    #region 对局中:解冻超时空
+                                    #region 对局中:解冻超时空,自动修理建筑
 
                                     if (Info.消除超时空 || Info.自动修理建筑)
                                     {
@@ -168,6 +182,9 @@ namespace YuriCheat.ViewModel.Main
                             }
                             else
                             {
+#if 进程排错
+                                MessageBox.Show("5");
+#endif
                                 if (Info.CombatIsRun)
                                 {
                                     Info.CombatIsRun = false;

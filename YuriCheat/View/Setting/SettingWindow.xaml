@@ -27,20 +27,32 @@
             </TabItem>
             <TabItem Name="TI热键" Header="热键">
                 <Grid Background="#FFE5E5E5">
-                    <ItemsControl ItemsSource="{Binding Path=HotKeyList}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Grid>
-                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,0" Content="{Binding Path=Name}" IsChecked="{Binding Path=Check,Mode=TwoWay}" />
-                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="{Binding Path=CheckShift,Mode=TwoWay}" />
-                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl,Mode=TwoWay}" />
-                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt,Mode=TwoWay}" />
-                                    <ComboBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,0" Width="70" SelectedValue="{Binding Path=Key,Mode=TwoWay}"
-                                              ItemsSource="{Binding Path=KeyList}" />
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <ScrollViewer>
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding Path=HotKeyList}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <CheckBox VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,0" Content="{Binding Path=Name}" IsChecked="{Binding Path=Check,Mode=TwoWay}" />
+                                            <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="{Binding Path=CheckShift,Mode=TwoWay}" />
+                                            <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="{Binding Path=CheckCtrl,Mode=TwoWay}" />
+                                            <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="{Binding Path=CheckAlt,Mode=TwoWay}" />
+                                            <ComboBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,0" Width="70" SelectedValue="{Binding Path=Key,Mode=TwoWay}"
+                                                      ItemsSource="{Binding Path=KeyList}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <!--队列召唤(预设召唤)-->
+                            <Grid>
+                                <CheckBox VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,0" Content="队列召唤(预设召唤)" IsChecked="True" IsEnabled="False"/>
+                                <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,240,0" Content="Shift键" IsChecked="False" IsEnabled="False"/>
+                                <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,160,0" Content="Ctrl键" IsChecked="True" IsEnabled="False"/>
+                                <CheckBox VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,80,0" Content="Alt键" IsChecked="True" IsEnabled="False"/>
+                                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,0" Text="小键盘0到9"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
                 </Grid>
             </TabItem>
         </TabControl>

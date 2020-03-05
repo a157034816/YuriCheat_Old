@@ -85,7 +85,7 @@ namespace YuriCheat.View.UnitEdit
                     case "步兵":
                         CurrentViewModel = UnitEdit.Infantry;
                         break;
-                    case "战车":
+                    case "载具":
                         CurrentViewModel = UnitEdit.Vehicle;
                         break;
                     case "飞行器":

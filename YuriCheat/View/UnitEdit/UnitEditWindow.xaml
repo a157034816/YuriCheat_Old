@@ -59,7 +59,7 @@
             <TabItem Header="步兵">
                 <UserControl ContentTemplate="{StaticResource TypePage}" Content="{Binding Path=Infantry}" />
             </TabItem>
-            <TabItem Header="战车">
+            <TabItem Header="载具">
                 <UserControl ContentTemplate="{StaticResource TypePage}" Content="{Binding Path=Vehicle}" />
             </TabItem>
             <TabItem Header="飞行器">

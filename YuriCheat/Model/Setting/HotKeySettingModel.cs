@@ -42,6 +42,8 @@ namespace YuriCheat.Model.Setting
             }
         }
 
+        public int _FunctionKey = 0;
+
         public bool CheckShift
         {
             get { return (FunctionKey & (int) ModifierKeys.Shift) == (int) ModifierKeys.Shift; }
@@ -87,13 +89,18 @@ namespace YuriCheat.Model.Setting
                 {
                     if (!已注册)
                     {
-                        HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++, (ModifierKeys) FunctionKey, (int) Key);
+                        HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++,
+                            (ModifierKeys) (_FunctionKey != 0 ? _FunctionKey : FunctionKey),
+                            (int) (_Key != Keys.None ? _Key : Key));
                     }
                     else
                     {
                         HotKeyManager.UnregisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId);
-                        HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++, (ModifierKeys) FunctionKey, (int) Key);
+                        HotKeyManager.RegisterHotKey(Global.MainWindow.Hwnd, HotKeyStartId = _hotKeyStartId++,
+                            (ModifierKeys) (_FunctionKey != 0 ? _FunctionKey : FunctionKey),
+                            (int) (_Key != Keys.None ? _Key : Key));
                     }
+
                     已注册 = true;
                 }
                 else
@@ -109,8 +116,15 @@ namespace YuriCheat.Model.Setting
         public Keys Key
         {
             get { return (Keys) Enum.ToObject(typeof(Keys), Convert.ToInt32(Global.OptionConfig.Read("HotKey", Name, "0"))); }
-            set { Global.OptionConfig.Write("HotKey", Name, Convert.ToString((int) value)); }
+            set
+            {
+                Global.OptionConfig.Write("HotKey", Name, Convert.ToString((int) value));
+                Check = !Check;
+                Check = !Check;
+            }
         }
+
+        public Keys _Key = Keys.None;
 
         public delegate void ExecDelegate();
 

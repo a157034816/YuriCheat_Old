@@ -180,7 +180,7 @@
                                 <ComboBox x:Name="CB_单位类型" Width="70" SelectedIndex="2">
                                     <ComboBoxItem Content="建筑" />
                                     <ComboBoxItem Content="步兵" />
-                                    <ComboBoxItem Content="坦克" />
+                                    <ComboBoxItem Content="载具" />
                                     <ComboBoxItem Content="飞机" />
                                 </ComboBox>
                             </StackPanel>
@@ -333,7 +333,7 @@
                                               IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                    <TextBlock Text="改变战车" />
+                                    <TextBlock Text="改变载具" />
                                     <ComboBox Name="CBVehicle" Width="110" Margin="10,0,0,0" Height="{Binding Path=GeneralHeigth}" ItemTemplate="{StaticResource ComboBoxItemTemplate}" SelectionChanged="ComboBox_OnSelectionChanged"
                                               IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
                                 </StackPanel>
@@ -343,7 +343,7 @@
                                               IsEditable="True" TextSearch.TextPath="Id" IsTextSearchEnabled="True" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Height="{Binding Path=GeneralHeigth}">
-                                    <Button Content="修改" Width="168" Tag="改变单位" Click="Button_OnClick" ToolTip="将选中的单位分别按照类型(步兵,坦克)替换为当前选择的目标" />
+                                    <Button Content="修改" Width="168" Tag="改变单位" Click="Button_OnClick" ToolTip="将选中的单位分别按照类型(步兵,载具)替换为当前选择的目标" />
                                 </StackPanel>
                             </StackPanel>
                         </GroupBox>

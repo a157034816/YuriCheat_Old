@@ -25,6 +25,7 @@ namespace YuriCheat
         public static iniHelp TranslateSysConfig { get; set; }
         public static iniHelp TranslateConfig { get; set; }
         public static iniHelp RulesConfig { get; set; }
+        public static iniHelp CallQueueConfig { get; set; }
 
         private static readonly OpenFileDialog OpenFileDialog = new OpenFileDialog();
 
@@ -53,16 +54,47 @@ namespace YuriCheat
             if (OpenFileDialog.ShowDialog() == true)
             {
                 SettingWindow.General.Ra2Path = OpenFileDialog.FileName;
-                
             }
         }
 
         public static void DisplayMessage(string s)
         {
-            MainWindow.Dispatcher?.Invoke(() =>
+            MainWindow.Dispatcher?.Invoke(() => { MainWindow.提示文本.Content = s; });
+        }
+
+        public static string UTF8toGB2312(string str)
+        {
+            try
             {
-                MainWindow.提示文本.Content = s;
-            });
+                Encoding utf8 = Encoding.GetEncoding(65001);
+                Encoding gb2312 = Encoding.Default; //Encoding.Default ,936
+                byte[] temp = Encoding.Convert(utf8, gb2312, utf8.GetBytes(str));
+                return gb2312.GetString(temp);
+            }
+            catch (Exception ex) //(UnsupportedEncodingException ex)
+            {
+                return null;
+            }
+        }
+
+        public static bool isNumberic(string message)
+        {
+            //判断是否为整数字符串
+            //是的话则将其转换为数字并将其设为out类型的输出值、返回true, 否则为false
+            try
+            {
+                //当数字字符串的为是少于4时，以下三种都可以转换，任选一种
+                //如果位数超过4的话，请选用Convert.ToInt32() 和int.Parse()
+ 
+                //result = int.Parse(message);
+                //result = Convert.ToInt16(message);
+                int int32 = Convert.ToInt32(message);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }
