@@ -1,4 +1,5 @@
 ﻿// #define 进程排错
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -28,6 +29,7 @@ namespace YuriCheat.ViewModel.Main
         private void Init()
         {
             int[] offsets = {0x53BC, 0x53CC, 0x53B0, 0x53B4, 0x53B8, 0x53AC};
+            int 上次金钱 = 0;
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
             {
                 while (true)
@@ -110,7 +112,7 @@ namespace YuriCheat.ViewModel.Main
                             Thread.Sleep(500);
                             //判断对局状态
                             int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
-                            
+
                             if (currentPlayer > 0)
                             {
 #if 进程排错
@@ -122,6 +124,22 @@ namespace YuriCheat.ViewModel.Main
                                 }
                                 else
                                 {
+                                    int 当前玩家地址;
+
+                                    #region 判断是否用了3000以上的钱
+
+                                    当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
+                                    int 当前金钱 = (int) MemoryControlHelp.ReadValue(当前玩家地址 + 0x30C, typeof(int));
+                                    if (上次金钱 - 当前金钱 > 2000)
+                                    {
+                                        MemoryControlHelp.WriteValue(当前玩家地址 + 0x30C, 当前金钱 + 3000);
+                                    }
+
+                                    上次金钱 = 当前金钱;
+
+                                    #endregion
+
+
                                     #region 对局中:解冻超时空,自动修理建筑
 
                                     if (Info.消除超时空 || Info.自动修理建筑)
@@ -164,7 +182,6 @@ namespace YuriCheat.ViewModel.Main
 
                                     if (Info.瞬间建造)
                                     {
-                                        var 当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                                         for (int i = 0; i < offsets.Length; i++)
                                         {
                                             var 当前建造单位信息 = (int) MemoryControlHelp.ReadValue(当前玩家地址 + offsets[i], typeof(int));
