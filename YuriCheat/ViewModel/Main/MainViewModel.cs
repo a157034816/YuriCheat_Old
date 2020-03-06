@@ -109,7 +109,7 @@ namespace YuriCheat.ViewModel.Main
 
                         while (true)
                         {
-                            Thread.Sleep(500);
+                            Thread.Sleep(200);
                             //判断对局状态
                             int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
 
