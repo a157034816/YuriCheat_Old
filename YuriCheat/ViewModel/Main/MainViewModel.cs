@@ -203,17 +203,11 @@ namespace YuriCheat.ViewModel.Main
                                         int UnitBase = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
                                         
                                         int MouseUnitTargetAddr;
-                                        List<int> MouseUnitList = new List<int>();
 
                                         for (int i = 0; i < UnitCount; i++)
                                         {
-                                            MouseUnitList.Add((int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int)));
-                                        }
-
-                                        for (int i = 0; i < MouseUnitList.Count; i++)
-                                        {
-
-                                            MouseUnitTargetAddr = (int) MemoryControlHelp.ReadValue(MouseUnitList[i] + 0x5A4, typeof(int));
+                                            int unitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
+                                            MouseUnitTargetAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x5A4, typeof(int));
                                             if (MouseUnitTargetAddr != 0)
                                             {
                                                 int TargetUnitClassAddr = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr + 0x6C4, typeof(int));
@@ -223,7 +217,7 @@ namespace YuriCheat.ViewModel.Main
                                                     Asm asm = new Asm();
                                                     asm.Pushad();
                                                     asm.Mov_ESI(MouseUnitTargetAddr);
-                                                    asm.Mov_EBP(MouseUnitList[i]);
+                                                    asm.Mov_EBP(unitAddr);
                                                     int edx = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr, typeof(int));
                                                     asm.Mov_EDX(edx);
                                                     asm.Push_EBP();
