@@ -42,7 +42,6 @@ namespace YuriCheat
     public partial class MainWindow : Window
     {
 #if DEBUG
-
         #region 测试专用变量
 
         byte[] Test_内存1;
@@ -406,6 +405,7 @@ namespace YuriCheat
                     }
 
                     break;
+#if DEBUG
                 case "读取单位类内存":
                     _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
                     unitAddr = (int) MemoryControlHelp.ReadValue(_mouseUnit, typeof(int));
@@ -522,8 +522,10 @@ namespace YuriCheat
                     MessageBox.Show($"{newUnitClass:X8}");
 
                     break;
+#endif
 
                 #endregion
+
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
                     break;
@@ -884,7 +886,7 @@ namespace YuriCheat
                     // menuItem.Click += MenuItem_OnClick;
                     // MI测试.Items.Add(menuItem);
 
-                    if (TestWindow==null)
+                    if (TestWindow == null)
                     {
                         IAddChild addChild;
                         Button button;
@@ -904,14 +906,14 @@ namespace YuriCheat
                         };
                         addChild.AddChild(sp);
                         addChild = sp;
-                    
+
                         button = new Button()
                         {
                             Content = "本局已经出现的所有不可选取单位变为可选",
                         };
                         button.Click += Button_OnClick;
                         addChild.AddChild(button);
-                        
+
                         button = new Button()
                         {
                             Content = "设置该载具可乘载,成员数:20,可对外开火",
@@ -919,7 +921,7 @@ namespace YuriCheat
                         button.Click += Button_OnClick;
                         addChild.AddChild(button);
                     }
-                    
+
                     TestWindow.Show();
 
                     break;
@@ -951,28 +953,28 @@ namespace YuriCheat
                     break;
                 case "设置该载具可乘载,成员数:20,可对外开火":
                     UnitCount = (int) MemoryControlHelp.ReadValue(0x00A8ECC8, typeof(int));
-                     int _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+                    int _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
                     unitAddr = (int) MemoryControlHelp.ReadValue(_mouseUnit, typeof(int));
 
-                    if (UnitCount==0)
+                    if (UnitCount == 0)
                     {
                         MessageBox.Show("请选择一个单位");
-                    }else if (UnitCount >1)
+                    }
+                    else if (UnitCount > 1)
                     {
                         MessageBox.Show("请单选一个单位,请别群选,太多了");
                     }
                     else
                     {
-
                         switch (YuriCheatHelp.CheckUnitType(unitAddr))
                         {
                             case 2: //载具
                             case 3: //飞机
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
-                                MemoryControlHelp.WriteValue(UnitClassAddr+0x3D4,(byte)3);//单位是否可运载
-                                MemoryControlHelp.WriteValue(UnitClassAddr+0x5E0,(byte)20);//单位容量
-                                MemoryControlHelp.WriteValue(UnitClassAddr+0x5E4,(byte)1);//乘客是否可以射击
-                                MemoryControlHelp.WriteValue(UnitClassAddr+0x388,(double)99);//最大体积乘客
+                                MemoryControlHelp.WriteValue(UnitClassAddr + 0x3D4, (byte) 3); //单位是否可运载
+                                MemoryControlHelp.WriteValue(UnitClassAddr + 0x5E0, (byte) 20); //单位容量
+                                MemoryControlHelp.WriteValue(UnitClassAddr + 0x5E4, (byte) 1); //乘客是否可以射击
+                                MemoryControlHelp.WriteValue(UnitClassAddr + 0x388, (double) 99); //最大体积乘客
                                 break;
                             default:
                                 MessageBox.Show("该单位不支持");
