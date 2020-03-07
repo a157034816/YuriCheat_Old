@@ -85,7 +85,7 @@
                 </MenuItem>
                 <MenuItem Header="选项" Tag="选项" Click="MenuItem_OnClick" />
             </MenuItem>
-            <MenuItem Header="测试">
+            <MenuItem Name="MI测试" Header="测试">
                 <MenuItem Tag="测试修改器运行是否正常" Click="MenuItem_OnClick" ToolTip="">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
@@ -94,7 +94,6 @@
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
-                <MenuItem Header="其他1" Tag="其他1" Click="MenuItem_OnClick" />
             </MenuItem>
             <MenuItem Name="MI声明" Header="" IsEnabled="False" />
         </Menu>
@@ -164,7 +163,7 @@
                     </Grid>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="杂项" Margin="0,200,412,61">
+            <GroupBox Header="杂项" Margin="0,200,0,61" HorizontalAlignment="Left" Width="200">
                 <StackPanel>
                     <GroupBox Margin="0,0,-2,-3" Height="112" VerticalAlignment="Top">
                         <GroupBox.Header>
@@ -286,6 +285,7 @@
                             <Button Content="激活超武" Click="Button_OnClick" />
                         </StackPanel>
                     </GroupBox>
+                    <Button Content="开启测试功能" Height="20" Click="Button_OnClick"/>
                     <TextBlock Text="待续..." Margin="0,5,0,0" />
                 </StackPanel>
             </GroupBox>
@@ -348,7 +348,6 @@
                             </StackPanel>
                         </GroupBox>
                     </Grid>
-                    <Button Content="预告-解限!(开启修改器测试功能)" IsEnabled="False" Height="22"/>
                 </StackPanel>
             </GroupBox>
         </Grid>

@@ -11,8 +11,10 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Markup;
 using YuriCheat.Lib;
 using YuriCheat.Lib.CheatHelp;
 using YuriCheat.Lib.CheatHelp.HotKeyHelp;
@@ -23,6 +25,14 @@ using YuriCheat.Model.UnitEdit;
 using YuriCheat.View.Setting;
 using YuriCheat.View.UnitEdit;
 using YuriCheat.ViewModel.Main;
+using Application = System.Windows.Application;
+using Button = System.Windows.Controls.Button;
+using ComboBox = System.Windows.Controls.ComboBox;
+using GroupBox = System.Windows.Controls.GroupBox;
+using MenuItem = System.Windows.Controls.MenuItem;
+using MessageBox = System.Windows.MessageBox;
+using Orientation = System.Windows.Controls.Orientation;
+using TextBox = System.Windows.Controls.TextBox;
 
 namespace YuriCheat
 {
@@ -31,6 +41,19 @@ namespace YuriCheat
     /// </summary>
     public partial class MainWindow : Window
     {
+#if DEBUG
+
+        #region 测试专用变量
+
+        byte[] Test_内存1;
+        byte[] Test_内存2;
+        List<int> Test_不同的偏移 = new List<int>();
+
+        #endregion
+
+#endif
+        private Window TestWindow;
+
         private UnitsCheat Cheat { get; }
 
         public MainViewModel MainViewModel { get; }
@@ -53,33 +76,13 @@ namespace YuriCheat
             CBAircraft.ItemsSource = Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList;
 
             Init();
-
-//            string s = (string) MI声明.Header;
-//            byte[] b = Encoding.Default.GetBytes(s);
-//            StringBuilder sb = new StringBuilder();
-//            sb.Append("byte[] b = new byte[35]{");
-//            sb.Append(b[0].ToString());
-//            for (int i = 1; i < b.Length; i++)
-//            {
-//                sb.Append(",");
-//                sb.Append(b[i].ToString());
-//            }
-//            sb.Append("}");
-//            string s1 = sb.ToString();
             byte[] b = new byte[35]
             {
                 66, 121, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 183, 180,
                 192, 161, 81, 81, 58, 49, 53, 55, 48, 51, 52, 56, 49, 54
             };
-//            byte[] b = new byte[66]
-//            {
-//                215, 247, 213, 223, 58, 183, 197, 198, 168, 206, 222, 201, 249, 187, 185, 186, 220, 179, 244, 32, 32, 32, 32, 188, 248, 211, 218, 195, 187, 211, 208, 186, 220, 186, 195, 181, 216, 189, 187, 193, 247, 198, 189, 204, 168, 44,
-//                206, 210,
-//                197, 170, 193, 203, 184, 246, 200, 186, 58, 57, 54, 55, 56, 56, 53, 52, 49, 53
-//            };
             string s = Encoding.Default.GetString(b);
             MI声明.Header = s;
-            //
         }
 
         private void Init()
@@ -91,6 +94,47 @@ namespace YuriCheat
             }
 
             IniInit();
+
+#if DEBUG
+            /*
+                <MenuItem Header="读取单位类内存" Tag="读取单位类内存" Click="MenuItem_OnClick" />
+                <MenuItem Header="再次读取并校对单位类内存" Tag="再次读取并校对单位类内存" Click="MenuItem_OnClick" />
+                <MenuItem Header="导出校对结果" Tag="导出校对结果" Click="MenuItem_OnClick" />
+                <MenuItem Header="用保存的单位类(内存1)替换当前单位类" Tag="用保存的单位类替换当前单位类" Click="MenuItem_OnClick" />
+             */
+            MenuItem menuItem;
+            menuItem = new MenuItem()
+            {
+                Header = "读取单位类内存",
+                Tag = "读取单位类内存",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+
+            menuItem = new MenuItem()
+            {
+                Header = "再次读取并校对单位类内存",
+                Tag = "再次读取并校对单位类内存",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+
+            menuItem = new MenuItem()
+            {
+                Header = "导出校对结果",
+                Tag = "导出校对结果",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+
+            menuItem = new MenuItem()
+            {
+                Header = "用保存的单位类(内存1)替换当前单位类",
+                Tag = "用保存的单位类替换当前单位类",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+#endif
         }
 
         private void IniInit()
@@ -226,6 +270,10 @@ namespace YuriCheat
             MenuItem MI = sender as MenuItem;
             int UnitBase;
             int UnitAddr;
+            int i;
+            int unitAddr;
+            int _mouseUnit;
+            int unitClassAddr;
             switch (MI.Tag)
             {
                 case "启动":
@@ -262,8 +310,11 @@ namespace YuriCheat
                     }
 
                     break;
+
+                #region 其他
+
                 case "获取当前单位ini的ID":
-                    int UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
+                    int UnitCount = (int) MemoryControlHelp.ReadValue(0x00A8ECC8, typeof(int));
                     UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
                     if (UnitCount == 1)
@@ -298,17 +349,6 @@ namespace YuriCheat
 
                                 break;
                             case 2: //载具
-                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                                foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
-                                {
-                                    if (addr == model.Address)
-                                    {
-                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
-                                        break;
-                                    }
-                                }
-
-                                break;
                             case 3: //飞机
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
@@ -342,8 +382,13 @@ namespace YuriCheat
                 case "选项":
                     Global.SettingWindow.Show();
                     break;
+
+                #endregion
+
+                #region 测试
+
                 case "测试修改器运行是否正常":
-                    int i = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
+                    i = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
                     if (MainViewModel.Info.GameIsRun)
                     {
                         if (i == 0)
@@ -361,23 +406,124 @@ namespace YuriCheat
                     }
 
                     break;
-                case "其他1":
+                case "读取单位类内存":
+                    _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+                    unitAddr = (int) MemoryControlHelp.ReadValue(_mouseUnit, typeof(int));
 
-//                    #region DEBUG
-//
-//                    //复制一个单位,测试
-//                    UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
-//                    byte[] bytes = MemoryControlHelp.ReadBytes(UnitBase, 0x6EC);
-//                    var newUnitBase = MemoryControlHelp.AllocAndWriteMemory(bytes);
-//                    int UnitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
-//                    int UnitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
-//
-//                    MemoryControlHelp.WriteValue(UnitsGroup + UnitsLength * 4, newUnitBase);
-//                    MemoryControlHelp.WriteValue(0x00A8EC88, UnitsLength + 1);
-//
-//                    #endregion
+                    switch (YuriCheatHelp.CheckUnitType(unitAddr))
+                    {
+                        case 0: //建筑
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));
+                            Test_内存1 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x1800);
+                            break;
+                        case 1: //步兵
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C0, typeof(int));
+                            Test_内存1 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x0F08);
+                            break;
+                        case 2: //载具
+                        case 3: //飞机
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
+                            Test_内存1 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x0F08);
+                            break;
+                    }
 
                     break;
+                case "再次读取并校对单位类内存":
+                    _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+                    unitAddr = (int) MemoryControlHelp.ReadValue(_mouseUnit, typeof(int));
+
+                    switch (YuriCheatHelp.CheckUnitType(unitAddr))
+                    {
+                        case 0: //建筑
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));
+                            Test_内存2 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x1800);
+                            break;
+                        case 1: //步兵
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C0, typeof(int));
+                            Test_内存2 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x0F08);
+                            break;
+                        case 2: //载具
+                        case 3: //飞机
+                            unitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
+                            Test_内存2 = MemoryControlHelp.ReadBytes(unitClassAddr, 0x0F08);
+                            break;
+                    }
+
+                    if (Test_内存2 == null)
+                    {
+                        return;
+                    }
+
+                    if (Test_内存1.Length != Test_内存2.Length)
+                    {
+                        MessageBox.Show("单位应该不是同一个");
+                    }
+                    else
+                    {
+                        for (i = 0; i < Test_内存1.Length; i++)
+                        {
+                            if (Test_内存1[i] != Test_内存2[i])
+                            {
+                                if (!Test_不同的偏移.Contains(i))
+                                {
+                                    Test_不同的偏移.Add(i);
+                                }
+                            }
+                        }
+
+                        Test_不同的偏移.Sort();
+                    }
+
+
+                    break;
+                case "导出校对结果":
+                    FileStream fs = File.Open("./Debug.log", FileMode.Create);
+
+                    for (i = 0; i < Test_不同的偏移.Count; i++)
+                    {
+                        byte[] bytes = Encoding.Default.GetBytes($@"0x{Test_不同的偏移[i]:X},
+");
+                        fs.Write(bytes, 0, bytes.Length);
+                    }
+
+                    fs.Close();
+                    MessageBox.Show("导出成功");
+                    break;
+                case "用保存的单位类替换当前单位类":
+                    List<int> 跳过的偏移 = new List<int>()
+                    {
+                        0x62, 0xAE, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8, 0xB9, 0xBA, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0x244, 0x245, 0x246, 0x247, 0x248, 0x24C, 0x254, 0x255,
+                        0x256, 0x257, 0x258, 0x259, 0x25A, 0x25B, 0x25C, 0x260, 0x261, 0x268, 0x269, 0x26A, 0x26B, 0x26C, 0x26D, 0x26E, 0x26F, 0x270, 0x274, 0x27C, 0x27D, 0x27E, 0x27F, 0x280, 0x281, 0x282, 0x283, 0x284, 0x288, 0x289, 0x290,
+                        0x291, 0x292, 0x293, 0x2FC, 0x2FD, 0x2FE, 0x2FF, 0x418, 0x419, 0x41A, 0x41B, 0x46C, 0x46D, 0x46E, 0x46F, 0x488, 0x489, 0x48A, 0x48B, 0x4F8, 0x4F9, 0x4FA, 0x4FB, 0x514, 0x515, 0x516, 0x517, 0x6F2, 0x730, 0x731, 0x732,
+                        0x733, 0x748, 0x749, 0x77C, 0x77D, 0x77E, 0x77F, 0x8D1, 0x8D2, 0x8D3, 0x8EC, 0x8ED, 0x8EE, 0x8EF, 0x909, 0x90A, 0x90B, 0x924, 0x925, 0x926, 0x927, 0xA95, 0xA96,
+                        0xA97, 0xAB0, 0xAB1, 0xAB2, 0xAB3, 0xACC, 0xACD, 0xACE, 0xACF, 0xAE8, 0xAE9, 0xAEA, 0xAEB, 0xB04, 0xB05, 0xB06, 0xB07, 0xB20, 0xB21, 0xB22, 0xB23, 0xCD6, 0xCD7, 0xE80, 0xE81, 0xE82, 0xE83, 0xE85, 0xE98, 0xEAC, 0xEAD,
+                        0xEAE, 0xEAF, 0xEB0, 0xEB1, 0xEB2, 0xECA, 0xECB, 0xECC, 0xECD, 0xECE, 0xECF, 0xEE8, 0xEE9, 0xEEA, 0xEEC, 0xEED, 0xEEE, 0xEEF, 0xEF0, 0xEF1, 0xEF2, 0xEF3, 0xEF4, 0xEF5, 0xEF6, 0xEF7, 0xEF8, 0xEF9, 0xEFA, 0xEFB, 0xEFC,
+                        0xEFD, 0xEFE, 0xEFF, 0xF00, 0xF01, 0xF02
+                    };
+                    int unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00A83CE4, typeof(int)); //载具
+                    UnitAddr = (int) MemoryControlHelp.ReadValue(unitGroupAddr, typeof(int));
+                    byte[] UnitBytes = MemoryControlHelp.ReadBytes(UnitAddr, 0x0F08);
+                    byte[] newUnit = new byte[0x0F08];
+
+                    for (i = 0; i < newUnit.Length; i++)
+                    {
+                        if (跳过的偏移.Contains(i))
+                        {
+                            newUnit[i] = UnitBytes[i];
+                        }
+                        else
+                        {
+                            newUnit[i] = Test_内存1[i];
+                        }
+                    }
+
+                    int newUnitClass = MemoryControlHelp.AllocAndWriteMemory(Test_内存1);
+
+                    MessageBox.Show($"{newUnitClass:X8}");
+
+                    break;
+
+                #endregion
                 default:
                     MessageBox.Show("暂时还没有此功能,可能是作者忘记了,可以提醒一下哦");
                     break;
@@ -394,6 +540,8 @@ namespace YuriCheat
             int UnitCount;
             int UnitBase;
             int UnitAddr;
+            int i;
+            int UnitClassAddr = 0;
             switch (args[0])
             {
                 case "消除黑幕":
@@ -447,16 +595,16 @@ namespace YuriCheat
                     switch (CB_单位类型.SelectedIndex)
                     {
                         case 0:
-                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683C6C, typeof(int));
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00A83C6C, typeof(int));
                             break;
                         case 1:
-                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68E34C, typeof(int));
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00A8E34C, typeof(int));
                             break;
                         case 2:
-                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x683CE4, typeof(int));
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00A83CE4, typeof(int));
                             break;
                         case 3:
-                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68B21C, typeof(int));
+                            unitGroupAddr = (int) MemoryControlHelp.ReadValue(0x00A8B21C, typeof(int));
                             break;
                     }
 
@@ -484,7 +632,7 @@ namespace YuriCheat
 
                             List<byte> unit_bytes = new List<byte>();
 
-                            for (int i = 0; i < MainViewModel.Info.召唤数量; i++)
+                            for (i = 0; i < MainViewModel.Info.召唤数量; i++)
                             {
                                 unit_bytes.AddRange(BitConverter.GetBytes(unitAddr));
                             }
@@ -514,10 +662,10 @@ namespace YuriCheat
                     UnitCount = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECC8, typeof(int));
                     UnitBase = (int) MemoryControlHelp.ReadValue(0x00400000 + 0x68ECBC, typeof(int));
 
-                    for (int i = 0; i < UnitCount; i++)
+                    for (i = 0; i < UnitCount; i++)
                     {
                         UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
-                        int UnitClassAddr = 0;
+                        UnitClassAddr = 0;
 
                         switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                         {
@@ -528,8 +676,6 @@ namespace YuriCheat
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C0, typeof(int));
                                 break;
                             case 2: //载具
-                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
-                                break;
                             case 3: //飞机
                                 UnitClassAddr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 break;
@@ -591,7 +737,7 @@ namespace YuriCheat
                     {
                         case "等级":
 
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 switch (Cheat.Level)
@@ -612,7 +758,7 @@ namespace YuriCheat
                         case "占为己有":
                             int PlayerAddr;
                             PlayerAddr = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 /*
@@ -643,7 +789,7 @@ namespace YuriCheat
 
                             break;
                         case "攻击倍数":
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 MemoryControlHelp.WriteValue(UnitAddr + 0x160, Cheat.Attack);
@@ -651,7 +797,7 @@ namespace YuriCheat
 
                             break;
                         case "防御倍数":
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 MemoryControlHelp.WriteValue(UnitAddr + 0x158, Cheat.Armor);
@@ -660,7 +806,7 @@ namespace YuriCheat
 
                             break;
                         case "速度倍数":
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
                                 MemoryControlHelp.WriteValue(UnitAddr + 0x580, Cheat.Speed);
@@ -670,11 +816,10 @@ namespace YuriCheat
                         case "改变单位":
 
                             //正式开始
-                            for (int i = 0; i < UnitCount; i++)
+                            for (i = 0; i < UnitCount; i++)
                             {
                                 UnitAddr = (int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int));
 
-                                int UnitClassAddr = 0;
                                 int UnitMaxHP;
                                 switch (YuriCheatHelp.CheckUnitType(UnitAddr))
                                 {
@@ -717,6 +862,122 @@ namespace YuriCheat
                             }
 
                             break;
+                    }
+
+                    break;
+                case "开启测试功能":
+                    // MenuItem menuItem;
+                    //
+                    // menuItem = new MenuItem()
+                    // {
+                    //     Header = "本局已经出现的所有不可选取单位变为可选",
+                    //     Tag = "本局已经出现的所有不可选取单位变为可选",
+                    // };
+                    // menuItem.Click += MenuItem_OnClick;
+                    // MI测试.Items.Add(menuItem);
+                    //
+                    // menuItem = new MenuItem()
+                    // {
+                    //     Header = "本局已经出现的所有不可选取单位变为可选",
+                    //     Tag = "本局已经出现的所有不可选取单位变为可选",
+                    // };
+                    // menuItem.Click += MenuItem_OnClick;
+                    // MI测试.Items.Add(menuItem);
+
+                    if (TestWindow==null)
+                    {
+                        IAddChild addChild;
+                        Button button;
+                        TestWindow = new Window()
+                        {
+                            Title = "测试功能汇总",
+                            Width = 300,
+                            Height = 300,
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                        };
+                        TestWindow.Closing += Window_OnClosing;
+                        addChild = TestWindow;
+
+                        StackPanel sp = new StackPanel()
+                        {
+                            Orientation = Orientation.Vertical,
+                        };
+                        addChild.AddChild(sp);
+                        addChild = sp;
+                    
+                        button = new Button()
+                        {
+                            Content = "本局已经出现的所有不可选取单位变为可选",
+                        };
+                        button.Click += Button_OnClick;
+                        addChild.AddChild(button);
+                        
+                        button = new Button()
+                        {
+                            Content = "设置该载具可乘载,成员数:20,可对外开火",
+                        };
+                        button.Click += Button_OnClick;
+                        addChild.AddChild(button);
+                    }
+                    
+                    TestWindow.Show();
+
+                    break;
+
+                case "本局已经出现的所有不可选取单位变为可选":
+                    int unitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
+                    int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
+                    for (i = 0; i < unitsLength; i++)
+                    {
+                        unitAddr = (int) MemoryControlHelp.ReadValue(unitsGroup + i * 4, typeof(int));
+
+                        switch (YuriCheatHelp.CheckUnitType(unitAddr))
+                        {
+                            case 0: //建筑
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));
+                                break;
+                            case 1: //步兵
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C0, typeof(int));
+                                break;
+                            case 2: //载具
+                            case 3: //飞机
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
+                                break;
+                        }
+
+                        MemoryControlHelp.WriteValue(UnitClassAddr + 0x230, (byte) 1);
+                    }
+
+                    break;
+                case "设置该载具可乘载,成员数:20,可对外开火":
+                    UnitCount = (int) MemoryControlHelp.ReadValue(0x00A8ECC8, typeof(int));
+                     int _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+                    unitAddr = (int) MemoryControlHelp.ReadValue(_mouseUnit, typeof(int));
+
+                    if (UnitCount==0)
+                    {
+                        MessageBox.Show("请选择一个单位");
+                    }else if (UnitCount >1)
+                    {
+                        MessageBox.Show("请单选一个单位,请别群选,太多了");
+                    }
+                    else
+                    {
+
+                        switch (YuriCheatHelp.CheckUnitType(unitAddr))
+                        {
+                            case 2: //载具
+                            case 3: //飞机
+                                UnitClassAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
+                                MemoryControlHelp.WriteValue(UnitClassAddr+0x3D4,(byte)3);//单位是否可运载
+                                MemoryControlHelp.WriteValue(UnitClassAddr+0x5E0,(byte)20);//单位容量
+                                MemoryControlHelp.WriteValue(UnitClassAddr+0x5E4,(byte)1);//乘客是否可以射击
+                                MemoryControlHelp.WriteValue(UnitClassAddr+0x388,(double)99);//最大体积乘客
+                                break;
+                            default:
+                                MessageBox.Show("该单位不支持");
+                                break;
+                        }
                     }
 
                     break;
@@ -796,6 +1057,18 @@ namespace YuriCheat
         {
             Button btn = sender as Button;
             Button_OnClickEx((string) btn.Content, (string) btn.Tag);
+        }
+
+        /// <summary>
+        /// 关闭实际是隐藏
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Window_OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Window win = (Window) sender;
+            e.Cancel = true;
+            win.Visibility = Visibility.Hidden;
         }
 
         private void MainWindow_OnClosed(object sender, EventArgs e)
@@ -881,6 +1154,7 @@ namespace YuriCheat
                     }
                 }
             }
+
             sr.Close();
 
             string[] strings = read.Split(',');

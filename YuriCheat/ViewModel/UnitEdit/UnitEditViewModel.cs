@@ -9,9 +9,21 @@ namespace YuriCheat.ViewModel.UnitEdit
     /// </summary>
     public class UnitEditViewModel
     {
+        /// <summary>
+        /// 建筑
+        /// </summary>
         public BuildingViewModel Building { get; }
+        /// <summary>
+        /// 步兵
+        /// </summary>
         public InfantryViewModel Infantry { get; }
+        /// <summary>
+        /// 载具
+        /// </summary>
         public VehicleViewModel Vehicle { get; }
+        /// <summary>
+        /// 飞行器
+        /// </summary>
         public AircraftViewModel Aircraft { get; }
 //        public WarheadViewModel Warhead { get; }
 

@@ -92,10 +92,10 @@ namespace YuriCheat.Lib.CheatHelp
             }
 
             AllocList.Clear();
-            if (CurrentProcess != null)
-            {
-                CloseHandle(CurrentProcess);
-            }
+            // if (CurrentProcess != null)
+            // {
+            //     CloseHandle(CurrentProcess);
+            // }
         }
 
         public static bool OpenProcess(string processName)

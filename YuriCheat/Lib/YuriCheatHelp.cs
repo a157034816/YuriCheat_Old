@@ -16,9 +16,9 @@ namespace YuriCheat.Lib
 
         public static int CheckUnitType(int unitAddr)
         {
-            int buildingAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));
-            int infantryAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C0, typeof(int));
-            int vehicleAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));
+            int buildingAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x520, typeof(int));//建筑
+            int infantryAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C0, typeof(int));//步兵
+            int vehicleAddr = (int) MemoryControlHelp.ReadValue(unitAddr + 0x6C4, typeof(int));//载具
 
             if (buildingAddr != 0 && buildingAddr != -1) //建筑
             {
