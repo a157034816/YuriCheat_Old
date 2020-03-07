@@ -294,7 +294,7 @@
                         </StackPanel>
                     </GroupBox>
                     <Button Content="开启测试功能" Height="20" Click="Button_OnClick"/>
-                    <TextBlock Text="待续..." Margin="0,5,0,0" />
+                    <!-- <TextBlock Text="待续..." Margin="0,5,0,0" /> -->
                 </StackPanel>
             </GroupBox>
             <GroupBox Header="单位修改" Width="200" HorizontalAlignment="Left" Margin="405,35,0,61">
