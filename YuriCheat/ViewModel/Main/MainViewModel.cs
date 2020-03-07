@@ -49,6 +49,7 @@ namespace YuriCheat.ViewModel.Main
 #endif
                             foreach (Process p in Process.GetProcessesByName(Global.SettingWindow.General.GameName))
                             {
+                                Info.Pid = p.Id;
                                 try
                                 {
 #if 进程排错
@@ -109,7 +110,7 @@ namespace YuriCheat.ViewModel.Main
 
                         while (true)
                         {
-                            Thread.Sleep(200);
+                            Thread.Sleep(100);
                             //判断对局状态
                             int currentPlayer = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
 
@@ -193,6 +194,88 @@ namespace YuriCheat.ViewModel.Main
                                                     MemoryControlHelp.WriteValue(当前建造单位信息 + 0x24, 53);
                                                 }
                                             }
+                                        }
+                                    }
+
+                                    if (Info.远程装载)
+                                    {
+                                        int UnitCount = (int) MemoryControlHelp.ReadValue(0x00A8ECC8, typeof(int));
+                                        int UnitBase = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+                                        
+                                        int MouseUnitTargetAddr;
+                                        List<int> MouseUnitList = new List<int>();
+
+                                        for (int i = 0; i < UnitCount; i++)
+                                        {
+                                            MouseUnitList.Add((int) MemoryControlHelp.ReadValue(UnitBase + i * 4, typeof(int)));
+                                        }
+
+                                        for (int i = 0; i < MouseUnitList.Count; i++)
+                                        {
+
+                                            MouseUnitTargetAddr = (int) MemoryControlHelp.ReadValue(MouseUnitList[i] + 0x5A4, typeof(int));
+                                            if (MouseUnitTargetAddr != 0)
+                                            {
+                                                int TargetUnitClassAddr = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr + 0x6C4, typeof(int));
+                                                int 是否可以运载 = (int) MemoryControlHelp.ReadValue(TargetUnitClassAddr + 0x3D4, typeof(int));//是否可以运载
+                                                if (是否可以运载 == 3)
+                                                {
+                                                    Asm asm = new Asm();
+                                                    asm.Pushad();
+                                                    asm.Mov_ESI(MouseUnitTargetAddr);
+                                                    asm.Mov_EBP(MouseUnitList[i]);
+                                                    int edx = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr, typeof(int));
+                                                    asm.Mov_EDX(edx);
+                                                    asm.Push_EBP();
+                                                    asm.Mov_ECX(MouseUnitTargetAddr);
+                                                    int eax = (int) MemoryControlHelp.ReadValue(edx + 0x394, typeof(int));
+                                                    asm.Mov_EAX(eax);
+                                                    asm.Call_EAX();
+                                                    asm.Popad();
+                                                    asm.Ret();
+                                                    asm.RunAsm(Info.Pid);
+                                                }
+                                            }
+                                            
+                                            
+                                            // if (MouseUnitTargetAddr != 0)
+                                            // {
+                                            //     int unitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
+                                            //     int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
+                                            //     for (int j = 0; j < unitsLength; j++)
+                                            //     {
+                                            //         var unitAddrInGroup = (int) MemoryControlHelp.ReadValue(unitsGroup + j * 4, typeof(int));
+                                            //         //判断此单位是不是鼠标单位的目标单位
+                                            //         if (unitAddrInGroup == MouseUnitTargetAddr)
+                                            //         {
+                                            //             /*
+                                            //                 容纳东西的单位	单位1
+                                            //                 被塞进去的单位	单位2
+                                            //                 mov esi,单位1
+                                            //                 mov ebp,单位2
+                                            //                 mov edx,[esi]
+                                            //                 push ebp
+                                            //                 mov ecx,esi
+                                            //                 call [edx+394]
+                                            //              */
+                                            //             Asm asm = new Asm();
+                                            //             asm.Pushad();
+                                            //             asm.Mov_ESI(MouseUnitTargetAddr);
+                                            //             asm.Mov_EBP(UnitAddrInMouse);
+                                            //             int edx = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr, typeof(int));
+                                            //             asm.Mov_EDX(edx);
+                                            //             asm.Push_EBP();
+                                            //             asm.Mov_ECX(MouseUnitTargetAddr);
+                                            //             int eax = (int) MemoryControlHelp.ReadValue(edx + 0x394, typeof(int));
+                                            //             asm.Mov_EAX(eax);
+                                            //             asm.Call_EAX();
+                                            //             asm.Popad();
+                                            //             asm.Ret();
+                                            //             asm.RunAsm(Info.Pid);
+                                            //             break;
+                                            //         }
+                                            //     }
+                                            // }
                                         }
                                     }
                                 }

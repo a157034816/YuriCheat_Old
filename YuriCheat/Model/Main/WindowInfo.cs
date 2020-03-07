@@ -16,6 +16,7 @@ namespace YuriCheat.Model.Main
 {
     public sealed class WindowInfo : INotifyPropertyChanged
     {
+        public int Pid;
         private bool _gameIsRun;
 
         public bool GameIsRun
@@ -38,6 +39,7 @@ namespace YuriCheat.Model.Main
                     瞬间建造 = false;
                     消除超时空 = false;
                     自动修理建筑 = false;
+                    远程装载 = false;
                 }
 
                 OnPropertyChanged("GameIsRun");
@@ -455,6 +457,27 @@ namespace YuriCheat.Model.Main
                 }
 
                 OnPropertyChanged("瞬间建造");
+            }
+        }
+
+        private bool _远程装载;
+
+        public bool 远程装载
+        {
+            get { return _远程装载; }
+            set
+            {
+                _远程装载 = value;
+                if (value)
+                {
+                    Global.DisplayMessage("瞬间建造-已开启");
+                }
+                else
+                {
+                    Global.DisplayMessage("瞬间建造-已关闭");
+                }
+
+                OnPropertyChanged("远程装载");
             }
         }
 

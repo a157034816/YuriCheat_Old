@@ -268,6 +268,14 @@
                             </StackPanel>
                         </CheckBox.Content>
                     </CheckBox>
+                    <CheckBox Margin="0,5,0,0" IsChecked="{Binding Path=Info.远程装载}">
+                        <CheckBox.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="远程装载" />
+                                <TextBlock Text="( ? )" ToolTip="将单位远程装进载具,再也不用大老远赶来了(如果装载中途取消选择,远程装载会中断)" Foreground="Yellow" />
+                            </StackPanel>
+                        </CheckBox.Content>
+                    </CheckBox>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <Button Content="消除黑幕" Width="70" HorizontalAlignment="Left" Tag="消除黑幕" Click="Button_OnClick" />
                         <TextBlock Text="( ? )" ToolTip="这个只有自己有效,联机不知道可以用不=.=我没试过" Foreground="Yellow" />

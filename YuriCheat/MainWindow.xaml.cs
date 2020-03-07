@@ -117,6 +117,21 @@ namespace YuriCheat
             };
             menuItem.Click += MenuItem_OnClick;
             MI测试.Items.Add(menuItem);
+            menuItem = new MenuItem()
+            {
+                Header = "读取单位内存",
+                Tag = "读取单位内存",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+
+            menuItem = new MenuItem()
+            {
+                Header = "再次读取并校对单位内存",
+                Tag = "再次读取并校对单位内存",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
 
             menuItem = new MenuItem()
             {
@@ -130,6 +145,14 @@ namespace YuriCheat
             {
                 Header = "用保存的单位类(内存1)替换当前单位类",
                 Tag = "用保存的单位类替换当前单位类",
+            };
+            menuItem.Click += MenuItem_OnClick;
+            MI测试.Items.Add(menuItem);
+
+            menuItem = new MenuItem()
+            {
+                Header = "瞬间装载",
+                Tag = "瞬间装载",
             };
             menuItem.Click += MenuItem_OnClick;
             MI测试.Items.Add(menuItem);
@@ -476,6 +499,44 @@ namespace YuriCheat
 
 
                     break;
+                case "读取单位内存":
+                    _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+
+                    Test_内存1 = MemoryControlHelp.ReadBytes(_mouseUnit, 0x0A18);
+
+                    break;
+                case "再次读取并校对单位内存":
+                    _mouseUnit = (int) MemoryControlHelp.ReadValue(0x00A8ECBC, typeof(int));
+
+                    Test_内存2 = MemoryControlHelp.ReadBytes(_mouseUnit, 0x0A18);
+
+                    if (Test_内存2 == null)
+                    {
+                        return;
+                    }
+
+                    if (Test_内存1.Length != Test_内存2.Length)
+                    {
+                        MessageBox.Show("单位应该不是同一个");
+                    }
+                    else
+                    {
+                        for (i = 0; i < Test_内存1.Length; i++)
+                        {
+                            if (Test_内存1[i] != Test_内存2[i])
+                            {
+                                if (!Test_不同的偏移.Contains(i))
+                                {
+                                    Test_不同的偏移.Add(i);
+                                }
+                            }
+                        }
+
+                        Test_不同的偏移.Sort();
+                    }
+
+
+                    break;
                 case "导出校对结果":
                     FileStream fs = File.Open("./Debug.log", FileMode.Create);
 
@@ -522,6 +583,23 @@ namespace YuriCheat
                     MessageBox.Show($"{newUnitClass:X8}");
 
                     break;
+                case "瞬间装载":
+                    
+                    Asm asm = new Asm();
+                    asm.Pushad();
+                    asm.Mov_ESI(0x165ADE48);
+                    asm.Mov_EBP(0x165AE740);
+                    int edx = (int) MemoryControlHelp.ReadValue(0x165ADE48, typeof(int));
+                    asm.Mov_EDX(edx);
+                    asm.Push_EBP();    
+                    asm.Mov_ECX(0x165ADE48);
+                    int eax = (int) MemoryControlHelp.ReadValue(edx + 0x394, typeof(int));
+                    asm.Mov_EAX(eax);
+                    asm.Call_EAX();
+                    asm.Popad();
+                    asm.Ret();
+                    asm.RunAsm(MainViewModel.Info.Pid);
+                    break;
 #endif
 
                 #endregion
@@ -560,7 +638,7 @@ namespace YuriCheat
                     asm.Pop_EBX();
                     asm.Popad();
                     asm.Ret();
-                    asm.RunAsm(ProcessHelp.GetPidByProcessName(Global.SettingWindow.General.GameName));
+                    asm.RunAsm(MainViewModel.Info.Pid);
 
                     Global.DisplayMessage("黑幕已经清除");
                     return;
