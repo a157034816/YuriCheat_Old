@@ -371,6 +371,17 @@ namespace YuriCheat
 
                                 break;
                             case 2: //载具
+                                addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
+                                foreach (VehicleModel model in Global.UnitClassEditWindow.UnitEdit.Vehicle.UnitSysList)
+                                {
+                                    if (addr == model.Address)
+                                    {
+                                        Global.DisplayMessage($"单位ID:{model.Id},名称:{model.Name},中文:{model.名称}");
+                                        break;
+                                    }
+                                }
+
+                                break;
                             case 3: //飞机
                                 addr = (int) MemoryControlHelp.ReadValue(UnitAddr + 0x6C4, typeof(int));
                                 foreach (AircraftModel model in Global.UnitClassEditWindow.UnitEdit.Aircraft.UnitSysList)
