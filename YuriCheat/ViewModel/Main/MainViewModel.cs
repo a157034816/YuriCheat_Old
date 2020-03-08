@@ -28,11 +28,8 @@ namespace YuriCheat.ViewModel.Main
 
         private void Init()
         {
-            byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
-            byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
             int[] offsets = {0x53BC, 0x53CC, 0x53B0, 0x53B4, 0x53B8, 0x53AC};
             int 上次金钱 = 0;
-            int 上次超武指针 = -1;
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
             {
                 while (true)
@@ -131,29 +128,6 @@ namespace YuriCheat.ViewModel.Main
                                     int 当前玩家地址;
 
                                     #region 召唤相关
-                                    
-                                    //判断是否是不同的超武指针
-                                    int 当前超武指针 = (int) MemoryControlHelp.ReadValue(0x008809A0, typeof(int));
-                                    if (上次超武指针>0 && 上次超武指针 != 当前超武指针)
-                                    {
-                                        //还原游戏系统的召唤列表
-                                        //还原代码
-                                        Thread.Sleep(5000);
-                                        int TrajectoryHelper_GetObstacle = Info.TrajectoryHelper_GetObstacle;
-                                        int addr;
-                                        if (Info.IsRN)
-                                        {
-                                            addr = TrajectoryHelper_GetObstacle + 0x7488;
-                                            MemoryControlHelp.WriteBytes(addr, RN7488);
-                                        }
-                                        else
-                                        {
-                                            addr = TrajectoryHelper_GetObstacle + 0x72A7;
-                                            MemoryControlHelp.WriteBytes(addr, Ares72A7);
-                                        }
-                                    }
-                                    上次超武指针 = (int) MemoryControlHelp.ReadValue(0x008809A0, typeof(int));
-
 
                                     //判断是否用了3000以上的钱
                                     当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
@@ -257,46 +231,6 @@ namespace YuriCheat.ViewModel.Main
                                                     asm.RunAsm(Info.Pid);
                                                 }
                                             }
-                                            
-                                            
-                                            // if (MouseUnitTargetAddr != 0)
-                                            // {
-                                            //     int unitsLength = (int) MemoryControlHelp.ReadValue(0x00A8EC88, typeof(int));
-                                            //     int unitsGroup = (int) MemoryControlHelp.ReadValue(0x00A8EC7C, typeof(int));
-                                            //     for (int j = 0; j < unitsLength; j++)
-                                            //     {
-                                            //         var unitAddrInGroup = (int) MemoryControlHelp.ReadValue(unitsGroup + j * 4, typeof(int));
-                                            //         //判断此单位是不是鼠标单位的目标单位
-                                            //         if (unitAddrInGroup == MouseUnitTargetAddr)
-                                            //         {
-                                            //             /*
-                                            //                 容纳东西的单位	单位1
-                                            //                 被塞进去的单位	单位2
-                                            //                 mov esi,单位1
-                                            //                 mov ebp,单位2
-                                            //                 mov edx,[esi]
-                                            //                 push ebp
-                                            //                 mov ecx,esi
-                                            //                 call [edx+394]
-                                            //              */
-                                            //             Asm asm = new Asm();
-                                            //             asm.Pushad();
-                                            //             asm.Mov_ESI(MouseUnitTargetAddr);
-                                            //             asm.Mov_EBP(UnitAddrInMouse);
-                                            //             int edx = (int) MemoryControlHelp.ReadValue(MouseUnitTargetAddr, typeof(int));
-                                            //             asm.Mov_EDX(edx);
-                                            //             asm.Push_EBP();
-                                            //             asm.Mov_ECX(MouseUnitTargetAddr);
-                                            //             int eax = (int) MemoryControlHelp.ReadValue(edx + 0x394, typeof(int));
-                                            //             asm.Mov_EAX(eax);
-                                            //             asm.Call_EAX();
-                                            //             asm.Popad();
-                                            //             asm.Ret();
-                                            //             asm.RunAsm(Info.Pid);
-                                            //             break;
-                                            //         }
-                                            //     }
-                                            // }
                                         }
                                     }
                                 }
@@ -327,6 +261,40 @@ namespace YuriCheat.ViewModel.Main
             }));
 
             _checkGameProcessThread.Start();
+            
+            
+            byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
+            byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
+            int 上次超武指针 = -1;
+            Thread thread = new Thread(() =>
+            {
+                while (true)
+                {
+                    Thread.Sleep(100);
+                    //判断是否是不同的超武指针
+                    int 当前超武指针 = (int) MemoryControlHelp.ReadValue(0x008809A0, typeof(int));
+                    if (上次超武指针>0 && 上次超武指针 != 当前超武指针)
+                    {
+                        //还原游戏系统的召唤列表
+                        //还原代码
+                        Thread.Sleep(1000);
+                        int TrajectoryHelper_GetObstacle = Info.TrajectoryHelper_GetObstacle;
+                        int addr;
+                        if (Info.IsRN)
+                        {
+                            addr = TrajectoryHelper_GetObstacle + 0x7488;
+                            MemoryControlHelp.WriteBytes(addr, RN7488);
+                        }
+                        else
+                        {
+                            addr = TrajectoryHelper_GetObstacle + 0x72A7;
+                            MemoryControlHelp.WriteBytes(addr, Ares72A7);
+                        }
+                    }
+                    上次超武指针 = 当前超武指针;
+                }
+            });
+            thread.Start();
         }
 
         public void Free()
