@@ -28,8 +28,11 @@ namespace YuriCheat.ViewModel.Main
 
         private void Init()
         {
+            byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
+            byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
             int[] offsets = {0x53BC, 0x53CC, 0x53B0, 0x53B4, 0x53B8, 0x53AC};
             int 上次金钱 = 0;
+            int 上次超武指针 = -1;
             _checkGameProcessThread = new Thread(new ThreadStart(delegate
             {
                 while (true)
@@ -127,8 +130,32 @@ namespace YuriCheat.ViewModel.Main
                                 {
                                     int 当前玩家地址;
 
-                                    #region 判断是否用了3000以上的钱
+                                    #region 召唤相关
+                                    
+                                    //判断是否是不同的超武指针
+                                    int 当前超武指针 = (int) MemoryControlHelp.ReadValue(0x008809A0, typeof(int));
+                                    if (上次超武指针>0 && 上次超武指针 != 当前超武指针)
+                                    {
+                                        //还原游戏系统的召唤列表
+                                        //还原代码
+                                        Thread.Sleep(5000);
+                                        int TrajectoryHelper_GetObstacle = Info.TrajectoryHelper_GetObstacle;
+                                        int addr;
+                                        if (Info.IsRN)
+                                        {
+                                            addr = TrajectoryHelper_GetObstacle + 0x7488;
+                                            MemoryControlHelp.WriteBytes(addr, RN7488);
+                                        }
+                                        else
+                                        {
+                                            addr = TrajectoryHelper_GetObstacle + 0x72A7;
+                                            MemoryControlHelp.WriteBytes(addr, Ares72A7);
+                                        }
+                                    }
+                                    上次超武指针 = (int) MemoryControlHelp.ReadValue(0x008809A0, typeof(int));
 
+
+                                    //判断是否用了3000以上的钱
                                     当前玩家地址 = (int) MemoryControlHelp.ReadValue(0x00A83D4C, typeof(int));
                                     int 当前金钱 = (int) MemoryControlHelp.ReadValue(当前玩家地址 + 0x30C, typeof(int));
                                     if (上次金钱 - 当前金钱 > 2000)

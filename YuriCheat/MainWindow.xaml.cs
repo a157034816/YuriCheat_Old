@@ -1067,10 +1067,6 @@ namespace YuriCheat
             }
         }
 
-        private byte[] RN7488 = {0x8B, 0xB7, 0xA4, 0x04, 0x00, 0x00, 0x8B, 0xBF, 0xA8, 0x04, 0x00, 0x00};
-        private byte[] Ares72A7 = {0x8B, 0xBB, 0x50, 0x04, 0x00, 0x00, 0x8B, 0xB3, 0x4C, 0x04, 0x00, 0x00};
-        private List<Thread> _threads = new List<Thread>();
-
         private void 调用召唤超武(int playerbaseAddr, int unitGroupAddr)
         {
             int _SuperWeaponListAddr = (int) MemoryControlHelp.ReadValue(playerbaseAddr + 0x258, typeof(int));
@@ -1087,50 +1083,13 @@ namespace YuriCheat
             //修改6C冷却
             MemoryControlHelp.WriteValue(_CurrentSuperWeaponAddr + 0x6C, 0x01000100);
             //修改鼠标指针
-            MemoryControlHelp.WriteValue(0x00400000 + 0x4809A0, _superWeaponNum);
+            MemoryControlHelp.WriteValue(0x008809A0, _superWeaponNum);
             goto 超武调用成功;
             超武调用失败:
             Global.DisplayMessage("调用召唤超武失败,请自行调用");
             return;
             超武调用成功:
             Global.DisplayMessage("调用召唤超武成功");
-
-            Thread thread = null;
-            thread = new Thread(() =>
-            {
-                _threads.Add(thread);
-                var CurrentSuperWeaponAddr = _CurrentSuperWeaponAddr;
-                var UnitGroupAddr = unitGroupAddr;
-                while (true)
-                {
-                    Thread.Sleep(5000);
-                    if ((int) MemoryControlHelp.ReadValue(CurrentSuperWeaponAddr + 0x6C, typeof(int)) != 0x01000100)
-                    {
-                        MemoryControlHelp.FreeAddr(UnitGroupAddr);
-
-                        if (_threads.Count == 1)
-                        {
-                            //还原代码
-                            int TrajectoryHelper_GetObstacle = MainViewModel.Info.TrajectoryHelper_GetObstacle;
-                            int addr;
-                            if (MainViewModel.Info.IsRN)
-                            {
-                                addr = TrajectoryHelper_GetObstacle + 0x7488;
-                                MemoryControlHelp.WriteBytes(addr, RN7488);
-                            }
-                            else
-                            {
-                                addr = TrajectoryHelper_GetObstacle + 0x72A7;
-                                MemoryControlHelp.WriteBytes(addr, Ares72A7);
-                            }
-                        }
-
-                        _threads.Remove(thread);
-                        thread.Abort();
-                    }
-                }
-            });
-            thread.Start();
         }
 
         private void Button_OnClick(object sender, RoutedEventArgs e)
