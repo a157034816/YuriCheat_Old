@@ -1199,7 +1199,7 @@ namespace YuriCheat
                     if (str.Contains($"队列{i}="))
                     {
                         string[] split = str.Split('=');
-                        read = split[1].Split(';')[0];
+                        read = split[1].Trim().Split(';')[0];
                         break;
                     }
                 }
